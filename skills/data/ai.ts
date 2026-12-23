@@ -8,7 +8,7 @@ const ai = [
         title: 'AI-Assisted Development',
         categories: [SkillCategory.AI],
         proficiency: SkillProficiency.Expert,
-        description: 'I use AI coding tools every day, from autocomplete through to agents that plan, edit and test changes across a whole codebase. They let me modernise a 25-year-old codebase much faster than I could have by hand.',
+        description: 'I use AI coding tools every day, from autocomplete through to agents that plan, edit and test changes across a whole codebase.',
         relatedSkillKeys: ['llm-integration', 'prompt-engineering', 'mcp'],
         subSkills: [
             { name: 'GitHub Copilot', url: 'https://github.com/features/copilot' },
@@ -64,11 +64,10 @@ const ai = [
         title: 'Prompt Engineering',
         categories: [SkillCategory.AI],
         proficiency: SkillProficiency.Proficient,
-        description: 'I write system prompts, few-shot examples and output schemas for LLM features. I use techniques such as chain-of-thought and tool use to make the results more reliable.',
+        description: 'I write system prompts, few-shot examples and output schemas for LLM features, and use tool calls and structured output to make the results more reliable.',
         relatedSkillKeys: ['llm-integration', 'ai-agents', 'ai-assisted-development'],
         subSkills: [
             { name: 'System Prompts' },
-            { name: 'Chain-of-Thought', url: 'https://arxiv.org/abs/2201.11903' },
             { name: 'Structured Outputs' },
         ]
     },

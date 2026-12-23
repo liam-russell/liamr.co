@@ -8,7 +8,7 @@ const frameworks = [
         title: 'Astro',
         categories: [SkillCategory.Frontend, SkillCategory.Frameworks],
         proficiency: SkillProficiency.Proficient,
-        description: 'I use Astro to build content-driven websites that send very little JavaScript to the browser, adding components from React and other frameworks where a page needs them.',
+        description: 'I have used Astro to build fast marketing websites that send very little JavaScript to the browser.',
         link: 'https://astro.build/',
         relatedSkillKeys: ['react', 'javascript', 'html', 'css', 'netlify', 'vercel'],
     },
@@ -266,7 +266,7 @@ const frameworks = [
         title: '.NET Aspire',
         categories: [SkillCategory.Backend, SkillCategory.Frameworks, SkillCategory.DevOps],
         proficiency: SkillProficiency.Proficient,
-        description: 'I use .NET Aspire to run distributed applications in development and production. Its defaults for services, telemetry and local development suit the way I build modular .NET systems.',
+        description: 'I use .NET Aspire for local development, to run all the parts of a distributed .NET application together with telemetry and a dashboard.',
         link: 'https://learn.microsoft.com/en-us/dotnet/aspire/get-started/aspire-overview',
         relatedSkillKeys: ['dotnet', 'csharp', 'docker', 'logging', 'microservices', 'modular-monolith'],
         subSkills: [

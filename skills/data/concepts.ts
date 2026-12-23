@@ -7,7 +7,7 @@ const concepts = [
         key: 'oop',
         title: 'Object Oriented Programming',
         categories: [SkillCategory.Concepts],
-        description: 'I use object-oriented design daily in C# and TypeScript. I follow the SOLID principles and favour composition.',
+        description: 'I used object-oriented design every day in C# and TypeScript for years, following the SOLID principles and favouring composition.',
         relatedSkillKeys: ['csharp', 'javascript'],
         proficiency: SkillProficiency.Expert,
         subSkills: [
@@ -264,7 +264,7 @@ const concepts = [
         ],
         description: "I separate infrastructure from business logic, with clear boundaries between the domain, application and infrastructure layers. The core logic doesn't depend on a framework, so it can be tested on its own.",
         link: 'https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html',
-        relatedSkillKeys: ['oop', 'dependency-injection', 'modular-monolith', 'domain-driven-design'],
+        relatedSkillKeys: ['oop', 'dependency-injection', 'modular-monolith'],
     },
     {
         key: 'modular-monolith',
@@ -337,12 +337,12 @@ const concepts = [
         title: 'API Design',
         categories: [SkillCategory.Concepts, SkillCategory.Backend],
         proficiency: SkillProficiency.Expert,
-        description: 'I design consistent, well-documented APIs with clear rules for versioning, pagination, errors and rate limiting. I prefer to design the contract first, using OpenAPI.',
+        description: 'I design consistent, well-documented APIs with clear rules for versioning, pagination, errors and rate limiting. I usually write the code first and generate the OpenAPI document from it.',
         relatedSkillKeys: ['rest', 'openapi', 'asyncapi', 'websockets', 'webapi'],
         subSkills: [
             { name: 'Versioning' },
             { name: 'Pagination' },
-            { name: 'Error Contracts (RFC 7807)', url: 'https://www.rfc-editor.org/rfc/rfc7807' },
+            { name: 'Error Contracts' },
         ]
     },
     {
@@ -356,19 +356,6 @@ const concepts = [
             { name: 'Service Discovery' },
             { name: 'Circuit Breakers' },
             { name: 'Saga Pattern' },
-        ]
-    },
-    {
-        key: 'domain-driven-design',
-        title: 'Domain-Driven Design',
-        categories: [SkillCategory.Concepts, SkillCategory.Backend],
-        proficiency: SkillProficiency.Proficient,
-        description: 'I use DDD to model complex business domains, with bounded contexts, aggregates and a shared language. It helps me decide where service and module boundaries go, and keeps the domain logic readable and testable.',
-        relatedSkillKeys: ['modular-monolith', 'microservices', 'oop', 'event-driven-architecture', 'cqrs'],
-        subSkills: [
-            { name: 'Bounded Contexts' },
-            { name: 'Aggregates' },
-            { name: 'Domain Events' },
         ]
     },
     {
@@ -445,8 +432,8 @@ const concepts = [
         title: 'CQRS (Command Query Responsibility Segregation)',
         categories: [SkillCategory.Concepts, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I use CQRS to separate the read and write models when the two have different needs. It works well alongside event-driven architecture and domain-driven design.',
-        relatedSkillKeys: ['domain-driven-design', 'event-driven-architecture', 'microservices', 'modular-monolith'],
+        description: 'I use CQRS to separate the read and write models when the two have different needs. It works well alongside event-driven architecture.',
+        relatedSkillKeys: ['event-driven-architecture', 'microservices', 'modular-monolith'],
     },
     {
         key: 'webhooks',

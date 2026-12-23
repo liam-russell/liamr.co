@@ -69,7 +69,6 @@ const qa = [
         categories: [SkillCategory.QA],
         proficiency: SkillProficiency.Expert,
         subSkills: [
-            { name: 'Test-Driven Development' },
             { name: 'Code Coverage Reporting' },
         ],
         description: 'I have written many unit tests for applications in various languages and frameworks.',
