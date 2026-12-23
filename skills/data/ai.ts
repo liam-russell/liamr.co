@@ -14,7 +14,7 @@ const ai = [
             { name: 'GitHub Copilot', url: 'https://github.com/features/copilot' },
             { name: 'Google Antigravity', url: 'https://antigravity.google/' },
             { name: 'Amazon Kiro', url: 'https://kiro.dev/' },
-            { name: 'Cursor', url: 'https://cursor.sh/' },
+            { name: 'Cursor', url: 'https://cursor.com/' },
             { name: 'OpenAI Codex', url: 'https://openai.com/codex/' }
         ]
     },
@@ -24,12 +24,12 @@ const ai = [
         categories: [SkillCategory.AI],
         proficiency: SkillProficiency.Expert,
         description: "Claude Code is my main development tool. I set the architecture and specifications, write the skills, hooks and repo instructions that keep agents on track, and run several in parallel, each in its own cloud environment.",
-        link: 'https://docs.claude.com/en/docs/claude-code/overview',
+        link: 'https://code.claude.com/docs/en/overview',
         relatedSkillKeys: ['ai-assisted-development', 'ai-agents', 'mcp', 'ai-code-review', 'architecture-decision-records'],
         subSkills: [
-            { name: 'Agent Skills', url: 'https://docs.claude.com/en/docs/claude-code/skills' },
-            { name: 'Hooks', url: 'https://docs.claude.com/en/docs/claude-code/hooks' },
-            { name: 'Subagents', url: 'https://docs.claude.com/en/docs/claude-code/sub-agents' },
+            { name: 'Agent Skills', url: 'https://code.claude.com/docs/en/skills' },
+            { name: 'Hooks', url: 'https://code.claude.com/docs/en/hooks' },
+            { name: 'Subagents', url: 'https://code.claude.com/docs/en/sub-agents' },
         ]
     },
     {
@@ -42,8 +42,8 @@ const ai = [
         relatedSkillKeys: ['ai-agents', 'ai-assisted-development'],
         subSkills: [
             { name: 'Playwright MCP', url: 'https://github.com/microsoft/playwright-mcp' },
-            { name: 'Figma MCP', url: 'https://github.com/nichochar/figma-mcp' },
-            { name: 'PostgreSQL MCP', url: 'https://github.com/modelcontextprotocol/servers' },
+            { name: 'Figma MCP', url: 'https://developers.figma.com/docs/figma-mcp-server/' },
+            { name: 'PostgreSQL MCP' },
         ]
     },
     {
@@ -54,9 +54,9 @@ const ai = [
         description: "I design and build AI agent systems with tool invocations, subagent delegation, and structured workflows. I have experience with multi-step agent pipelines that coordinate across code generation, web browsing, and data retrieval tasks.",
         relatedSkillKeys: ['llm-integration', 'mcp', 'prompt-engineering', 'ai-assisted-development'],
         subSkills: [
-            { name: 'Microsoft Agent Framework', url: 'https://github.com/microsoft/agents' },
-            { name: 'Tool Use / Function Calling', url: 'https://platform.openai.com/docs/guides/function-calling' },
-            { name: 'Subagent Patterns', url: 'https://docs.anthropic.com/en/docs/build-with-claude/agentic-patterns' },
+            { name: 'Microsoft Agent Framework', url: 'https://learn.microsoft.com/en-us/agent-framework/overview/' },
+            { name: 'Tool Use / Function Calling' },
+            { name: 'Subagent Patterns' },
         ]
     },
     {
@@ -65,13 +65,12 @@ const ai = [
         categories: [SkillCategory.AI],
         proficiency: SkillProficiency.Proficient,
         description: "I design effective system prompts, few-shot examples, and structured output schemas for LLM-powered features. I apply chain-of-thought, tool-use, and retrieval-augmented generation patterns to get reliable, production-quality results from language models.",
-        link: 'https://en.wikipedia.org/wiki/Prompt_engineering',
         relatedSkillKeys: ['llm-integration', 'ai-agents', 'ai-assisted-development'],
         subSkills: [
-            { name: 'System Prompts', url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/system-prompts' },
+            { name: 'System Prompts' },
             { name: 'Chain-of-Thought', url: 'https://arxiv.org/abs/2201.11903' },
-            { name: 'Structured Outputs', url: 'https://platform.openai.com/docs/guides/structured-outputs' },
-            { name: 'RAG', url: 'https://en.wikipedia.org/wiki/Retrieval-augmented_generation' },
+            { name: 'Structured Outputs' },
+            { name: 'RAG' },
         ]
     },
     {
@@ -80,11 +79,11 @@ const ai = [
         categories: [SkillCategory.AI, SkillCategory.Frontend, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
         description: "I use the Vercel AI SDK to build AI-powered features in Next.js applications, including streaming chat interfaces and structured generation with provider-agnostic model integration.",
-        link: 'https://sdk.vercel.ai/',
+        link: 'https://ai-sdk.dev/',
         relatedSkillKeys: ['gemini-api', 'nextjs', 'react', 'prompt-engineering'],
         subSkills: [
-            { name: 'AI SDK React', url: 'https://sdk.vercel.ai/docs/reference/ai-sdk-ui' },
-            { name: 'AI SDK Google Provider', url: 'https://sdk.vercel.ai/providers/ai-sdk-providers/google-generative-ai' },
+            { name: 'AI SDK React', url: 'https://ai-sdk.dev/docs/reference/ai-sdk-ui' },
+            { name: 'AI SDK Google Provider', url: 'https://ai-sdk.dev/providers/ai-sdk-providers/google' },
         ]
     },
     {
@@ -106,7 +105,6 @@ const ai = [
         categories: [SkillCategory.AI, SkillCategory.Management],
         proficiency: SkillProficiency.Expert,
         description: "I set up how teams build software with AI agents: detailed specifications, architecture decision records, automated tests the agents can run themselves, and AI code review on pull requests. I have led a small team that built an entire platform this way, with the direction and architecture decided by people.",
-        link: 'https://docs.claude.com/en/docs/claude-code/overview',
         relatedSkillKeys: ['claude-code', 'ai-assisted-development', 'ai-agents', 'mcp', 'engineering-process']
     },
     {

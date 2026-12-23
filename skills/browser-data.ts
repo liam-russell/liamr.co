@@ -14,7 +14,7 @@ export interface BrowserSkill {
     /** Category titles, used for search matching. */
     categories: string[];
     related: string[];
-    subSkills: { name: string; url: string }[];
+    subSkills: { name: string; url?: string }[];
     link?: string;
     icon: {
         /** Brand colour in light theme and dark theme (dark brand colours are lifted). */

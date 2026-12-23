@@ -35,14 +35,14 @@ const frameworks = [
         categories: [SkillCategory.Frontend, SkillCategory.Frameworks],
         proficiency: SkillProficiency.Expert,
         description: 'I favour React to build front-end applications, including this one (NextJS). I am familiar with much of the React ecosystem.',
-        link: 'https://reactjs.org/',
+        link: 'https://react.dev/',
         relatedSkillKeys: ['nextjs', 'javascript', 'css', 'html'],
         subSkills: [
             { name: 'Redux', url: 'https://redux.js.org/' },
-            { name: 'Zustand', url: 'https://zustand.surge.sh/' },
+            { name: 'Zustand', url: 'https://zustand.docs.pmnd.rs/' },
             { name: 'MobX', url: 'https://mobx.js.org/README.html' },
             { name: 'React Router', url: 'https://reactrouter.com/' },
-            { name: 'React Query', url: 'https://react-query.tanstack.com/' },
+            { name: 'React Query', url: 'https://tanstack.com/query/latest' },
             { name: 'React Flow', url: 'https://reactflow.dev/' },
             { name: 'react-beautiful-dnd', url: 'https://github.com/atlassian/react-beautiful-dnd' },
             { name: 'dnd kit', url: 'https://dndkit.com/' },
@@ -58,7 +58,7 @@ const frameworks = [
             { name: 'SWR', url: 'https://swr.vercel.app/' },
             { name: 'Puck Visual Editor', url: 'https://puckeditor.com/' },
             { name: 'Mapbox GL', url: 'https://docs.mapbox.com/mapbox-gl-js/' },
-            { name: 'Recharts', url: 'https://recharts.org/' },
+            { name: 'Recharts', url: 'https://recharts.github.io/' },
             { name: 'Conform', url: 'https://conform.guide/' },
             { name: 'Plate', url: 'https://platejs.org/' },
             { name: 'Remotion', url: 'https://www.remotion.dev/' }
@@ -71,7 +71,7 @@ const frameworks = [
         proficiency: SkillProficiency.Familiar,
         description: "I have created and contributed to several Angular-based projects. " +
             "As well as more modern versions of Angular I have experience with the legacy AngularJS.",
-        link: 'https://angular.io/',
+        link: 'https://angular.dev/',
         relatedSkillKeys: ['javascript', 'css', 'html', 'netlify'],
     },
     {
@@ -102,7 +102,7 @@ const frameworks = [
         relatedSkillKeys: ['csharp', 'entityframework', 'dotnet', 'mvc', 'sql'],
         subSkills: [
             { name: 'Swashbuckle', url: 'https://github.com/domaindrivendev/Swashbuckle.AspNetCore' },
-            { name: 'OpenAPI', url: 'https://swagger.io/specification/' },
+            { name: 'OpenAPI', url: 'https://www.openapis.org/' },
             { name: 'ASP.NET Core', url: 'https://learn.microsoft.com/en-us/aspnet/core/' }
         ]
     },
@@ -120,7 +120,7 @@ const frameworks = [
             { name: 'Verdaccio', url: 'https://verdaccio.org/' },
             { name: 'Webpack', url: 'https://webpack.js.org/' },
             { name: 'Babel', url: 'https://babeljs.io/' },
-            { name: 'Vite', url: 'https://vitejs.dev/' },
+            { name: 'Vite', url: 'https://vite.dev/' },
             { name: 'Bun', url: 'https://bun.sh/' },
             { name: 'pnpm', url: 'https://pnpm.io/' },
             { name: 'tsx', url: 'https://tsx.is/' },
@@ -144,7 +144,7 @@ const frameworks = [
         categories: [SkillCategory.Backend, SkillCategory.Frameworks],
         proficiency: SkillProficiency.Proficient,
         subSkills: [
-            { name: 'oRPC', url: 'https://orpc.unnoq.com/' },
+            { name: 'oRPC', url: 'https://orpc.dev/' },
         ],
         description: 'I have used tRPC to build end-to-end type-safe APIs in TypeScript, eliminating the need for code generation or manual type definitions between client and server.',
         link: 'https://trpc.io/',
@@ -174,7 +174,7 @@ const frameworks = [
         categories: [SkillCategory.Backend, SkillCategory.Frameworks, SkillCategory.Databases],
         proficiency: SkillProficiency.Expert,
         description: 'I have extensively used Entity Framework to build data access layers for multiple applications. I am adept at using Linq to efficiently query databases.',
-        link: 'https://docs.microsoft.com/en-us/ef/',
+        link: 'https://learn.microsoft.com/en-us/ef/',
         relatedSkillKeys: ['csharp', 'sql'],
         subSkills: [
             { name: 'Entity Framework Core', url: 'https://learn.microsoft.com/en-us/ef/core/' },
