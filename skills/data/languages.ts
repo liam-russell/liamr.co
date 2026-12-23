@@ -63,20 +63,33 @@ const languages = [
         categories: [SkillCategory.Databases, SkillCategory.Languages],
         proficiency: SkillProficiency.Expert,
         link: 'https://en.wikipedia.org/wiki/SQL',
-        description: "I have a decade of deep SQL Server experience across schema design, performance tuning, indexing strategies," +
-            " fragmentation maintenance, statistics management, query optimisation and rewrites, complex reporting," +
-            " and ORM integration with Entity Framework. I regularly investigate and resolve production performance" +
-            " issues. I also have experience with PostgreSQL (via Aurora Serverless), MySQL, SQLite, and DynamoDB.",
+        description: "I have used SQL throughout my career, across SQL Server, PostgreSQL (via Aurora Serverless), MySQL and SQLite," +
+            " for schema design, complex reporting and query tuning.",
         relatedSkillKeys: ['aws'],
         subSkills: [
             { name: 'SQL Server', url: 'https://www.microsoft.com/en-au/sql-server' },
-            { name: 'T-SQL', url: 'https://en.wikipedia.org/wiki/Transact-SQL' },
             { name: 'Entity Framework', url: 'https://docs.microsoft.com/en-us/ef/' },
             { name: 'PostgreSQL', url: 'https://www.postgresql.org/' },
             { name: 'MySQL', url: 'https://www.mysql.com/' },
             { name: 'SQLite', url: 'https://www.sqlite.org/index.html' },
             { name: 'DynamoDB', url: 'https://aws.amazon.com/dynamodb/' },
             { name: 'Drizzle ORM', url: 'https://orm.drizzle.team/' }
+        ]
+    },
+    {
+        key: 'sql-server',
+        title: 'Microsoft SQL Server',
+        categories: [SkillCategory.Databases, SkillCategory.Backend],
+        proficiency: SkillProficiency.Expert,
+        link: 'https://www.microsoft.com/en-au/sql-server',
+        description: "I have a decade of deep SQL Server experience across schema design, stored procedures, indexing strategies," +
+            " fragmentation maintenance, statistics management, query optimisation and rewrites, complex reporting," +
+            " and ORM integration with Entity Framework. I have investigated and resolved many production performance issues.",
+        relatedSkillKeys: ['sql', 'entityframework', 'csharp', 'database-design', 'performance-optimisation', 'server-administration', 'aws'],
+        subSkills: [
+            { name: 'T-SQL', url: 'https://learn.microsoft.com/en-us/sql/t-sql/language-reference' },
+            { name: 'Stored Procedures', url: 'https://learn.microsoft.com/en-us/sql/relational-databases/stored-procedures/stored-procedures-database-engine' },
+            { name: 'Amazon RDS for SQL Server', url: 'https://aws.amazon.com/rds/sqlserver/' },
         ]
     },
     {
