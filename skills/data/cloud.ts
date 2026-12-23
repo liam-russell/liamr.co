@@ -41,7 +41,7 @@ const cloud = [
             { name: 'ECS - Elastic Container Service', url: 'https://aws.amazon.com/ecs/' },
             { name: 'CodeBuild - DevOps - Continuous Integration', url: 'https://aws.amazon.com/codebuild/' },
             { name: 'CloudFormation - Cloud Scaffolding and Delivery', url: 'https://aws.amazon.com/cloudformation/' },
-            { name: 'SAM - Serverless Application Model', url: 'https://github.com/awslabs/serverless-application-model' },
+            { name: 'SAM - Serverless Application Model', url: 'https://aws.amazon.com/serverless/sam/' },
             { name: 'API Gateway', url: 'https://aws.amazon.com/apigateway/' },
             { name: 'IAM - Identity and Access Management', url: 'https://aws.amazon.com/iam/' },
             { name: 'IoT - Internet of Things', url: 'https://aws.amazon.com/iot/' },
@@ -103,7 +103,7 @@ const cloud = [
         link: 'https://azure.microsoft.com/',
         relatedSkillKeys: ['aws', 'cicd', 'docker', 'csharp'],
         subSkills: [
-            { name: 'Azure DevOps', url: 'https://dev.azure.com/' },
+            { name: 'Azure DevOps', url: 'https://azure.microsoft.com/en-us/products/devops/' },
             { name: 'Azure Pipelines', url: 'https://azure.microsoft.com/en-au/products/devops/pipelines' },
             { name: 'Azure Container Apps', url: 'https://azure.microsoft.com/en-au/products/container-apps' },
             { name: 'Azure Artifacts', url: 'https://azure.microsoft.com/en-au/products/devops/artifacts' }
@@ -118,8 +118,8 @@ const cloud = [
         link: 'https://aws.amazon.com/bedrock/',
         relatedSkillKeys: ['aws', 'llm-integration', 'csharp', 'javascript'],
         subSkills: [
-            { name: 'Anthropic Claude', url: 'https://www.anthropic.com/' },
-            { name: 'Amazon Titan', url: 'https://aws.amazon.com/bedrock/titan/' },
+            { name: 'Anthropic Claude', url: 'https://aws.amazon.com/bedrock/claude/' },
+            { name: 'Amazon Titan', url: 'https://docs.aws.amazon.com/bedrock/latest/userguide/titan-models.html' },
             { name: 'Knowledge Bases (RAG)', url: 'https://aws.amazon.com/bedrock/knowledge-bases/' },
             { name: 'Bedrock Agents', url: 'https://aws.amazon.com/bedrock/agents/' },
         ]
@@ -160,7 +160,6 @@ const cloud = [
         categories: [SkillCategory.Cloud, SkillCategory.Concepts],
         proficiency: SkillProficiency.Proficient,
         description: 'I configure and manage DNS records, VPCs, subnets, NAT gateways, and security groups on AWS. I understand DNS resolution, routing policies, and network isolation for production environments.',
-        link: 'https://aws.amazon.com/route53/',
         relatedSkillKeys: ['aws', 'load-balancing', 'https', 'infrastructure-as-code'],
         subSkills: [
             { name: 'Route 53', url: 'https://aws.amazon.com/route53/' },
@@ -175,7 +174,6 @@ const cloud = [
         categories: [SkillCategory.Cloud, SkillCategory.Security],
         proficiency: SkillProficiency.Proficient,
         description: 'I manage application secrets using dedicated secret stores rather than environment variables or config files. I have implemented secret rotation and least-privilege access patterns in production.',
-        link: 'https://aws.amazon.com/secrets-manager/',
         relatedSkillKeys: ['aws', 'cicd', 'security-best-practices', 'infrastructure-as-code'],
         subSkills: [
             { name: 'AWS Secrets Manager', url: 'https://aws.amazon.com/secrets-manager/' },
@@ -290,7 +288,6 @@ const cloud = [
         categories: [SkillCategory.Backend, SkillCategory.Cloud],
         proficiency: SkillProficiency.Expert,
         description: 'I build transactional and lifecycle email with React Email templates, local capture in Mailpit during development, and delivery through AWS SES, Cloudflare Email Service or Resend.',
-        link: 'https://react.email/',
         relatedSkillKeys: ['resend', 'aws', 'cloudflare', 'react'],
         subSkills: [
             { name: 'React Email', url: 'https://react.email/' },
@@ -305,7 +302,6 @@ const cloud = [
         categories: [SkillCategory.Databases, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
         description: 'I have worked on pipelines that extract data from external systems, transform it in C# or DuckDB, and load it through APIs or into Postgres, including matching, merging and deduplicating records.',
-        link: 'https://en.wikipedia.org/wiki/Extract,_transform,_load',
         relatedSkillKeys: ['data-lake', 'duckdb', 'sql', 'csharp', 'third-party-integrations'],
     },
     {
