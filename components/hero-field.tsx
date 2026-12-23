@@ -48,8 +48,8 @@ const within = (n: number, min: number, max: number) => n > min && n < max;
 
 // Kept clear for the name, the text under it, and the search bar with its results.
 const DESKTOP_SLOTS = buildSlots(26, 15, 12.5, 95, ({ x, y }) =>
-    !(within(x, 18, 82) && within(y, 21, 47)) && !(within(x, 27, 73) && within(y, 44, 72)) && !(within(x, 24, 76) && y > 66));
-const MOBILE_SLOTS = buildSlots(9, 17, 17.5, 89, ({ y }) => y < 24);
+    !(within(x, 18, 82) && within(y, 24.5, 55)) && !(within(x, 27, 73) && within(y, 50, 72)) && !(within(x, 24, 76) && y > 66));
+const MOBILE_SLOTS = buildSlots(9, 17, 17.5, 89, ({ y }) => y < 30);
 
 function buildNodes(skills: readonly BrowserSkill[]): FieldNode[] {
     const seen = new Set<string>();

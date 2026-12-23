@@ -497,7 +497,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                         </div>
                         <HeaderActions />
                     </div>
-                    <div id="main-content" tabIndex={-1} className="my-auto flex flex-col items-center py-8 text-center outline-none">
+                    <div id="main-content" tabIndex={-1} className="mt-auto flex flex-col items-center pb-[clamp(28px,4.6svh,52px)] pt-8 text-center outline-none">
                         <h1 ref={nameRef} className="hero-name">
                             <span className="font-semibold">Liam</span>{' '}
                             <span className="text-gradient font-light">Russell</span>

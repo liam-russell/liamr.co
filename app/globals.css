@@ -355,12 +355,17 @@
 
 /* ---------- Hero ---------- */
 
+/* Tall screens put their spare height above the name and below the projects, not between the text and the search bar. */
+.browser {
+  --hero-bottom: clamp(184px, 25svh, 290px);
+}
+
 /* Top, search bar and bottom add up to one screen (22px is the page's top padding). */
 .hero-top {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: calc(100svh - 22px - 61px - 184px);
+  min-height: calc(100svh - 22px - 61px - var(--hero-bottom));
   /* Let the pointer reach the skills behind the empty parts. */
   pointer-events: none;
 }
@@ -372,7 +377,7 @@
 .hero-bottom {
   position: relative;
   display: flex;
-  min-height: 184px;
+  min-height: var(--hero-bottom);
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
@@ -503,7 +508,7 @@
   translate: -50% 0;
   background:
     radial-gradient(46% 24% at 50% 76%, rgba(14, 165, 233, calc(var(--glow1) * 1.5)), transparent 100%),
-    radial-gradient(60% 56% at 50% 40%, rgba(37, 99, 235, calc(var(--glow1) * 1.8)), transparent 100%);
+    radial-gradient(60% 56% at 50% 44%, rgba(37, 99, 235, calc(var(--glow1) * 1.8)), transparent 100%);
 }
 
 .hero-soft {
