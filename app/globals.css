@@ -212,6 +212,18 @@
 
 /* ---------- Background ---------- */
 
+/* Three soft glows. Plain gradients shaped like blurred discs: Safari crops a real blur filter here
+   to a hard-edged box the first time something moves over it. */
+.bg-glow {
+  background-image:
+    radial-gradient(450px circle at 72px 72px,
+      rgba(59, 130, 246, calc(var(--glow1) * 0.864)), rgba(59, 130, 246, calc(var(--glow1) * 0.83)), rgba(59, 130, 246, calc(var(--glow1) * 0.73)), rgba(59, 130, 246, calc(var(--glow1) * 0.576)), rgba(59, 130, 246, calc(var(--glow1) * 0.396)), rgba(59, 130, 246, calc(var(--glow1) * 0.232)), rgba(59, 130, 246, calc(var(--glow1) * 0.113)), rgba(59, 130, 246, calc(var(--glow1) * 0.045)), rgba(59, 130, 246, calc(var(--glow1) * 0.015)), rgba(59, 130, 246, 0)),
+    radial-gradient(400px circle at calc(100% - 32px) calc(25% + 160px),
+      rgba(56, 189, 248, calc(var(--glow2) * 0.721)), rgba(56, 189, 248, calc(var(--glow2) * 0.678)), rgba(56, 189, 248, calc(var(--glow2) * 0.559)), rgba(56, 189, 248, calc(var(--glow2) * 0.4)), rgba(56, 189, 248, calc(var(--glow2) * 0.243)), rgba(56, 189, 248, calc(var(--glow2) * 0.123)), rgba(56, 189, 248, calc(var(--glow2) * 0.051)), rgba(56, 189, 248, calc(var(--glow2) * 0.017)), rgba(56, 189, 248, 0)),
+    radial-gradient(400px circle at calc(33.333% + 160px) calc(100% - 32px),
+      rgba(37, 99, 235, calc(var(--glow2) * 0.721)), rgba(37, 99, 235, calc(var(--glow2) * 0.678)), rgba(37, 99, 235, calc(var(--glow2) * 0.559)), rgba(37, 99, 235, calc(var(--glow2) * 0.4)), rgba(37, 99, 235, calc(var(--glow2) * 0.243)), rgba(37, 99, 235, calc(var(--glow2) * 0.123)), rgba(37, 99, 235, calc(var(--glow2) * 0.051)), rgba(37, 99, 235, calc(var(--glow2) * 0.017)), rgba(37, 99, 235, 0));
+}
+
 .bg-dots {
   background-image: radial-gradient(var(--grid) 1px, transparent 1px);
   background-size: 32px 32px;
