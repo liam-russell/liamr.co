@@ -1,4 +1,3 @@
-import Hero from '@/components/hero';
 import SkillsBrowser from '@/components/skills/skills-browser';
 import { browserData } from '@/skills/browser-data';
 
@@ -30,8 +29,9 @@ export default function Home() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <Hero />
-            <SkillsBrowser data={browserData} />
+            <main>
+                <SkillsBrowser data={browserData} />
+            </main>
         </>
     );
 }

@@ -9,6 +9,7 @@ My personal portfolio site, built with [Next.js](https://nextjs.org/) and deploy
 - **Framework** — Next.js 16 (App Router)
 - **Language** — TypeScript
 - **Styling** — Tailwind CSS 4
+- **Hero** — Hand-written WebGL particles, no 3D library
 - **Search** — MiniSearch (client-side full-text search)
 - **Analytics** — Vercel Analytics, Google Analytics, Microsoft Clarity
 - **Deployment** — Vercel

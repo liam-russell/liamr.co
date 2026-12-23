@@ -10,6 +10,25 @@ const LinkedinIcon = () => (
     <svg viewBox="0 0 24 24" width={15} height={15} fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
 );
 
+/** Availability and profile links, shared by the home hero and the skill page header. */
+export function HeaderActions() {
+    return (
+        <div className="flex items-center gap-2">
+            <span className="flex h-8 items-center gap-2 whitespace-nowrap rounded-full border border-[rgba(34,197,94,.22)] bg-[rgba(34,197,94,.1)] pl-[11px] pr-3 text-[13px] font-bold text-(--green-fg)">
+                <span className="status-dot" aria-hidden="true" />
+                Open to opportunities
+            </span>
+            <a href="https://github.com/liam-russell" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)" className="icon-btn">
+                <GithubIcon />
+            </a>
+            <a href="https://www.linkedin.com/in/liam-russell/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new tab)" className="icon-btn hover:text-(--accent)!">
+                <LinkedinIcon />
+            </a>
+        </div>
+    );
+}
+
+/** Header for inner pages. The home page builds the same details into its hero. */
 export default function SiteHeader() {
     return (
         <header
@@ -18,9 +37,10 @@ export default function SiteHeader() {
             className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3.5 border-b border-border pb-[18px]"
         >
             <div className="flex min-w-0 flex-col gap-1">
-                <Link href="/" aria-label="Liam Russell - Home" className="flex gap-1.5 font-serif text-[22px] leading-[1.1] tracking-[-0.02em] text-foreground">
+                <Link href="/" className="flex gap-1.5 font-serif text-[22px] leading-[1.1] tracking-[-0.02em] text-foreground">
                     <span className="name-sweep font-semibold" style={{ animationDelay: '250ms' }}>Liam</span>
                     <span className="name-sweep font-light text-muted" style={{ animationDelay: '350ms' }}>Russell</span>
+                    <span className="sr-only">, home</span>
                 </Link>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13.5px] leading-[1.3] text-muted">
                     <span>Technical Lead</span>
@@ -28,18 +48,7 @@ export default function SiteHeader() {
                     <MapButton variant="meta" />
                 </div>
             </div>
-            <div className="flex items-center gap-2">
-                <span className="flex h-8 items-center gap-2 whitespace-nowrap rounded-full border border-[rgba(34,197,94,.22)] bg-[rgba(34,197,94,.1)] pl-[11px] pr-3 text-[13px] font-bold text-(--green-fg)">
-                    <span className="status-dot" aria-hidden="true" />
-                    Open to opportunities
-                </span>
-                <a href="https://github.com/liam-russell" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="icon-btn">
-                    <GithubIcon />
-                </a>
-                <a href="https://www.linkedin.com/in/liam-russell/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="icon-btn hover:text-[#60a5fa]!">
-                    <LinkedinIcon />
-                </a>
-            </div>
+            <HeaderActions />
         </header>
     );
 }
