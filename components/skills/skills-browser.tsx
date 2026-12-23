@@ -480,7 +480,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
         <>
             <div className={cn('browser relative', revealed && 'revealed')}>
                 <HeroField data={data} hits={hits} onOpen={openFromHero} />
-                <HeroParticles nameRef={nameRef} skill={quickMatches[0]?.skill ?? null} svgs={svgs} intro={!pending} />
+                <HeroParticles nameRef={nameRef} skill={quickMatches[0]?.skill ?? null} svgs={svgs} />
 
                 <section aria-label="Introduction" className="hero-top">
                     <div data-reveal="" className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">

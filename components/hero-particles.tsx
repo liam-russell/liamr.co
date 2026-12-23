@@ -5,9 +5,8 @@ import type { BrowserSkill } from '@/skills/browser-data';
 import { prefersReducedMotion } from './skills/motion';
 
 /*
- * The name, as light. A small hand-written WebGL layer (no libraries) that:
- *   - streams particles out of the skill icons to assemble the name on first load,
- *   - re-forms them into the best match while searching.
+ * While searching, the name breaks into particles and re-forms as the best match, then back again.
+ * A small hand-written WebGL layer, no libraries. It does nothing until the first search.
  *
  * Whenever nothing is moving, a crisp "face" stands in for the particles: the real <h1> for the name,
  * a painted canvas for a skill. So the type stays sharp, and the page reads fine without WebGL. Movement is a pure function of two point sets and a clock, so there is
@@ -57,10 +56,6 @@ interface Points {
 }
 
 const FORM_MS = 900;
-const INTRO_MS = 1700;
-
-// The assembly plays once per page load, not on every return to the home page.
-let introduced = false;
 
 function compile(gl: WebGLRenderingContext): WebGLProgram | null {
     const program = gl.createProgram();
@@ -219,19 +214,16 @@ function paintSkill(ctx: CanvasRenderingContext2D, skill: BrowserSkill, logo: HT
     });
 }
 
-export default function HeroParticles({ nameRef, skill, svgs, intro }: {
+export default function HeroParticles({ nameRef, skill, svgs }: {
     nameRef: RefObject<HTMLHeadingElement | null>;
     /** The search's best match, or null to show the name. */
     skill: BrowserSkill | null;
     svgs: Record<string, string>;
-    /** Whether to play the assembly on first load. */
-    intro: boolean;
 }) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const skillFaceRef = useRef<HTMLCanvasElement>(null);
     const showRef = useRef<((skill: BrowserSkill | null) => void) | null>(null);
     const skillRef = useRef(skill);
-    const introRef = useRef(intro);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -243,6 +235,7 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
         const program = gl && compile(gl);
         if (!gl || !program) return;
 
+        canvas.style.display = 'none';
         const small = window.innerWidth < 640;
         const count = small ? 12000 : 30000;
         const seeds = new Float32Array(count * 2).map(() => Math.random());
@@ -393,12 +386,12 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
             return { points, reveal };
         };
 
-        const form = async (next: BrowserSkill | null, { ms = FORM_MS, origin }: { ms?: number; origin?: Points } = {}) => {
+        const form = async (next: BrowserSkill | null, { ms = FORM_MS }: { ms?: number } = {}) => {
             const id = ++request;
             const result = await target(next);
             if (disposed || id !== request || !result) return;
             const now = performance.now();
-            from = origin ?? capture(now);
+            from = capture(now);
             to = result.points;
             start = now;
             duration = ms;
@@ -417,38 +410,8 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
             wake();
         };
 
-        /** Every particle starts inside one of the skill icons, in that skill's colour. */
-        const fromIcons = (): Points | null => {
-            const c = layer.getBoundingClientRect();
-            const probe = surface(1, 1, 1);
-            const icons = [...canvas.closest('.browser')!.querySelectorAll<HTMLElement>('.hero-node-soft')]
-                .filter(el => el.offsetParent)
-                .map(el => {
-                    const r = el.getBoundingClientRect();
-                    if (!probe) return null;
-                    probe.fillStyle = getComputedStyle(el).getPropertyValue('--c').trim();
-                    probe.fillRect(0, 0, 1, 1);
-                    return { x: r.left + r.width / 2 - c.left, y: r.top + r.height / 2 - c.top, rgb: probe.getImageData(0, 0, 1, 1).data };
-                })
-                .filter(i => i !== null)
-                .sort((a, b) => a.x - b.x);
-            if (!icons.length) return null;
-            const xy = new Float32Array(count * 2);
-            const rgba = new Uint8Array(count * 4);
-            for (let i = 0; i < count; i++) {
-                const icon = icons[Math.min(icons.length - 1, Math.floor((i + Math.random() * count * .2) / (count * 1.2) * icons.length))];
-                const angle = Math.random() * Math.PI * 2;
-                const r = Math.sqrt(Math.random()) * 20;
-                xy[i * 2] = icon.x + Math.cos(angle) * r;
-                xy[i * 2 + 1] = icon.y + Math.sin(angle) * r;
-                rgba.set(icon.rgb.subarray(0, 3), i * 4);
-                // Fade in on the way, so they emerge from the icons rather than covering them.
-                rgba[i * 4 + 3] = 0;
-            }
-            return { xy, rgba };
-        };
-
         const settle = () => {
+            if (!to) return;
             resize();
             void form(skillRef.current, { ms: 0 });
         };
@@ -473,17 +436,19 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
         const themes = new MutationObserver(settle);
         const scheme = window.matchMedia('(prefers-color-scheme: light)');
 
-        void document.fonts.ready.then(async () => {
+        void document.fonts.ready.then(() => {
             if (disposed) return;
-            resize();
-            name.dataset.live = '';
-            const play = !introduced && introRef.current && !skillRef.current && window.scrollY < 40;
-            introduced = true;
-            const origin = play ? fromIcons() : null;
-            if (origin) await form(null, { ms: INTRO_MS, origin });
-            else settle();
-            if (disposed) return;
-            showRef.current = next => void form(next);
+            const show = async (next: BrowserSkill | null) => {
+                if (!to) {
+                    // First search: start from the name exactly as it stands.
+                    resize();
+                    await form(null, { ms: 0 });
+                }
+                await form(next);
+            };
+            showRef.current = next => void show(next);
+            // The page can open with a search already in the URL.
+            if (skillRef.current) void show(skillRef.current);
             window.addEventListener('resize', onResize);
             canvas.addEventListener('webglcontextlost', lost);
             themes.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

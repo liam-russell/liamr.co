@@ -335,13 +335,6 @@
   opacity: var(--solid, 1);
 }
 
-/* A ghost of the name for the particles to fill in. Without them it simply fades up. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-name:not([data-live]) {
-    animation: name-in 600ms ease-out 1200ms backwards;
-  }
-}
-
 .hero-skill-face {
   position: absolute;
   opacity: var(--solid, 0);
@@ -907,12 +900,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes name-in {
-  from {
-    opacity: .1;
   }
 }
 
