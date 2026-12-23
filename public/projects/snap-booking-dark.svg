@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="208" viewBox="0 0 240 208" fill="none">
+  <title>Snap Booking — mark</title>
+  <desc>For dark chrome — the calendar goes near-white so the mark never becomes a violet blob. Canvas is the exact ink box (60x52 units at 4x). Transparent, no background.</desc>
+  <defs>
+    <clipPath id="cut"><rect x="0" y="32" width="240" height="176" rx="40"></rect></clipPath>
+  </defs>
+    <rect x="56" y="0" width="24" height="48" rx="12" fill="#F5F3FF"></rect>
+    <rect x="160" y="0" width="24" height="48" rx="12" fill="#F5F3FF"></rect>
+    <g clip-path="url(#cut)">
+      <polygon points="-8,-16 248,-16 -8,240" fill="#F5F3FF"></polygon>
+      <polygon points="8,240 248,240 248,0" fill="#3E0087"></polygon>
+      <rect x="0" y="32" width="240" height="44" fill="#6010C4"></rect>
+    </g>
+</svg>

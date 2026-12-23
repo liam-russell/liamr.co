@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowDownIcon, ArrowUpRightIcon, ChevronDownIcon, SearchIcon, XIcon } from 'lucide-react';
+import Image from 'next/image';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { FOCUS_SEARCH_EVENT, PENDING_FOCUS_KEY } from '@/components/command-k';
 import { moveSpotlight } from '@/components/backdrop';
@@ -722,9 +723,14 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                             }}
                             className="project-card relative flex items-center justify-between gap-2.5 rounded-2xl px-[22px] py-5 text-foreground"
                         >
-                            <div className="flex min-w-0 flex-col gap-[3px]">
-                                <span className="font-serif text-lg font-semibold">{p.name}</span>
-                                <span className="font-mono text-xs text-muted">{p.host}<NewTab /></span>
+                            <div className="flex min-w-0 items-center gap-3.5">
+                                {/* Decorative: the project's name is right beside it. */}
+                                <Image src={p.logo} alt="" width={40} height={40} loading="eager" className={cn('size-10 flex-none object-contain', p.logoDark && 'show-light')} />
+                                {p.logoDark && <Image src={p.logoDark} alt="" width={40} height={40} loading="eager" className="show-dark size-10 flex-none object-contain" />}
+                                <div className="flex min-w-0 flex-col gap-[3px]">
+                                    <span className="font-serif text-lg font-semibold">{p.name}</span>
+                                    <span className="font-mono text-xs text-muted">{p.host}<NewTab /></span>
+                                </div>
                             </div>
                             <ArrowUpRightIcon size={18} className="flex-none text-muted" aria-hidden="true" />
                         </a>
