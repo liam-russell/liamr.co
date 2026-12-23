@@ -81,7 +81,6 @@ export default async function OgImage({ params }: { params: Promise<{ key: strin
                     </svg>
                 )}
                 {deviconDataUri && (
-                    // eslint-disable-next-line @next/next/no-img-element
                     <img src={deviconDataUri} width={120} height={120} alt="" style={{ marginBottom: 32 }} />
                 )}
                 {!icon.path && !deviconDataUri && (

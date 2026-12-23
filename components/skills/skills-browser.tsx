@@ -119,6 +119,8 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
         const urlQ = params.get('q') ?? '';
         const urlArea = params.get('area') as AreaId | null;
         const urlOpen = params.get('open');
+        // The page is prerendered without the query string, so this state can only be set after hydration.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         if (urlQ) setQ(urlQ);
         if (urlArea && areaById[urlArea] && !pending?.area) setExpanded(urlArea);
         if (urlOpen && byKey[urlOpen] && !pending?.open) {
