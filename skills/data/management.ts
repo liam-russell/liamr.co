@@ -51,7 +51,7 @@ const management = [
         title: 'Team Management',
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Expert,
-        description: 'I manage cross-functional engineering teams — running regular 1:1s, setting growth goals, conducting performance reviews, and participating in hiring. I focus on building autonomous teams with high trust and clear ownership.',
+        description: 'I lead small engineering teams as a technical lead: running sprints and 1:1s, sharing out work by strengths and interests, and taking part in hiring. I focus on building autonomous teams with high trust and clear ownership.',
         relatedSkillKeys: ['agile', 'mentoring', 'scoping'],
     },
     {
@@ -131,7 +131,7 @@ const management = [
         title: 'Technical Leadership',
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Expert,
-        description: 'As a lead engineer I set technical direction and standards, record decisions so they outlive the conversation, and own the platform end to end, from architecture to on-call.',
+        description: 'As a lead engineer I set technical direction and standards, record decisions so they outlive the conversation, and own the platform end to end, from architecture to production.',
         link: 'https://staffeng.com/guides/staff-archetypes/',
         relatedSkillKeys: ['architecture-decision-records', 'mentoring', 'team-management', 'technical-evaluation'],
     },

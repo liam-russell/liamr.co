@@ -12,7 +12,6 @@ const icons = [
   { slug: 'dynamodb', variant: 'original' },
   { slug: 'css3', variant: 'original' },
   { slug: 'sonarqube', variant: 'original' },
-  { slug: 'grpc', variant: 'original' },
 ];
 
 async function main() {

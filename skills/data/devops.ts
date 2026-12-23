@@ -247,10 +247,9 @@ const devops = [
         title: 'Incident Response',
         categories: [SkillCategory.DevOps, SkillCategory.Security],
         proficiency: SkillProficiency.Proficient,
-        description: "I triage and resolve production incidents calmly, communicate clearly while they're happening, and follow up with blameless write-ups and fixes that stop them recurring.",
+        description: "I triage and resolve production incidents calmly, communicate clearly while they're happening, and follow up with fixes that stop them recurring.",
         relatedSkillKeys: ['monitoring', 'logging', 'bug-triage'],
         subSkills: [
-            { name: 'Datadog On-Call', url: 'https://docs.datadoghq.com/service_management/on-call/' },
             { name: 'Instatus', url: 'https://instatus.com/' },
             { name: 'Runbooks', url: 'https://en.wikipedia.org/wiki/Runbook' }
         ]

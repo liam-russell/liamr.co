@@ -188,7 +188,7 @@ const cloud = [
         title: 'Elasticsearch',
         categories: [SkillCategory.Databases, SkillCategory.Cloud],
         proficiency: SkillProficiency.Learning,
-        description: 'I have used Elasticsearch for full-text search across documents and structured data in production applications.',
+        description: 'I am learning Elasticsearch for full-text search across documents and structured data.',
         link: 'https://www.elastic.co/elasticsearch',
         relatedSkillKeys: ['aws', 'database-design'],
     },
@@ -281,7 +281,6 @@ const cloud = [
             { name: 'APM (dd-trace)', url: 'https://docs.datadoghq.com/tracing/' },
             { name: 'Log Management', url: 'https://docs.datadoghq.com/logs/' },
             { name: 'Monitors', url: 'https://docs.datadoghq.com/monitors/' },
-            { name: 'Datadog On-Call', url: 'https://docs.datadoghq.com/service_management/on-call/' },
             { name: 'RUM', url: 'https://docs.datadoghq.com/real_user_monitoring/' },
         ]
     },

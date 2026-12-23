@@ -163,7 +163,6 @@ const iconMap: Record<string, Omit<SkillIconData, 'initial'>> = {
     'zod': si(siZod),
     'openapi': si(siOpenapiinitiative),
     'openid-connect': si(siOpenid),
-    'grpc': devicon('grpc', '244C5A'),
     'https': si(siLetsencrypt),
     'security-best-practices': si(siOwasp),
     'owasp': si(siOwasp),

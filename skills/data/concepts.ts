@@ -73,24 +73,12 @@ const concepts = [
         title: 'Websockets',
         categories: [SkillCategory.Concepts],
         description: "I have used Websockets to build real-time applications. I have developed from-scratch implementations and used libraries such as SignalR and cloud tools such as AWS API Gateway.",
-        relatedSkillKeys: ['aws', 'csharp', 'javascript', 'grpc'],
+        relatedSkillKeys: ['aws', 'csharp', 'javascript'],
         proficiency: SkillProficiency.Expert,
         link: 'https://en.wikipedia.org/wiki/WebSocket',
         subSkills: [
             { name: 'SignalR', url: 'https://dotnet.microsoft.com/apps/aspnet/signalr' },
             { name: 'AWS API Gateway', url: 'https://aws.amazon.com/api-gateway/' },
-        ]
-    },
-    {
-        key: 'grpc',
-        title: 'gRPC',
-        categories: [SkillCategory.Concepts],
-        description: "I have started to use gRPC for building high-performance APIs.",
-        relatedSkillKeys: ['csharp', 'websockets'],
-        proficiency: SkillProficiency.Learning,
-        link: 'https://grpc.io/',
-        subSkills: [
-            { name: 'MassTransit', url: 'https://masstransit.io/' },
         ]
     },
     {
@@ -365,7 +353,7 @@ const concepts = [
         categories: [SkillCategory.Concepts, SkillCategory.Backend],
         proficiency: SkillProficiency.Expert,
         description: "I design consistent, well-documented APIs with clear versioning strategies, pagination, error contracts, and rate limiting. I favour contract-first design using OpenAPI specs.",
-        relatedSkillKeys: ['rest', 'openapi', 'asyncapi', 'grpc', 'websockets', 'webapi'],
+        relatedSkillKeys: ['rest', 'openapi', 'asyncapi', 'websockets', 'webapi'],
         link: 'https://swagger.io/resources/articles/best-practices-in-api-design/',
         subSkills: [
             { name: 'Versioning', url: 'https://restfulapi.net/versioning/' },
@@ -379,7 +367,7 @@ const concepts = [
         categories: [SkillCategory.Concepts, SkillCategory.Backend, SkillCategory.Cloud],
         proficiency: SkillProficiency.Expert,
         description: "I have designed and operated microservice architectures in production. Distribution is powerful for independent scaling and deployment, but I apply it deliberately — extracting services when there is a clear domain boundary and operational need rather than defaulting to it upfront.",
-        relatedSkillKeys: ['modular-monolith', 'event-driven-architecture', 'docker', 'aws', 'horizontal-scaling', 'api-design', 'grpc'],
+        relatedSkillKeys: ['modular-monolith', 'event-driven-architecture', 'docker', 'aws', 'horizontal-scaling', 'api-design'],
         link: 'https://microservices.io/',
         subSkills: [
             { name: 'Service Discovery', url: 'https://microservices.io/patterns/service-registry.html' },
