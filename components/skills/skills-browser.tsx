@@ -503,7 +503,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                             <span className="text-gradient font-light">Russell</span>
                         </h1>
                         <p data-reveal="" style={{ '--i': 4 } as CSSProperties} className="mx-auto mb-0 mt-[clamp(18px,3vh,32px)] max-w-[42ch] text-balance font-serif text-[clamp(17px,1.7vw,24px)] leading-[1.5] text-foreground/80">
-                            I lead teams and design systems that turn complex problems into dependable software <span className="text-gradient font-medium">in the AI-native era.</span>
+                            I design systems and help teams turn complex problems into dependable software <span className="text-gradient font-medium">in the AI-native era.</span>
                         </p>
                     </div>
                 </section>
