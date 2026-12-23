@@ -65,7 +65,7 @@ export default async function SkillPage({ params }: Params) {
                     >
                         <div className="flex flex-wrap items-center gap-[18px]">
                             <ViewTransition name="skill-icon">
-                                <div className="lit"><RingIcon skill={skill} size={76} svgs={svgs} /></div>
+                                <div className="lit [--star-gap:var(--panel)]"><RingIcon skill={skill} size={76} svgs={svgs} /></div>
                             </ViewTransition>
                             <div className="min-w-0 flex-1">
                                 <ViewTransition name="skill-title">
