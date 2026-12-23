@@ -315,11 +315,11 @@
 .hero-name {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(64px, min(14.6vw, 25svh), 260px);
-  font-weight: 800;
-  line-height: .95;
-  letter-spacing: -0.055em;
-  /* Wider than the page column on purpose. */
+  font-size: clamp(64px, min(10.2vw, 20svh), 190px);
+  /* Also the weight skill titles take when the name re-forms into one. */
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
   white-space: nowrap;
   color: var(--fg);
   opacity: var(--solid, 1);
@@ -402,6 +402,13 @@
   transition: width .4s var(--ease), border-color .18s, background-color .3s;
 }
 
+/* Leave room for the skills either side. */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .search-bar:not([data-stuck]) {
+    width: 51vw;
+  }
+}
+
 .search-bar:focus-within {
   border-color: rgba(59, 130, 246, .6);
 }
@@ -441,15 +448,8 @@
   overflow-x: clip;
   translate: -50% 0;
   background:
-    radial-gradient(46% 24% at 50% 76%, rgba(14, 165, 233, calc(var(--glow1) * 2.2)), transparent 100%),
-    radial-gradient(60% 56% at 50% 40%, rgba(37, 99, 235, calc(var(--glow1) * 2.4)), transparent 100%);
-  transition: opacity .3s;
-}
-
-/* Out of the way once the skills have the screen. */
-.browser[data-stuck] .hero-field {
-  opacity: 0;
-  pointer-events: none;
+    radial-gradient(46% 24% at 50% 76%, rgba(14, 165, 233, calc(var(--glow1) * 1.5)), transparent 100%),
+    radial-gradient(60% 56% at 50% 40%, rgba(37, 99, 235, calc(var(--glow1) * 1.8)), transparent 100%);
 }
 
 .hero-field-inner {
@@ -466,8 +466,8 @@
   height: 100%;
   overflow: visible;
   stroke: var(--c);
-  stroke-width: 2;
-  stroke-opacity: .7;
+  stroke-width: 1.25;
+  stroke-opacity: .55;
   stroke-linecap: round;
   /* Lines fade out where they would run behind the text. */
   -webkit-mask-image: radial-gradient(44% 40% at 50% 50%, rgba(0, 0, 0, .06) 55%, #000 100%);
@@ -478,11 +478,14 @@
   position: absolute;
   left: var(--x);
   top: var(--y);
-  width: 58px;
-  height: 58px;
-  margin: -29px 0 0 -29px;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
   cursor: pointer;
-  transition: opacity .3s;
+  /* --f is how close the pointer is, 0 to 1. */
+  opacity: calc(var(--o) * .42 + var(--f, 0) * .6);
+  filter: blur(calc(1.6px * (1 - min(1, var(--f, 0) * 1.8))));
+  transition: opacity .3s, filter .3s;
   animation: node-in 700ms var(--ease) backwards;
   animation-delay: calc(200ms + var(--d));
 }
@@ -504,9 +507,11 @@
   top: calc(100% + 9px);
   left: 50%;
   translate: -50% 0;
-  max-width: 150px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  pointer-events: none;
   font-family: var(--font-serif);
   font-size: 13px;
   font-weight: 600;
@@ -516,7 +521,7 @@
 }
 
 .hero-node[data-s=off] {
-  opacity: .2;
+  opacity: .14;
 }
 
 /* Keep labels on screen at the edges. */
@@ -531,21 +536,30 @@
   translate: none;
 }
 
-.hero-node:is([data-s=on], [data-s=near]) .hero-node-disc {
+.hero-node:is([data-s=on], [data-s=near], [data-s=hit]) .hero-node-disc {
   background: color-mix(in srgb, var(--c) 18%, var(--chip));
   border-color: var(--c);
 }
 
-.hero-node[data-s=on] {
+.hero-node:is([data-s=on], [data-s=near], [data-s=hit]) {
+  opacity: 1;
+  filter: none;
+}
+
+.hero-node[data-active] {
   z-index: 1;
 }
 
-.hero-node[data-s=on] .hero-node-disc {
-  scale: 1.22;
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 16%, transparent), 0 10px 36px -4px color-mix(in srgb, var(--c) 70%, transparent);
+.hero-node-symbol {
+  color: var(--c);
 }
 
-.hero-node[data-s=on] .hero-node-label {
+.hero-node:is([data-s=on], [data-s=hit]) .hero-node-disc {
+  scale: 1.25;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 16%, transparent), 0 4px 20px -2px color-mix(in srgb, var(--c) 60%, transparent);
+}
+
+.hero-node[data-active] .hero-node-label {
   opacity: 1;
 }
 
@@ -553,9 +567,9 @@
   .hero-node {
     left: var(--mx);
     top: var(--my);
-    width: 44px;
-    height: 44px;
-    margin: -22px 0 0 -22px;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
   }
 
   /* Search results take the space under the bar. */
@@ -595,7 +609,7 @@
   }
 
   .hero-name {
-    font-size: clamp(64px, 25vw, 150px);
+    font-size: clamp(60px, 21vw, 130px);
   }
 }
 

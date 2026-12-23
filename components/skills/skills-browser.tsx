@@ -478,7 +478,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
 
     return (
         <>
-            <div className={cn('browser relative', revealed && 'revealed')} data-stuck={stuck || undefined}>
+            <div className={cn('browser relative', revealed && 'revealed')}>
                 <HeroField data={data} hits={hits} onOpen={openFromHero} />
                 <HeroParticles nameRef={nameRef} skill={quickMatches[0]?.skill ?? null} svgs={svgs} intro={!pending} />
 
@@ -493,10 +493,10 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                     </div>
                     <div className="my-auto flex flex-col items-center py-8 text-center">
                         <h1 ref={nameRef} className="hero-name">
-                            <span>Liam</span>{' '}
-                            <span className="text-gradient">Russell</span>
+                            <span className="font-semibold">Liam</span>{' '}
+                            <span className="font-light">Russell</span>
                         </h1>
-                        <p data-reveal="" style={{ '--i': 4 } as CSSProperties} className="mx-auto mb-0 mt-[clamp(18px,3vh,32px)] max-w-[36ch] text-balance font-serif text-[clamp(18px,2.1vw,30px)] leading-[1.4] text-foreground/90">
+                        <p data-reveal="" style={{ '--i': 4 } as CSSProperties} className="mx-auto mb-0 mt-[clamp(18px,3vh,32px)] max-w-[36ch] text-balance font-serif text-[clamp(17px,1.7vw,24px)] leading-[1.5] text-foreground/80">
                             I’m an experienced technical lead, excelling in delivering intricate, quality software <span className="text-gradient font-medium">in the AI-native era.</span>
                         </p>
                     </div>

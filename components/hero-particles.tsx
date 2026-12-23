@@ -31,21 +31,21 @@ void main() {
     float lift = sin(3.14159265 * e);
     vec2 delta = a_to - a_from;
     vec2 p = a_from + delta * e;
-    p += vec2(-delta.y, delta.x) * lift * (a_seed.y - .5) * .5;
-    p += vec2(sin(p.y * .021 + a_seed.x * 6.), cos(p.x * .017 + a_seed.y * 6.)) * lift * 26.;
+    p += vec2(-delta.y, delta.x) * lift * (a_seed.y - .5) * .16;
+    p += vec2(sin(p.y * .021 + a_seed.x * 6.), cos(p.x * .017 + a_seed.y * 6.)) * lift * 9.;
 
     vec2 away = p - u_pointer.xy;
     float d = max(length(away), .001);
     float push = max(0., 1. - d / u_radius);
     push = push * push * (3. - 2. * push) * u_pointer.z;
     vec2 n = away / d;
-    p += (n * (.35 + a_seed.x) + vec2(-n.y, n.x) * (a_seed.y - .2)) * push * 62.;
+    p += (n * (.35 + a_seed.x) + vec2(-n.y, n.x) * (a_seed.y - .2)) * push * 20.;
 
     gl_Position = vec4(p.x / u_size.x * 2. - 1., 1. - p.y / u_size.y * 2., 0., 1.);
     v_heat = max(lift, push);
-    gl_PointSize = u_point * u_dpr * (1. + v_heat * (a_seed.y * .9 - .1));
+    gl_PointSize = u_point * u_dpr * (1. + v_heat * a_seed.y * .25);
     v_color = mix(a_from_color, a_to_color, e);
-    v_color.a *= mix(1., smoothstep(0., .12, push), u_solid) * mix(1., .55 + a_seed.x * .45, v_heat);
+    v_color.a *= mix(1., smoothstep(0., .12, push), u_solid) * mix(1., .3 + a_seed.x * .45, v_heat);
 }`;
 
 const FRAGMENT = `
@@ -65,11 +65,11 @@ interface Points {
     rgba: Uint8Array;
 }
 
-const FORM_MS = 1150;
-const INTRO_MS = 2100;
-const HOLE_RADIUS = 210;
+const FORM_MS = 900;
+const INTRO_MS = 1700;
+const HOLE_RADIUS = 120;
 /** The pointer's effect heals after resting this long. */
-const REST_MS = 900;
+const REST_MS = 500;
 
 // The assembly plays once per page load, not on every return to the home page.
 let introduced = false;
@@ -129,26 +129,15 @@ const fontOf = (style: CSSStyleDeclaration, size = style.fontSize) => `${style.f
 
 /** Paints the heading exactly where the browser laid it out, letter by letter, so the hand-over is invisible. */
 function paintName(ctx: CanvasRenderingContext2D, name: HTMLElement, origin: DOMRect) {
-    const style = getComputedStyle(name);
-    const stops = getComputedStyle(document.documentElement).getPropertyValue('--text-gradient').match(/#[0-9a-f]{6}/gi) ?? [];
-    ctx.font = fontOf(style);
     ctx.textBaseline = 'alphabetic';
 
     for (const span of name.querySelectorAll('span')) {
         const text = span.firstChild;
         if (!text) continue;
-        if (span.classList.contains('text-gradient') && stops.length) {
-            // Same geometry as a 135deg CSS gradient.
-            const b = span.getBoundingClientRect();
-            const cx = b.left - origin.left + b.width / 2;
-            const cy = b.top - origin.top + b.height / 2;
-            const half = (b.width + b.height) / 4;
-            const gradient = ctx.createLinearGradient(cx - half, cy - half, cx + half, cy + half);
-            stops.forEach((stop, i) => gradient.addColorStop([0, .4, 1][i] ?? 1, stop));
-            ctx.fillStyle = gradient;
-        } else {
-            ctx.fillStyle = style.color;
-        }
+        // Each half of the name has its own weight and colour.
+        const style = getComputedStyle(span);
+        ctx.font = fontOf(style);
+        ctx.fillStyle = style.color;
         const range = document.createRange();
         [...(text.textContent ?? '')].forEach((letter, i) => {
             range.setStart(text, i);
@@ -194,7 +183,7 @@ async function loadSvg(markup: string): Promise<HTMLImageElement | null> {
 /** Paints a skill's logo and title into the space the name normally fills. */
 function paintSkill(ctx: CanvasRenderingContext2D, skill: BrowserSkill, logo: HTMLImageElement | null, style: CSSStyleDeclaration, color: string, width: number, height: number) {
     const hasLogo = !!(skill.icon.path || logo);
-    const max = Math.min(parseFloat(style.fontSize) * .92, height);
+    const max = Math.min(parseFloat(style.fontSize) * .86, height);
     ctx.textBaseline = 'alphabetic';
     ctx.letterSpacing = '0px';
 
@@ -204,7 +193,7 @@ function paintSkill(ctx: CanvasRenderingContext2D, skill: BrowserSkill, logo: HT
         const lines = balance(skill.title, n);
         ctx.font = fontOf(style, '100px');
         const widest = Math.max(...lines.map((l, i) => ctx.measureText(l).width + (hasLogo && !i ? 112 : 0)));
-        const size = Math.min(max, height / (lines.length * 1.02), width / widest * 100);
+        const size = Math.min(max, height / (lines.length * 1.02 + .2), width / widest * 100);
         if (size > best.size * 1.05) best = { size, lines };
     }
 
@@ -257,7 +246,7 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
         if (!gl || !program) return;
 
         const small = window.innerWidth < 640;
-        const count = small ? 16000 : 46000;
+        const count = small ? 12000 : 30000;
         const seeds = new Float32Array(count * 2).map(() => Math.random());
         let from: Points = { xy: new Float32Array(count * 2), rgba: new Uint8Array(count * 4) };
         let to: Points | null = null;
@@ -350,8 +339,8 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
                 gl.uniform1f(u.time, t);
                 gl.uniform1f(u.solid, solid);
                 gl.uniform1f(u.radius, HOLE_RADIUS);
-                gl.uniform1f(u.point, small ? 1.9 : 2.3);
-                gl.uniform1f(u.glow, isDark() ? .75 : 0);
+                gl.uniform1f(u.point, small ? 1.3 : 1.6);
+                gl.uniform1f(u.glow, isDark() ? .3 : 0);
                 gl.uniform3f(u.pointer, pointer.x, pointer.y, pointer.strength);
                 gl.drawArrays(gl.POINTS, 0, count);
             }
@@ -381,10 +370,10 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
                 const lift = Math.sin(Math.PI * e);
                 const dx = to.xy[i * 2] - from.xy[i * 2];
                 const dy = to.xy[i * 2 + 1] - from.xy[i * 2 + 1];
-                const x = from.xy[i * 2] + dx * e - dy * lift * (sy - .5) * .5;
-                const y = from.xy[i * 2 + 1] + dy * e + dx * lift * (sy - .5) * .5;
-                xy[i * 2] = x + Math.sin(y * .021 + sx * 6) * lift * 26;
-                xy[i * 2 + 1] = y + Math.cos(x * .017 + sy * 6) * lift * 26;
+                const x = from.xy[i * 2] + dx * e - dy * lift * (sy - .5) * .16;
+                const y = from.xy[i * 2 + 1] + dy * e + dx * lift * (sy - .5) * .16;
+                xy[i * 2] = x + Math.sin(y * .021 + sx * 6) * lift * 9;
+                xy[i * 2 + 1] = y + Math.cos(x * .017 + sy * 6) * lift * 9;
                 for (let c = 0; c < 4; c++) rgba[i * 4 + c] = from.rgba[i * 4 + c] + (to.rgba[i * 4 + c] - from.rgba[i * 4 + c]) * e;
             }
             return { xy, rgba };
@@ -403,13 +392,13 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
             // Longer titles may use a little more room than the name does.
             const extra = next ? Math.max(0, Math.min(width - 48, 1180) - rect.width) / 2 : 0;
             const w = rect.width + extra * 2;
-            const ctx = surface(w, rect.height, small ? 1.5 : 1);
+            const ctx = surface(w, rect.height, 1.5);
             if (!ctx) return null;
             const paint = (c: CanvasRenderingContext2D) => next
                 ? paintSkill(c, next, logo, getComputedStyle(name), isDark() ? next.icon.dark : next.icon.light, w, rect.height)
                 : paintName(c, name, rect);
             paint(ctx);
-            const points = sample(ctx, small ? 1.5 : 1, x - extra, y, count);
+            const points = sample(ctx, 1.5, x - extra, y, count);
             if (!points) return null;
             if (!next) return { points };
 
