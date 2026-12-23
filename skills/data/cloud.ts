@@ -8,11 +8,7 @@ const cloud = [
         title: 'Serverless compute',
         categories: [SkillCategory.Backend, SkillCategory.Cloud],
         proficiency: SkillProficiency.Expert,
-        description: "I have years of experience with the AWS Lambda serverless platform, " +
-            "and deploying scalable C# .NET, NodeJS and Python applications to it. " +
-            "I'm a strong advocate for serverless technologies as a whole, and feel they will " +
-            "play a central part in future web systems' architecture and best-practices. " +
-            "Related tools and services include the CDK, Serverless Application Model and CloudFormation.",
+        description: 'I have years of experience with AWS Lambda, and have deployed C#, Node.js and Python applications to it. I am a strong advocate for serverless and expect it to play a big part in how web systems are built.',
         link: 'https://aws.amazon.com/serverless/',
         relatedSkillKeys: ['aws', 'csharp', 'nodejs', 'nextjs'],
         subSkills: [
@@ -27,7 +23,7 @@ const cloud = [
         title: 'Amazon Web Services (AWS)',
         categories: [SkillCategory.Cloud, SkillCategory.Backend, SkillCategory.Databases, SkillCategory.Servers, SkillCategory.DevOps],
         proficiency: SkillProficiency.Expert,
-        description: 'I have extensive experience with many AWS services, and have architected multiple cloud-native products using AWS infrastructure. I have attended many AWS events and have a deep understanding of the AWS ecosystem.',
+        description: 'I have used AWS extensively and architected several cloud products on it. I have also been to many AWS events.',
         link: 'https://aws.amazon.com/',
         relatedSkillKeys: ['serverless', 'cicd', 'docker'],
         subSkills: [
@@ -71,7 +67,7 @@ const cloud = [
         title: 'Vercel',
         categories: [SkillCategory.Cloud, SkillCategory.Frontend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I have used Vercel to deploy multiple NextJS applications, and have experience with their serverless functions and environment variables.',
+        description: 'I have deployed several Next.js applications to Vercel, and have used its serverless functions and environment variables.',
         link: 'https://vercel.com/',
         relatedSkillKeys: ['nextjs', 'serverless']
     },
@@ -89,7 +85,7 @@ const cloud = [
         title: 'SST',
         categories: [SkillCategory.Cloud, SkillCategory.DevOps, SkillCategory.Frontend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I have used SST (Serverless Stack) to deploy Next.js applications to AWS, taking advantage of its infrastructure-as-code approach built on Pulumi and native AWS services.',
+        description: 'I have used SST (Serverless Stack), which is built on Pulumi, to deploy Next.js applications to AWS with the infrastructure defined in code.',
         link: 'https://sst.dev/',
         relatedSkillKeys: ['nextjs', 'aws', 'serverless', 'infrastructure-as-code']
     },
@@ -98,8 +94,7 @@ const cloud = [
         title: 'Microsoft Azure',
         categories: [SkillCategory.Cloud, SkillCategory.DevOps],
         proficiency: SkillProficiency.Familiar,
-        description: 'I have extensive experience with Azure DevOps for CI/CD pipelines, build agents, and Git hosting. ' +
-            'I have used Azure container services for a prototype .NET deployment platform. My primary cloud experience is AWS, but the concepts transfer directly.',
+        description: 'I have extensive experience with Azure DevOps for CI/CD pipelines, build agents and Git hosting, and have used Azure container services for a prototype .NET deployment platform. Most of my cloud experience is with AWS.',
         link: 'https://azure.microsoft.com/',
         relatedSkillKeys: ['aws', 'cicd', 'docker', 'csharp'],
         subSkills: [
@@ -114,7 +109,7 @@ const cloud = [
         title: 'AWS Bedrock',
         categories: [SkillCategory.Cloud, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I have used AWS Bedrock to integrate managed foundation models into production applications, including Anthropic Claude and Amazon Titan, with a focus on RAG pipelines and prompt orchestration.',
+        description: 'I have used AWS Bedrock to add foundation models, including Anthropic Claude and Amazon Titan, to production applications, with a focus on RAG pipelines and prompt orchestration.',
         link: 'https://aws.amazon.com/bedrock/',
         relatedSkillKeys: ['aws', 'llm-integration', 'csharp', 'javascript'],
         subSkills: [
@@ -129,7 +124,7 @@ const cloud = [
         title: 'Amazon DynamoDB',
         categories: [SkillCategory.Databases, SkillCategory.Cloud],
         proficiency: SkillProficiency.Proficient,
-        description: 'I have designed and operated DynamoDB tables for high-throughput, low-latency workloads. I understand single-table design patterns, GSI overloading, and capacity planning for both on-demand and provisioned modes.',
+        description: 'I have designed and run DynamoDB tables for high-throughput, low-latency workloads. I know single-table design, GSI overloading, and capacity planning for both on-demand and provisioned modes.',
         link: 'https://aws.amazon.com/dynamodb/',
         relatedSkillKeys: ['aws', 'database-design', 'serverless'],
         subSkills: [
@@ -159,7 +154,7 @@ const cloud = [
         title: 'DNS & Cloud Networking',
         categories: [SkillCategory.Cloud, SkillCategory.Concepts],
         proficiency: SkillProficiency.Proficient,
-        description: 'I configure and manage DNS records, VPCs, subnets, NAT gateways, and security groups on AWS. I understand DNS resolution, routing policies, and network isolation for production environments.',
+        description: 'I set up and manage DNS records, VPCs, subnets, NAT gateways and security groups on AWS, including routing policies and network isolation for production.',
         relatedSkillKeys: ['aws', 'load-balancing', 'https', 'infrastructure-as-code'],
         subSkills: [
             { name: 'Route 53', url: 'https://aws.amazon.com/route53/' },
@@ -173,7 +168,7 @@ const cloud = [
         title: 'Secrets Management',
         categories: [SkillCategory.Cloud, SkillCategory.Security],
         proficiency: SkillProficiency.Proficient,
-        description: 'I manage application secrets using dedicated secret stores rather than environment variables or config files. I have implemented secret rotation and least-privilege access patterns in production.',
+        description: 'I keep application secrets in dedicated secret stores, and have set up secret rotation and least-privilege access in production.',
         relatedSkillKeys: ['aws', 'cicd', 'security-best-practices', 'infrastructure-as-code'],
         subSkills: [
             { name: 'AWS Secrets Manager', url: 'https://aws.amazon.com/secrets-manager/' },
@@ -195,7 +190,7 @@ const cloud = [
         title: 'Resend',
         categories: [SkillCategory.Cloud, SkillCategory.Backend],
         proficiency: SkillProficiency.Familiar,
-        description: 'I use Resend for transactional email delivery in TypeScript applications, taking advantage of its React-based email templating and developer-friendly API.',
+        description: 'I use Resend to send transactional email from TypeScript applications, with templates written in React.',
         link: 'https://resend.com/',
         relatedSkillKeys: ['react', 'typescript', 'nodejs'],
     },
@@ -204,7 +199,7 @@ const cloud = [
         title: 'Cloudflare',
         categories: [SkillCategory.Cloud, SkillCategory.Servers],
         proficiency: SkillProficiency.Proficient,
-        description: "I deploy full-stack apps to Cloudflare Workers and run DNS and edge caching through Cloudflare. I like the edge model: fast cold starts, global by default, and infrastructure that stays cheap as it scales.",
+        description: 'I deploy full-stack apps to Cloudflare Workers, and use Cloudflare for DNS and edge caching. I like that Workers start quickly, run close to users and stay cheap as traffic grows.',
         link: 'https://www.cloudflare.com/',
         relatedSkillKeys: ['serverless', 'infrastructure-as-code', 'dns-networking', 'nextjs', 'caching'],
         subSkills: [
@@ -223,7 +218,7 @@ const cloud = [
         title: 'DuckDB',
         categories: [SkillCategory.Databases],
         proficiency: SkillProficiency.Proficient,
-        description: "I use DuckDB as an analytics engine over Parquet files in S3. It gives warehouse-style SQL without the warehouse bill, and I chose it over Snowflake after evaluating both.",
+        description: 'I use DuckDB to run SQL analytics over Parquet files in S3. It does the job of a data warehouse at a much lower cost, and I chose it over Snowflake after evaluating both.',
         link: 'https://duckdb.org/',
         relatedSkillKeys: ['data-lake', 'sql', 'aws'],
     },
@@ -232,7 +227,7 @@ const cloud = [
         title: 'Data Lakes & Analytics Pipelines',
         categories: [SkillCategory.Databases, SkillCategory.Cloud, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: "I design data platforms that land events in an S3 Parquet lake, transform them in scheduled batch jobs, and serve the results from Postgres. The goal is cheap, queryable history without running a warehouse.",
+        description: 'I design data platforms that store events as Parquet files in S3, transform them in scheduled batch jobs and serve the results from Postgres. This keeps history cheap to query without running a data warehouse.',
         relatedSkillKeys: ['duckdb', 'aws', 'postgresql', 'event-driven-architecture'],
         subSkills: [
             { name: 'Apache Parquet', url: 'https://parquet.apache.org/' },
@@ -246,7 +241,7 @@ const cloud = [
         title: 'Supabase',
         categories: [SkillCategory.Databases, SkillCategory.Cloud],
         proficiency: SkillProficiency.Proficient,
-        description: "I've built with Supabase and know it well, including Row Level Security and its auth. For my own projects I now prefer plain Postgres with a type-safe query layer, which keeps architectural choices open.",
+        description: 'I have built with Supabase and know it well, including Row Level Security and its auth. For my own projects I now prefer plain Postgres with a type-safe query layer, because it leaves more options open.',
         link: 'https://supabase.com/',
         relatedSkillKeys: ['postgresql', 'authentication'],
     },
@@ -255,7 +250,7 @@ const cloud = [
         title: 'Stripe',
         categories: [SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: "I integrate Stripe for payments in multi-tenant products: checkout, webhooks, and keeping billing state in sync with the app.",
+        description: 'I have integrated Stripe payments into multi-tenant products, including checkout, webhooks and keeping billing state in sync with the app.',
         link: 'https://stripe.com/',
         relatedSkillKeys: ['webhooks', 'api-design'],
         subSkills: [
@@ -272,7 +267,7 @@ const cloud = [
         title: 'Datadog',
         categories: [SkillCategory.Cloud, SkillCategory.DevOps],
         proficiency: SkillProficiency.Proficient,
-        description: 'I run production observability on Datadog, with APM tracing, log management, and monitors and paging policy defined in Terraform so every alert carries a priority and a reason to page.',
+        description: 'I use Datadog to monitor production systems, with APM tracing and log management. Monitors and paging rules are defined in Terraform, and every alert has a priority and a reason to page someone.',
         link: 'https://www.datadoghq.com/',
         relatedSkillKeys: ['monitoring', 'logging', 'terraform', 'incident-response'],
         subSkills: [
@@ -287,7 +282,7 @@ const cloud = [
         title: 'Transactional Email',
         categories: [SkillCategory.Backend, SkillCategory.Cloud],
         proficiency: SkillProficiency.Proficient,
-        description: 'I build transactional and lifecycle email with React Email templates, local capture in Mailpit during development, and delivery through AWS SES, Cloudflare Email Service or Resend.',
+        description: 'I build transactional and lifecycle email with React Email templates, test it locally with Mailpit, and send it through AWS SES, Cloudflare Email Service or Resend.',
         relatedSkillKeys: ['resend', 'aws', 'cloudflare', 'react'],
         subSkills: [
             { name: 'React Email', url: 'https://react.email/' },

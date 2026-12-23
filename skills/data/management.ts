@@ -8,7 +8,7 @@ const management = [
         title: 'Agile',
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Expert,
-        description: 'I have worked in Agile environments for many years. I have led sprint planning, retrospectives, and daily stand-ups across Scrum and Kanban teams, and adapted processes to fit the team rather than forcing a framework.',
+        description: 'I have worked in Agile environments for many years. I have led sprint planning, retrospectives and daily stand-ups in Scrum and Kanban teams, and changed the process to suit the team.',
         link: 'https://agilemanifesto.org/',
         relatedSkillKeys: ['jira', 'scoping', 'roadmapping', 'team-management'],
     },
@@ -35,7 +35,7 @@ const management = [
         title: 'Scoping & Estimation',
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Expert,
-        description: 'I break down ambiguous requirements into deliverable work items, produce effort estimates, and identify technical risks early. I have scoped projects ranging from small features to multi-quarter platform migrations.',
+        description: 'I break vague requirements down into pieces of work that can be delivered, estimate them, and look for technical risks early. I have scoped everything from small features to platform migrations lasting several quarters.',
         relatedSkillKeys: ['agile', 'roadmapping', 'team-management'],
     },
     {
@@ -43,7 +43,7 @@ const management = [
         title: 'Roadmapping',
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Proficient,
-        description: 'I build and maintain technical roadmaps, aligning engineering priorities with business goals. I facilitate trade-off discussions with stakeholders and adjust plans as requirements evolve.',
+        description: 'I build and maintain technical roadmaps that line engineering work up with business goals. I talk through trade-offs with stakeholders and adjust the plan as requirements change.',
         relatedSkillKeys: ['agile', 'scoping', 'team-management'],
     },
     {
@@ -51,7 +51,7 @@ const management = [
         title: 'Team Management',
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Proficient,
-        description: 'I lead small engineering teams as a technical lead: running sprints and 1:1s, sharing out work by strengths and interests, and taking part in hiring. I focus on building autonomous teams with high trust and clear ownership.',
+        description: 'I lead small engineering teams as a technical lead: running sprints and 1:1s, sharing out work by strengths and interests, and taking part in hiring. I give people clear ownership and trust them to get on with it.',
         relatedSkillKeys: ['agile', 'mentoring', 'scoping'],
     },
     {
@@ -81,7 +81,7 @@ const management = [
         subSkills: [
             { name: 'Figma Plugin API', url: 'https://www.figma.com/plugin-docs/' },
         ],
-        description: 'I implement designs from Figma and build design systems in code. I am also developing a Figma plugin and use Figma MCP servers for AI-powered design-to-code workflows.',
+        description: 'I implement designs from Figma and build design systems in code. I am also developing a Figma plugin, and use Figma MCP servers so AI tools can work from the designs.',
         link: 'https://www.figma.com/'
     },
     {
@@ -89,7 +89,7 @@ const management = [
         title: 'Security Audits & Compliance Documentation',
         categories: [SkillCategory.Security, SkillCategory.Management],
         proficiency: SkillProficiency.Proficient,
-        description: 'I have led security audits, produced compliance documentation, and implemented remediation plans aligned with frameworks such as the Essential Eight and OWASP ASVS. I have also participated in SOC 2 audit processes and evidence gathering.',
+        description: 'I have led security audits, written compliance documentation, and carried out remediation plans based on the Essential Eight and OWASP ASVS. I have also taken part in SOC 2 audits and gathered evidence for them.',
         relatedSkillKeys: ['owasp', 'security-best-practices', 'accessibility-audits', 'sast', 'qualys'],
         subSkills: [
             { name: 'Essential Eight', url: 'https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-explained' },
@@ -107,7 +107,7 @@ const management = [
         title: 'Mentoring & Code Review',
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Expert,
-        description: 'I mentor junior and mid-level engineers through regular 1:1s, pairing sessions, and thorough code reviews. I focus on raising the bar across the team rather than gatekeeping.',
+        description: 'I mentor junior and mid-level engineers through regular 1:1s, pairing and thorough code reviews. I use reviews to help people learn.',
         relatedSkillKeys: ['team-management', 'agile', 'documentation'],
     },
     {
@@ -115,7 +115,7 @@ const management = [
         title: 'Technical Evaluation & Build-vs-Buy',
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Proficient,
-        description: "I run documented bake-offs between vendors and approaches, weighing cost, lock-in and fit, then confine the winner behind an adapter so the decision stays reversible.",
+        description: 'I compare vendors and approaches in documented evaluations, weighing up cost, lock-in and fit. I then put the chosen one behind an adapter so it can be replaced later.',
         relatedSkillKeys: ['architecture-decision-records', 'scoping', 'roadmapping'],
     },
     {
@@ -123,7 +123,7 @@ const management = [
         title: 'Interviewing & Hiring',
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Proficient,
-        description: "I take part in hiring engineers, from designing practical interviews to assessing candidates fairly and helping new starters get productive quickly.",
+        description: 'I take part in hiring engineers, including designing practical interviews, assessing candidates and helping new starters settle in.',
         relatedSkillKeys: ['team-management', 'mentoring'],
     },
     {
@@ -131,7 +131,7 @@ const management = [
         title: 'Technical Leadership',
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Expert,
-        description: 'As a lead engineer I set technical direction and standards, record decisions so they outlive the conversation, and own the platform end to end, from architecture to production.',
+        description: 'As a lead engineer I set technical direction and standards, make sure decisions are recorded, and take responsibility for the platform from architecture through to production.',
         relatedSkillKeys: ['architecture-decision-records', 'mentoring', 'team-management', 'technical-evaluation'],
     },
     {
@@ -139,7 +139,7 @@ const management = [
         title: 'Stakeholder Communication',
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Proficient,
-        description: 'I explain technical trade-offs to product owners and non-technical colleagues in their terms, asking them product questions while keeping process and engineering calls with the engineers.',
+        description: 'I explain technical trade-offs to product owners and non-technical colleagues in plain language. I ask them the product questions and leave process and engineering decisions with the engineers.',
         relatedSkillKeys: ['technical-leadership', 'roadmapping', 'documentation'],
     },
     {
@@ -147,7 +147,7 @@ const management = [
         title: 'Cross-Team Collaboration',
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Proficient,
-        description: 'I work across team boundaries through versioned contracts and a single decision owner for each shared concern, such as the client/backend boundary between a platform team and a game team.',
+        description: 'I work with other teams using versioned contracts and one decision owner for each shared concern, such as the client/backend boundary between a platform team and a game team.',
         relatedSkillKeys: ['api-contracts', 'stakeholder-communication', 'documentation'],
     },
     {
@@ -155,7 +155,7 @@ const management = [
         title: 'Requirements & Discovery',
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Proficient,
-        description: 'I turn product goals into numbered functional requirements with acceptance criteria, and keep them traceable through issues, pull requests and QA passes.',
+        description: 'I turn product goals into numbered functional requirements with acceptance criteria, and track them through issues, pull requests and QA.',
         relatedSkillKeys: ['scoping', 'roadmapping', 'agile', 'stakeholder-communication'],
     },
     {
@@ -163,7 +163,7 @@ const management = [
         title: 'Developer Experience',
         categories: [SkillCategory.Management, SkillCategory.DevOps],
         proficiency: SkillProficiency.Expert,
-        description: 'I build the tooling that makes a team fast and safe: a one-command local stack, per-worktree isolated databases and ports so parallel work never collides, reproducible cloud dev environments, and guardrails that fail loudly.',
+        description: 'I build tooling that helps a team work quickly and safely. That includes a local stack that starts with one command, separate databases and ports for each worktree, reproducible cloud dev environments, and guardrails that make problems obvious.',
         relatedSkillKeys: ['docker', 'turborepo', 'cicd', 'ai-native-engineering'],
     },
     {
@@ -171,7 +171,7 @@ const management = [
         title: 'Engineering Process Design',
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Expert,
-        description: 'I design delivery processes that stay lightweight: issue-driven work from issue to pull request, long-lived epic branches that land as one PR when slices only deliver value together, required behaviour evidence on every UI change, and structured QA passes.',
+        description: 'I design lightweight delivery processes where work is tracked from issue to pull request. Every UI change needs evidence that it works, QA passes follow a set structure, and features that are only useful as a whole are built on an epic branch and merged as one PR.',
         relatedSkillKeys: ['agile', 'cicd', 'github-actions', 'release-management'],
     },
     {
@@ -179,7 +179,7 @@ const management = [
         title: 'Regulatory Compliance',
         categories: [SkillCategory.Management, SkillCategory.Security],
         proficiency: SkillProficiency.Proficient,
-        description: 'I work through regulatory requirements with counsel and turn them into engineering decisions, including GDPR, age-appropriate design and the UK Online Safety Act, and I keep a register of the decisions that need legal review.',
+        description: 'I work through regulatory requirements with lawyers and turn them into engineering decisions. This has included GDPR, age-appropriate design and the UK Online Safety Act. I also keep a register of the decisions that need legal review.',
         relatedSkillKeys: ['data-privacy', 'security-audits', 'architecture-decision-records'],
         subSkills: [
             { name: 'UK Online Safety Act', url: 'https://www.gov.uk/government/collections/online-safety-act' },

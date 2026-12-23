@@ -19,14 +19,14 @@ export interface Area {
 }
 
 export const areas: readonly Area[] = [
-    { id: 'architecture', title: 'Architecture', color: '#6366f1', pitch: 'Distributed, event-driven systems that scale sideways without falling over, with decisions written down so the code stays honest to them.' },
-    { id: 'platforms', title: 'Cloud & platforms', color: '#f59e0b', pitch: 'Infrastructure, data and delivery pipelines: the unglamorous foundations everything else stands on, all defined as code.' },
-    { id: 'fullstack', title: 'Back end & languages', color: '#22c55e', pitch: 'TypeScript and C#/.NET, with typed APIs end to end so front and back can’t quietly drift apart.' },
-    { id: 'interfaces', title: 'Front end', color: '#3b82f6', pitch: 'Fast, accessible, polished interfaces, from live drag-and-drop boards to visual page builders.' },
-    { id: 'ai', title: 'AI', color: '#8b5cf6', pitch: 'Agents, MCP and LLM features, with guardrails and human judgement around them.' },
-    { id: 'security', title: 'Security & accessibility', color: '#f43f5e', pitch: 'OWASP-minded design, auth done properly and WCAG 2.2 AA work, built in rather than bolted on.' },
-    { id: 'quality', title: 'Testing & quality', color: '#84cc16', pitch: 'Unit, integration and end-to-end coverage, so moving fast doesn’t mean breaking things.' },
-    { id: 'teams', title: 'Leading teams', color: '#ec4899', pitch: 'Technical direction, mentoring, code review standards and turning fuzzy ideas into shippable work.' },
+    { id: 'architecture', title: 'Architecture', color: '#6366f1', pitch: 'Distributed and event-driven systems that can grow, with the big decisions written down.' },
+    { id: 'platforms', title: 'Cloud & platforms', color: '#f59e0b', pitch: 'Cloud infrastructure, databases and delivery pipelines, all defined as code.' },
+    { id: 'fullstack', title: 'Back end & languages', color: '#22c55e', pitch: 'TypeScript and C#/.NET, with typed APIs shared between the front end and back end.' },
+    { id: 'interfaces', title: 'Front end', color: '#3b82f6', pitch: 'Fast, accessible interfaces, including live drag-and-drop boards and visual page builders.' },
+    { id: 'ai', title: 'AI', color: '#8b5cf6', pitch: 'Agents, MCP and LLM features, with guardrails and people making the important decisions.' },
+    { id: 'security', title: 'Security & accessibility', color: '#f43f5e', pitch: 'Secure design based on OWASP guidance, authentication, and accessibility work to WCAG 2.2 AA.' },
+    { id: 'quality', title: 'Testing & quality', color: '#84cc16', pitch: 'Unit, integration and end-to-end tests that catch problems before a release.' },
+    { id: 'teams', title: 'Leading teams', color: '#ec4899', pitch: 'Setting technical direction, mentoring, reviewing code and turning rough ideas into work a team can ship.' },
 ];
 
 export const areaById = Object.fromEntries(areas.map(a => [a.id, a])) as Record<AreaId, Area>;

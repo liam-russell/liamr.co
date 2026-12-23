@@ -8,7 +8,7 @@ const ai = [
         title: 'AI-Assisted Development',
         categories: [SkillCategory.AI],
         proficiency: SkillProficiency.Expert,
-        description: "I use AI coding tools daily to accelerate development — from autocomplete and inline suggestions to fully agentic workflows that plan, edit, and test across entire codebases. I've used AI-assisted development to modernise a 25-year-old codebase at pace that would have been impossible otherwise.",
+        description: 'I use AI coding tools every day, from autocomplete through to agents that plan, edit and test changes across a whole codebase. They let me modernise a 25-year-old codebase much faster than I could have by hand.',
         relatedSkillKeys: ['llm-integration', 'prompt-engineering', 'mcp'],
         subSkills: [
             { name: 'GitHub Copilot', url: 'https://github.com/features/copilot' },
@@ -23,7 +23,7 @@ const ai = [
         title: 'Claude Code',
         categories: [SkillCategory.AI],
         proficiency: SkillProficiency.Expert,
-        description: "Claude Code is my main development tool. I set the architecture and specifications, write the skills, hooks and repo instructions that keep agents on track, and run several in parallel, each in its own cloud environment.",
+        description: 'Claude Code is my main development tool. I set the architecture and specifications, and write the skills, hooks and repo instructions that agents work from. I run several at once, each in its own cloud environment.',
         link: 'https://code.claude.com/docs/en/overview',
         relatedSkillKeys: ['ai-assisted-development', 'ai-agents', 'mcp', 'ai-code-review', 'architecture-decision-records'],
         subSkills: [
@@ -37,7 +37,7 @@ const ai = [
         title: 'Model Context Protocol (MCP)',
         categories: [SkillCategory.AI],
         proficiency: SkillProficiency.Proficient,
-        description: "I integrate MCP servers to give AI agents access to external tools and data sources — browsers, databases, design tools, and custom APIs — enabling richer agentic workflows.",
+        description: 'I use MCP servers to connect AI agents to browsers, databases, design tools and custom APIs.',
         link: 'https://modelcontextprotocol.io/',
         relatedSkillKeys: ['ai-agents', 'ai-assisted-development'],
         subSkills: [
@@ -51,7 +51,7 @@ const ai = [
         title: 'AI Agent Orchestration',
         categories: [SkillCategory.AI, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: "I design and build AI agent systems with tool invocations, subagent delegation, and structured workflows. I have experience with multi-step agent pipelines that coordinate across code generation, web browsing, and data retrieval tasks.",
+        description: 'I design and build agent systems that call tools and hand work to subagents. My experience includes multi-step pipelines for code generation, web browsing and data retrieval.',
         relatedSkillKeys: ['llm-integration', 'mcp', 'prompt-engineering', 'ai-assisted-development'],
         subSkills: [
             { name: 'Microsoft Agent Framework', url: 'https://learn.microsoft.com/en-us/agent-framework/overview/' },
@@ -64,7 +64,7 @@ const ai = [
         title: 'Prompt Engineering',
         categories: [SkillCategory.AI],
         proficiency: SkillProficiency.Proficient,
-        description: "I design effective system prompts, few-shot examples, and structured output schemas for LLM-powered features. I apply chain-of-thought, tool-use, and retrieval-augmented generation patterns to get reliable, production-quality results from language models.",
+        description: 'I write system prompts, few-shot examples and output schemas for LLM features. I use techniques such as chain-of-thought, tool use and retrieval-augmented generation to make the results more reliable.',
         relatedSkillKeys: ['llm-integration', 'ai-agents', 'ai-assisted-development'],
         subSkills: [
             { name: 'System Prompts' },
@@ -78,7 +78,7 @@ const ai = [
         title: 'Vercel AI SDK',
         categories: [SkillCategory.AI, SkillCategory.Frontend, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: "I use the Vercel AI SDK to build AI-powered features in Next.js applications, including streaming chat interfaces and structured generation with provider-agnostic model integration.",
+        description: 'I use the Vercel AI SDK in Next.js applications for streaming chat and structured output, without tying the code to one model provider.',
         link: 'https://ai-sdk.dev/',
         relatedSkillKeys: ['gemini-api', 'nextjs', 'react', 'prompt-engineering'],
         subSkills: [
@@ -91,7 +91,7 @@ const ai = [
         title: 'Gemini API',
         categories: [SkillCategory.AI, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: "I have used Google's Gemini API to build LLM-powered features, taking advantage of its multimodal capabilities, long context windows, and structured output support.",
+        description: "I have used Google's Gemini API to build LLM features, using its multimodal input, long context window and structured output.",
         link: 'https://ai.google.dev/',
         relatedSkillKeys: ['llm-integration', 'prompt-engineering', 'litellm'],
         subSkills: [
@@ -124,7 +124,7 @@ const ai = [
         title: 'LLM Evaluation',
         categories: [SkillCategory.AI, SkillCategory.QA],
         proficiency: SkillProficiency.Proficient,
-        description: 'I choose models and prompts with benchmarks rather than impressions: repeatable test cases, automated checks on the rendered result, a separate model judging blind, and cost tracked for each run.',
+        description: 'I compare models and prompts using repeatable test cases, automated checks on the rendered result, and a separate model that judges the output blind. I also track what each run costs.',
         relatedSkillKeys: ['llm-integration', 'prompt-engineering', 'ai-agents'],
         subSkills: [
             { name: 'LLM-as-a-Judge', url: 'https://arxiv.org/abs/2306.05685' },

@@ -18,7 +18,7 @@ const languages = [
         categories: [SkillCategory.Frontend, SkillCategory.Backend, SkillCategory.Languages],
         link: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
         proficiency: SkillProficiency.Expert,
-        description: 'I have deep experience with JavaScript across frontend and backend contexts, from modern ES2024+ features to legacy codebases.',
+        description: 'I have worked with JavaScript for years on both the front end and back end, from modern ES2024+ code to legacy codebases.',
         relatedSkillKeys: ['typescript', 'react', 'angular', 'nodejs', 'express', 'nextjs', 'bootstrap'],
     },
     {
@@ -27,13 +27,13 @@ const languages = [
         categories: [SkillCategory.Frontend, SkillCategory.Backend, SkillCategory.Languages],
         link: 'https://www.typescriptlang.org/',
         proficiency: SkillProficiency.Expert,
-        description: 'TypeScript is my primary frontend language. I use strict configurations, leverage advanced type patterns, and advocate for TypeScript adoption across projects.',
+        description: 'TypeScript is my main front-end language. I use strict settings and advanced types, and encourage teams to adopt it.',
         relatedSkillKeys: ['javascript', 'react', 'nextjs', 'nodejs'],
     },
     {
         key: 'html',
         title: 'HTML',
-        description: 'HTML is the backbone of the web and I have a strong understanding of it.',
+        description: 'I have a strong understanding of HTML.',
         categories: [SkillCategory.Frontend, SkillCategory.Languages],
         proficiency: SkillProficiency.Expert,
         link: 'https://developer.mozilla.org/en-US/docs/Web/HTML',
@@ -42,7 +42,7 @@ const languages = [
     {
         key: 'css',
         title: 'CSS, SASS and LESS',
-        description: 'I have a strong understanding of CSS and have used it in many projects. I have experience with CSS preprocessors such as SASS and LESS. I have also used Tailwind CSS extensively and favour it for modern development.',
+        description: 'I have a strong understanding of CSS and have used it in many projects, including with preprocessors such as SASS and LESS. For new work I prefer Tailwind CSS.',
         categories: [SkillCategory.Frontend, SkillCategory.Languages],
         proficiency: SkillProficiency.Expert,
         link: 'https://developer.mozilla.org/en-US/docs/Web/CSS',
@@ -81,9 +81,7 @@ const languages = [
         categories: [SkillCategory.Databases, SkillCategory.Backend],
         proficiency: SkillProficiency.Expert,
         link: 'https://www.microsoft.com/en-au/sql-server',
-        description: "I have a decade of deep SQL Server experience across schema design, stored procedures, indexing strategies," +
-            " fragmentation maintenance, statistics management, query optimisation and rewrites, complex reporting," +
-            " and ORM integration with Entity Framework. I have investigated and resolved many production performance issues.",
+        description: 'I have a decade of SQL Server experience, covering schema design, stored procedures, indexing, fragmentation and statistics maintenance, query tuning, complex reporting and Entity Framework. I have investigated and fixed many production performance problems.',
         relatedSkillKeys: ['sql', 'entityframework', 'csharp', 'database-design', 'performance-optimisation', 'server-administration', 'aws'],
         subSkills: [
             { name: 'T-SQL', url: 'https://learn.microsoft.com/en-us/sql/t-sql/' },
@@ -119,7 +117,7 @@ const languages = [
         title: 'PostgreSQL',
         categories: [SkillCategory.Databases, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I have used PostgreSQL as the primary relational database for multiple production systems, leveraging features like JSONB columns, CTEs, and advanced indexing via RDS.',
+        description: 'I have used PostgreSQL on RDS as the main database for several production systems, including JSONB columns, CTEs and advanced indexing.',
         link: 'https://www.postgresql.org/',
         relatedSkillKeys: ['sql', 'aws', 'database-design', 'drizzle', 'entityframework'],
         subSkills: [
