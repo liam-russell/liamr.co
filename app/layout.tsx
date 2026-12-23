@@ -5,7 +5,6 @@ import { MicrosoftClarityInit } from "@/components/analytics";
 import { Analytics } from "@vercel/analytics/react"
 import { GoogleAnalytics } from "@next/third-parties/google"
 import Backdrop from "@/components/backdrop";
-import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import CommandK from "@/components/command-k";
 import { themeScript } from "@/components/theme-toggle";
@@ -78,7 +77,6 @@ export default function RootLayout({
                 </a>
                 <Backdrop />
                 <div className="relative z-1 mx-auto max-w-[1120px] px-6 pb-10 pt-[22px]">
-                    <SiteHeader />
                     <main id="main-content">
                         {children}
                     </main>
