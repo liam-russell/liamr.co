@@ -16,7 +16,7 @@ const qa = [
         key: 'vitest',
         title: 'Vitest',
         categories: [SkillCategory.QA],
-        proficiency: SkillProficiency.Expert,
+        proficiency: SkillProficiency.Proficient,
         description: 'I have used Vitest to tests for applications using Vite',
         link: 'https://vitest.dev/',
         relatedSkillKeys: ['vite', 'react', 'angular', 'javascript']
@@ -40,7 +40,7 @@ const qa = [
         key: 'selenium',
         title: 'Selenium',
         categories: [SkillCategory.QA],
-        proficiency: SkillProficiency.Expert,
+        proficiency: SkillProficiency.Proficient,
         description: 'I have used Selenium to create end-to-end tests for web applications.',
         link: 'https://www.selenium.dev/',
         relatedSkillKeys: ['reqnroll', 'cucumber', 'xunit', 'playwright']
@@ -49,7 +49,7 @@ const qa = [
         key: 'playwright',
         title: 'Playwright',
         categories: [SkillCategory.QA],
-        proficiency: SkillProficiency.Expert,
+        proficiency: SkillProficiency.Proficient,
         description: 'I have used Playwright to write end-to-end tests for web applications.',
         link: 'https://playwright.dev/',
         relatedSkillKeys: ['jest', 'cucumber', 'xunit', 'selenium']
@@ -58,7 +58,7 @@ const qa = [
         key: 'xunit',
         title: 'XUnit',
         categories: [SkillCategory.QA],
-        proficiency: SkillProficiency.Expert,
+        proficiency: SkillProficiency.Proficient,
         description: 'I have used XUnit to write unit tests for .NET applications.',
         link: 'https://xunit.net/',
         relatedSkillKeys: ['reqnroll', 'cucumber', 'selenium', 'csharp', 'dotnet']
