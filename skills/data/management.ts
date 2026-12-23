@@ -86,14 +86,12 @@ const management = [
     },
     {
         key: 'security-audits',
-        title: 'Security Audits & Compliance Documentation',
+        title: 'Security Audits & Compliance',
         categories: [SkillCategory.Security, SkillCategory.Management],
         proficiency: SkillProficiency.Proficient,
-        description: 'I have led security audits, written compliance documentation, and carried out remediation plans based on the Essential Eight and OWASP ASVS. I have also taken part in SOC 2 audits and gathered evidence for them.',
+        description: 'I have taken part in security audits, gathered evidence for SOC 2, ISO and NIST, and fixed the problems found by penetration tests, dependency audits and static analysis.',
         relatedSkillKeys: ['owasp', 'security-best-practices', 'accessibility-audits', 'sast', 'qualys'],
         subSkills: [
-            { name: 'Essential Eight', url: 'https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-explained' },
-            { name: 'OWASP ASVS', url: 'https://owasp.org/www-project-application-security-verification-standard/' },
             { name: 'ISO 27001', url: 'https://www.iso.org/standard/27001' },
             { name: 'SOC 2', url: 'https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2' },
             { name: 'SBOM Reporting' },

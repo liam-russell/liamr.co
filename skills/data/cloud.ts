@@ -8,7 +8,7 @@ const cloud = [
         title: 'Serverless compute',
         categories: [SkillCategory.Backend, SkillCategory.Cloud],
         proficiency: SkillProficiency.Expert,
-        description: 'I have years of experience with AWS Lambda, and have deployed C#, Node.js and Python applications to it. I am a strong advocate for serverless and expect it to play a big part in how web systems are built.',
+        description: 'I have years of experience with AWS Lambda, and have deployed C# and Node.js applications to it. I am a strong advocate for serverless and expect it to play a big part in how web systems are built.',
         link: 'https://aws.amazon.com/serverless/',
         relatedSkillKeys: ['aws', 'csharp', 'nodejs', 'nextjs'],
         subSkills: [
@@ -48,7 +48,6 @@ const cloud = [
             { name: 'CloudWatch', url: 'https://aws.amazon.com/cloudwatch/' },
             { name: 'XRay - Service Integration Analyser', url: 'https://aws.amazon.com/xray/' },
             { name: 'SQS - Simple Queue Service', url: 'https://aws.amazon.com/sqs/' },
-            { name: 'Step Functions - Workflow Orchestration', url: 'https://aws.amazon.com/step-functions/' },
             { name: 'ELB - Elastic Load Balancing', url: 'https://aws.amazon.com/elasticloadbalancing/' },
             { name: 'Bedrock - Managed LLM Platform', url: 'https://aws.amazon.com/bedrock/' },
             { name: 'Route 53 - DNS Service', url: 'https://aws.amazon.com/route53/' },
@@ -109,13 +108,11 @@ const cloud = [
         title: 'AWS Bedrock',
         categories: [SkillCategory.Cloud, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I have used AWS Bedrock to add foundation models, including Anthropic Claude and Amazon Titan, to production applications.',
+        description: 'I have used Amazon Nova models through AWS Bedrock to add an LLM feature to a production application.',
         link: 'https://aws.amazon.com/bedrock/',
-        relatedSkillKeys: ['aws', 'llm-integration', 'csharp', 'javascript'],
+        relatedSkillKeys: ['aws', 'llm-integration', 'typescript'],
         subSkills: [
-            { name: 'Anthropic Claude', url: 'https://aws.amazon.com/bedrock/claude/' },
-            { name: 'Amazon Titan', url: 'https://docs.aws.amazon.com/bedrock/latest/userguide/titan-models.html' },
-            { name: 'Bedrock Agents', url: 'https://aws.amazon.com/bedrock/agents/' },
+            { name: 'Amazon Nova', url: 'https://aws.amazon.com/nova/' },
         ]
     },
     {
@@ -123,7 +120,7 @@ const cloud = [
         title: 'Amazon DynamoDB',
         categories: [SkillCategory.Databases, SkillCategory.Cloud],
         proficiency: SkillProficiency.Proficient,
-        description: 'I have designed and run DynamoDB tables for high-throughput, low-latency workloads. I know single-table design, GSI overloading, and capacity planning for both on-demand and provisioned modes.',
+        description: 'I have designed and run DynamoDB tables for production applications. I know single-table design, GSI overloading, and capacity planning for both on-demand and provisioned modes.',
         link: 'https://aws.amazon.com/dynamodb/',
         relatedSkillKeys: ['aws', 'database-design', 'serverless'],
         subSkills: [
@@ -137,13 +134,12 @@ const cloud = [
         title: 'Redis',
         categories: [SkillCategory.Databases, SkillCategory.Cloud],
         proficiency: SkillProficiency.Proficient,
-        description: 'I have used Redis for distributed caching, session storage, and pub/sub messaging in production systems, primarily via AWS ElastiCache.',
+        description: 'I have used Redis on AWS ElastiCache for caching, session storage, rate limiting and pub/sub messaging.',
         link: 'https://redis.io/',
         relatedSkillKeys: ['aws', 'caching', 'performance-optimisation', 'horizontal-scaling'],
         subSkills: [
             { name: 'AWS ElastiCache', url: 'https://aws.amazon.com/elasticache/' },
             { name: 'Redis Pub/Sub', url: 'https://redis.io/docs/interact/pubsub/' },
-            { name: 'Redis Streams', url: 'https://redis.io/docs/data-types/streams/' },
             { name: 'Valkey', url: 'https://valkey.io/' },
             { name: 'ioredis', url: 'https://github.com/redis/ioredis' }
         ]
@@ -172,7 +168,6 @@ const cloud = [
         subSkills: [
             { name: 'AWS Secrets Manager', url: 'https://aws.amazon.com/secrets-manager/' },
             { name: 'AWS Parameter Store', url: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html' },
-            { name: 'Azure Key Vault', url: 'https://azure.microsoft.com/en-au/products/key-vault' },
         ]
     },
     {

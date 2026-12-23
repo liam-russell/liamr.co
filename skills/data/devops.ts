@@ -178,12 +178,10 @@ const devops = [
         title: 'Feature Flags',
         categories: [SkillCategory.DevOps, SkillCategory.Concepts],
         proficiency: SkillProficiency.Proficient,
-        description: 'I use feature flags to deploy code before releasing it, so teams can work from trunk and roll features out gradually. I have used third-party flag platforms and built custom ones.',
+        description: 'I use feature flags to deploy code before releasing it, so features can be rolled out gradually. I have used LaunchDarkly and built a custom flag system.',
         relatedSkillKeys: ['cicd', 'agile', 'microservices'],
         subSkills: [
             { name: 'LaunchDarkly', url: 'https://launchdarkly.com/' },
-            { name: 'AWS AppConfig', url: 'https://docs.aws.amazon.com/appconfig/' },
-            { name: 'Trunk-Based Development', url: 'https://trunkbaseddevelopment.com/' },
             { name: 'OpenFeature', url: 'https://openfeature.dev/' }
         ]
     },
@@ -198,7 +196,6 @@ const devops = [
             { name: 'Serilog', url: 'https://serilog.net/' },
             { name: 'OpenTelemetry', url: 'https://opentelemetry.io/' },
             { name: 'AWS CloudWatch Logs', url: 'https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/' },
-            { name: 'Seq', url: 'https://datalust.co/seq' },
             { name: 'Pino', url: 'https://getpino.io/' }
         ]
     },

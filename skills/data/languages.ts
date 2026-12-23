@@ -117,11 +117,10 @@ const languages = [
         title: 'PostgreSQL',
         categories: [SkillCategory.Databases, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I have used PostgreSQL on RDS as the main database for several production systems, including JSONB columns, CTEs and advanced indexing.',
+        description: 'I have used PostgreSQL on Aurora Serverless as the main database for two platforms, including JSONB columns, CTEs and advanced indexing.',
         link: 'https://www.postgresql.org/',
         relatedSkillKeys: ['sql', 'aws', 'database-design', 'drizzle', 'entityframework'],
         subSkills: [
-            { name: 'AWS RDS for PostgreSQL', url: 'https://aws.amazon.com/rds/postgresql/' },
             { name: 'pgAdmin', url: 'https://www.pgadmin.org/' },
             { name: 'PostGIS', url: 'https://postgis.net/' },
             { name: 'Aurora Serverless v2 PostgreSQL', url: 'https://aws.amazon.com/rds/aurora/serverless/' },
