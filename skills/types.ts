@@ -3,7 +3,8 @@ import { SkillProficiency } from "./skill-proficiency";
 
 export interface SubSkill {
     name: string;
-    url: string;
+    /** Official page for a named product, library or standard. Leave out for general concepts. */
+    url?: string;
 }
 
 export interface Skill {
@@ -12,6 +13,7 @@ export interface Skill {
     description: string;
     categories: readonly SkillCategory[];
     proficiency: SkillProficiency;
+    /** Official page for a named product, library or standard. Leave out for general concepts. */
     link?: string;
     subSkills?: readonly SubSkill[];
     relatedSkillKeys?: readonly string[];

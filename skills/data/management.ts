@@ -92,13 +92,13 @@ const management = [
         description: 'I have led security audits, produced compliance documentation, and implemented remediation plans aligned with frameworks such as the Essential Eight and OWASP ASVS. I have also participated in SOC 2 audit processes and evidence gathering.',
         relatedSkillKeys: ['owasp', 'security-best-practices', 'accessibility-audits', 'sast', 'qualys'],
         subSkills: [
-            { name: 'Essential Eight', url: 'https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight' },
+            { name: 'Essential Eight', url: 'https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-explained' },
             { name: 'OWASP ASVS', url: 'https://owasp.org/www-project-application-security-verification-standard/' },
             { name: 'ISO 27001', url: 'https://www.iso.org/standard/27001' },
             { name: 'SOC 2', url: 'https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2' },
-            { name: 'SBOM Reporting', url: 'https://www.cisa.gov/sbom' },
-            { name: 'Dependency Audits', url: 'https://docs.npmjs.com/cli/commands/npm-audit' },
-            { name: 'Penetration Test Remediation', url: 'https://owasp.org/www-project-web-security-testing-guide/' },
+            { name: 'SBOM Reporting' },
+            { name: 'Dependency Audits' },
+            { name: 'Penetration Test Remediation' },
             { name: 'TX-RAMP', url: 'https://dir.texas.gov/txramp' },
         ]
     },
@@ -132,7 +132,6 @@ const management = [
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Expert,
         description: 'As a lead engineer I set technical direction and standards, record decisions so they outlive the conversation, and own the platform end to end, from architecture to production.',
-        link: 'https://staffeng.com/guides/staff-archetypes/',
         relatedSkillKeys: ['architecture-decision-records', 'mentoring', 'team-management', 'technical-evaluation'],
     },
     {
@@ -141,7 +140,6 @@ const management = [
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Proficient,
         description: 'I explain technical trade-offs to product owners and non-technical colleagues in their terms, asking them product questions while keeping process and engineering calls with the engineers.',
-        link: 'https://en.wikipedia.org/wiki/Stakeholder_management',
         relatedSkillKeys: ['technical-leadership', 'roadmapping', 'documentation'],
     },
     {
@@ -150,7 +148,6 @@ const management = [
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Proficient,
         description: 'I work across team boundaries through versioned contracts and a single decision owner for each shared concern, such as the client/backend boundary between a platform team and a game team.',
-        link: 'https://teamtopologies.com/key-concepts',
         relatedSkillKeys: ['api-contracts', 'stakeholder-communication', 'documentation'],
     },
     {
@@ -159,7 +156,6 @@ const management = [
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Proficient,
         description: 'I turn product goals into numbered functional requirements with acceptance criteria, and keep them traceable through issues, pull requests and QA passes.',
-        link: 'https://en.wikipedia.org/wiki/Requirements_engineering',
         relatedSkillKeys: ['scoping', 'roadmapping', 'agile', 'stakeholder-communication'],
     },
     {
@@ -168,7 +164,6 @@ const management = [
         categories: [SkillCategory.Management, SkillCategory.DevOps],
         proficiency: SkillProficiency.Expert,
         description: 'I build the tooling that makes a team fast and safe: a one-command local stack, per-worktree isolated databases and ports so parallel work never collides, reproducible cloud dev environments, and guardrails that fail loudly.',
-        link: 'https://github.blog/enterprise-software/collaboration/developer-experience-what-is-it-and-why-should-you-care/',
         relatedSkillKeys: ['docker', 'turborepo', 'cicd', 'ai-native-engineering'],
     },
     {
@@ -177,7 +172,6 @@ const management = [
         categories: [SkillCategory.Management],
         proficiency: SkillProficiency.Expert,
         description: 'I design delivery processes that stay lightweight: issue-driven work from issue to pull request, long-lived epic branches that land as one PR when slices only deliver value together, required behaviour evidence on every UI change, and structured QA passes.',
-        link: 'https://trunkbaseddevelopment.com/',
         relatedSkillKeys: ['agile', 'cicd', 'github-actions', 'release-management'],
     },
     {
@@ -186,11 +180,10 @@ const management = [
         categories: [SkillCategory.Management, SkillCategory.Security],
         proficiency: SkillProficiency.Proficient,
         description: 'I work through regulatory requirements with counsel and turn them into engineering decisions, including GDPR, age-appropriate design and the UK Online Safety Act, and I keep a register of the decisions that need legal review.',
-        link: 'https://www.ofcom.org.uk/online-safety',
         relatedSkillKeys: ['data-privacy', 'security-audits', 'architecture-decision-records'],
         subSkills: [
             { name: 'UK Online Safety Act', url: 'https://www.gov.uk/government/collections/online-safety-act' },
-            { name: 'GDPR', url: 'https://gdpr.eu/' },
+            { name: 'GDPR', url: 'https://eur-lex.europa.eu/EN/legal-content/summary/general-data-protection-regulation-gdpr.html' },
             { name: "ICO Children's Code", url: 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/' },
         ]
     },

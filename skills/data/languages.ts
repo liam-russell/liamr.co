@@ -48,7 +48,7 @@ const languages = [
         link: 'https://developer.mozilla.org/en-US/docs/Web/CSS',
         subSkills: [
             { name: 'SASS', url: 'https://sass-lang.com/' },
-            { name: 'LESS', url: 'http://lesscss.org/' },
+            { name: 'LESS', url: 'https://lesscss.org/' },
             { name: 'AutoPrefixer', url: 'https://autoprefixer.github.io/' },
             { name: 'CSS Grid', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout' },
             { name: 'Flexbox', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout' },
@@ -62,13 +62,12 @@ const languages = [
         title: 'SQL',
         categories: [SkillCategory.Databases, SkillCategory.Languages],
         proficiency: SkillProficiency.Expert,
-        link: 'https://en.wikipedia.org/wiki/SQL',
         description: "I have used SQL throughout my career, across SQL Server, PostgreSQL (via Aurora Serverless), MySQL and SQLite," +
             " for schema design, complex reporting and query tuning.",
         relatedSkillKeys: ['aws'],
         subSkills: [
             { name: 'SQL Server', url: 'https://www.microsoft.com/en-au/sql-server' },
-            { name: 'Entity Framework', url: 'https://docs.microsoft.com/en-us/ef/' },
+            { name: 'Entity Framework', url: 'https://learn.microsoft.com/en-us/ef/' },
             { name: 'PostgreSQL', url: 'https://www.postgresql.org/' },
             { name: 'MySQL', url: 'https://www.mysql.com/' },
             { name: 'SQLite', url: 'https://www.sqlite.org/index.html' },
@@ -87,8 +86,8 @@ const languages = [
             " and ORM integration with Entity Framework. I have investigated and resolved many production performance issues.",
         relatedSkillKeys: ['sql', 'entityframework', 'csharp', 'database-design', 'performance-optimisation', 'server-administration', 'aws'],
         subSkills: [
-            { name: 'T-SQL', url: 'https://learn.microsoft.com/en-us/sql/t-sql/language-reference' },
-            { name: 'Stored Procedures', url: 'https://learn.microsoft.com/en-us/sql/relational-databases/stored-procedures/stored-procedures-database-engine' },
+            { name: 'T-SQL', url: 'https://learn.microsoft.com/en-us/sql/t-sql/' },
+            { name: 'Stored Procedures' },
             { name: 'Amazon RDS for SQL Server', url: 'https://aws.amazon.com/rds/sqlserver/' },
         ]
     },
@@ -110,7 +109,7 @@ const languages = [
         relatedSkillKeys: ['reqnroll', 'csharp'],
         subSkills: [
             { name: 'Gherkin', url: 'https://cucumber.io/docs/gherkin/' },
-            { name: 'BDD', url: 'https://en.wikipedia.org/wiki/Behavior-driven_development' },
+            { name: 'BDD' },
             { name: 'Selenium', url: 'https://www.selenium.dev/' },
             { name: 'XUnit', url: 'https://xunit.net/' }
         ]
@@ -129,7 +128,7 @@ const languages = [
             { name: 'PostGIS', url: 'https://postgis.net/' },
             { name: 'Aurora Serverless v2 PostgreSQL', url: 'https://aws.amazon.com/rds/aurora/serverless/' },
             { name: 'Kysely', url: 'https://kysely.dev/' },
-            { name: 'Neon', url: 'https://neon.tech/' }
+            { name: 'Neon', url: 'https://neon.com/' }
         ]
     },
     {

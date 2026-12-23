@@ -31,7 +31,7 @@ const qa = [
         relatedSkillKeys: ['cucumber', 'csharp', 'xunit'],
         subSkills: [
             { name: 'Gherkin', url: 'https://cucumber.io/docs/gherkin/' },
-            { name: 'BDD', url: 'https://en.wikipedia.org/wiki/Behavior-driven_development' },
+            { name: 'BDD' },
             { name: 'Selenium', url: 'https://www.selenium.dev/' },
             { name: 'XUnit', url: 'https://xunit.net/' }
         ]
@@ -69,12 +69,11 @@ const qa = [
         categories: [SkillCategory.QA],
         proficiency: SkillProficiency.Expert,
         subSkills: [
-            { name: 'Test-Driven Development', url: 'https://martinfowler.com/bliki/TestDrivenDevelopment.html' },
-            { name: 'Code Coverage Reporting', url: 'https://istanbul.js.org/' },
+            { name: 'Test-Driven Development' },
+            { name: 'Code Coverage Reporting' },
         ],
         description: 'I have written many unit tests for applications in various languages and frameworks.',
         relatedSkillKeys: ['jest', 'xunit', 'vitest', 'integration-testing'],
-        link: 'https://en.wikipedia.org/wiki/Unit_testing'
     },
     {
         key: 'integration-testing',
@@ -82,7 +81,6 @@ const qa = [
         categories: [SkillCategory.QA],
         proficiency: SkillProficiency.Expert,
         description: 'I have written many integration tests for applications in various languages and frameworks.',
-        link: 'https://en.wikipedia.org/wiki/Integration_testing',
         relatedSkillKeys: ['jest', 'xunit', 'vitest', 'unit-testing'],
     },
     {
@@ -91,7 +89,6 @@ const qa = [
         categories: [SkillCategory.QA],
         proficiency: SkillProficiency.Expert,
         description: 'I have written end-to-end tests for web applications in various languages and frameworks.',
-        link: 'https://en.wikipedia.org/wiki/End-to-end_testing',
         relatedSkillKeys: ['selenium', 'playwright', 'unit-testing', 'integration-testing']
     },
 ] as readonly Skill[];

@@ -406,6 +406,12 @@
   border-color: color-mix(in srgb, var(--c, #3b82f6) 60%, transparent);
 }
 
+/* Focus areas with no page of their own: an anchor without href, so not clickable. */
+a.mini-chip:not([href]) {
+  border-color: var(--border);
+  translate: none;
+}
+
 /* ---------- Proficiency ring + icon ---------- */
 
 .ring-arc {
