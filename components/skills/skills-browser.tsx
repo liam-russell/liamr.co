@@ -16,7 +16,7 @@ import { buildModel, suggest, type ChipItem } from '@/skills/browser-model';
 import { clearPendingHomeState, peekPendingHomeState } from '@/skills/nav-state';
 import { proficiencyLabel } from '@/skills/proficiency-style';
 import { EASE, prefersReducedMotion, SETTLE } from './motion';
-import { RingIcon, skillColorVars } from './ring-icon';
+import { ProficiencyRing, RingIcon, skillColorVars } from './ring-icon';
 import SkillCard, { type OpenAnimation, type SkillCardHandle } from './skill-card';
 
 interface Line {
@@ -692,7 +692,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                             <span>Ring shows depth</span>
                             {PROFICIENCY_LEGEND.map(p => (
                                 <span key={p} className="flex items-center gap-1.5">
-                                    <span aria-hidden="true" className="legend-ring" style={{ '--f': `${(p + 1) * 25}%` } as CSSProperties} />
+                                    <ProficiencyRing proficiency={p} size={14} />
                                     {proficiencyLabel(p)}
                                 </span>
                             ))}

@@ -782,7 +782,8 @@
   letter-spacing: -0.01em;
   white-space: nowrap;
   color: color-mix(in srgb, var(--fg) 70%, var(--muted));
-  background: var(--chip);
+  --star-gap: var(--chip);
+  background: var(--star-gap);
   border: 1px solid var(--border-strong);
   transition: filter 180ms, background-color 180ms, border-color 180ms, box-shadow 220ms, transform 220ms var(--ease);
 }
@@ -814,14 +815,16 @@
 
 .chip[data-s=focus] {
   z-index: 4;
-  background: color-mix(in srgb, var(--c) 16%, var(--chip));
+  --star-gap: color-mix(in srgb, var(--c) 16%, var(--chip));
+  background: var(--star-gap);
   border-color: color-mix(in srgb, var(--c) 70%, transparent);
   box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--c) 80%, transparent), 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent);
   transform: translateY(-2px) scale(1.04);
 }
 
 .chip[data-s=lit] {
-  background: color-mix(in srgb, var(--c) 8%, var(--chip));
+  --star-gap: color-mix(in srgb, var(--c) 8%, var(--chip));
+  background: var(--star-gap);
   border-color: color-mix(in srgb, var(--c) 45%, var(--border-strong));
 }
 
@@ -878,6 +881,16 @@ a.mini-chip:not([href]) {
   transition: stroke .18s;
 }
 
+/* The outline matches whatever is behind the star, so it reads as a gap in the ring. */
+.ring-star {
+  fill: var(--ring);
+  stroke: var(--star-gap, var(--bg));
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  transition: fill .18s, stroke .18s;
+}
+
 .ic-path {
   fill: var(--muted);
   transition: fill .18s;
@@ -898,7 +911,7 @@ a.mini-chip:not([href]) {
   stroke-opacity: 1;
 }
 
-:is(.lit, .chip[data-s=focus], .chip[data-s=lit]) .ic-path {
+:is(.lit, .chip[data-s=focus], .chip[data-s=lit]) :is(.ic-path, .ring-star) {
   fill: var(--c);
 }
 
@@ -908,15 +921,6 @@ a.mini-chip:not([href]) {
 
 :is(.lit, .chip[data-s=focus], .chip[data-s=lit]) .ic-dot {
   background: var(--c);
-}
-
-.legend-ring {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: conic-gradient(var(--ring) var(--f), var(--ring-track) 0);
-  -webkit-mask: radial-gradient(circle, transparent 3.6px, #000 4.2px);
-  mask: radial-gradient(circle, transparent 3.6px, #000 4.2px);
 }
 
 /* ---------- Connectors ---------- */
@@ -955,6 +959,7 @@ a.mini-chip:not([href]) {
 /* ---------- Skill card dialog ---------- */
 
 .skill-dialog {
+  --star-gap: var(--panel);
   background: var(--panel);
   border: 1px solid var(--border-strong);
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .5), 0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent);
@@ -1067,6 +1072,11 @@ a.mini-chip:not([href]) {
 
   .ring-arc {
     stroke: CanvasText;
+  }
+
+  .ring-star {
+    fill: CanvasText;
+    stroke: Canvas;
   }
 }
 

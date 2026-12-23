@@ -1,5 +1,6 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { BrowserSkill } from '@/skills/browser-data';
+import { SkillProficiency } from '@/skills/skill-proficiency';
 
 /** CSS variables carrying a skill's brand colour for the current theme (see `.sk` in globals.css). */
 export function skillColorVars(skill: BrowserSkill): CSSProperties {
@@ -49,28 +50,62 @@ export function SkillGlyph({ skill, size, svgs }: { skill: BrowserSkill; size: n
     );
 }
 
-/** Proficiency ring (¼ Learning → full Expert) around the brand icon. */
-export function RingIcon({ skill, size, svgs }: { skill: BrowserSkill; size: number; svgs: Record<string, string> }) {
-    const r = size / 2 - 1.5;
+/** How much of the ring each level fills. Proficient closes it, and Expert adds a star. */
+const RING_FILL: Record<SkillProficiency, number> = {
+    [SkillProficiency.Learning]: 1 / 3,
+    [SkillProficiency.Familiar]: 2 / 3,
+    [SkillProficiency.Proficient]: 1,
+    [SkillProficiency.Expert]: 1,
+};
+
+/** A five-pointed star centred on (cx, cy), as SVG polygon points. */
+function starPoints(cx: number, cy: number, radius: number): string {
+    return Array.from({ length: 10 }, (_, i) => {
+        const r = i % 2 ? radius * .48 : radius;
+        const angle = -Math.PI / 2 + i * Math.PI / 5;
+        return `${(cx + r * Math.cos(angle)).toFixed(2)},${(cy + r * Math.sin(angle)).toFixed(2)}`;
+    }).join(' ');
+}
+
+/** The proficiency ring, drawn around whatever it is given (a brand icon, or nothing in the legend). */
+export function ProficiencyRing({ proficiency, size, children }: { proficiency: SkillProficiency; size: number; children?: ReactNode }) {
+    const centre = size / 2;
+    const r = centre - 1.5;
     const circumference = 2 * Math.PI * r;
-    const fraction = (skill.proficiency + 1) / 4;
+    const fill = RING_FILL[proficiency];
+    const star = centre + r * .74;
 
     return (
         <span className="relative inline-flex flex-none items-center justify-center" style={{ width: size, height: size }}>
             <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true" className="absolute inset-0 -rotate-90">
-                <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--ring-track)" strokeWidth={2} />
+                <circle cx={centre} cy={centre} r={r} fill="none" stroke="var(--ring-track)" strokeWidth={2} />
                 <circle
-                    cx={size / 2}
-                    cy={size / 2}
+                    cx={centre}
+                    cy={centre}
                     r={r}
                     fill="none"
                     strokeWidth={2}
                     strokeLinecap="round"
-                    strokeDasharray={`${circumference * fraction} ${circumference}`}
+                    strokeDasharray={fill < 1 ? `${circumference * fill} ${circumference}` : undefined}
                     className="ring-arc"
                 />
             </svg>
-            <SkillGlyph skill={skill} size={Math.round(size * .52)} svgs={svgs} />
+            {children}
+            {proficiency === SkillProficiency.Expert && (
+                <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true" className="absolute inset-0 overflow-visible">
+                    {/* Grows more slowly than the ring, so it stays legible on chips and small on skill pages. */}
+                    <polygon points={starPoints(star, star, 4.6 * Math.pow(size / 22, .75))} className="ring-star" />
+                </svg>
+            )}
         </span>
+    );
+}
+
+/** Proficiency ring around the skill's brand icon. */
+export function RingIcon({ skill, size, svgs }: { skill: BrowserSkill; size: number; svgs: Record<string, string> }) {
+    return (
+        <ProficiencyRing proficiency={skill.proficiency} size={size}>
+            <SkillGlyph skill={skill} size={Math.round(size * .52)} svgs={svgs} />
+        </ProficiencyRing>
     );
 }
