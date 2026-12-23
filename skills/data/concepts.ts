@@ -7,7 +7,7 @@ const concepts = [
         key: 'oop',
         title: 'Object Oriented Programming',
         categories: [SkillCategory.Concepts],
-        description: "I apply OOP principles daily in C# and TypeScript — favouring composition, SOLID principles, and clean abstractions across large codebases.",
+        description: 'I use object-oriented design daily in C# and TypeScript. I follow the SOLID principles and favour composition.',
         relatedSkillKeys: ['csharp', 'javascript'],
         proficiency: SkillProficiency.Expert,
         subSkills: [
@@ -21,7 +21,7 @@ const concepts = [
         key: 'dependency-injection',
         title: 'Dependency Injection',
         categories: [SkillCategory.Concepts],
-        description: "I have used DI in multiple projects to improve code maintainability and testability.",
+        description: 'I have used dependency injection in several projects to make code easier to test and maintain.',
         relatedSkillKeys: ['csharp'],
         proficiency: SkillProficiency.Proficient,
         subSkills: [
@@ -48,7 +48,7 @@ const concepts = [
         title: 'HTTP Protocol',
         categories: [SkillCategory.Concepts],
         proficiency: SkillProficiency.Expert,
-        description: "I have deep knowledge of the HTTP protocol including methods, status codes, caching headers, content negotiation, and HTTP/2 and HTTP/3 improvements. I use this understanding to design efficient APIs and debug network issues.",
+        description: 'I know the HTTP protocol well, including methods, status codes, caching headers, content negotiation, and what changed in HTTP/2 and HTTP/3. That helps me design efficient APIs and debug network problems.',
         link: 'https://developer.mozilla.org/en-US/docs/Web/HTTP',
         relatedSkillKeys: ['rest', 'https', 'cors'],
     },
@@ -103,7 +103,7 @@ const concepts = [
         title: 'Security Best Practices',
         categories: [SkillCategory.Concepts, SkillCategory.Security],
         proficiency: SkillProficiency.Proficient,
-        description: "I am well-versed in security best practices for web applications and consider security in all aspects of development.",
+        description: 'I know the security best practices for web applications and think about security throughout development.',
         relatedSkillKeys: ['owasp', 'crypto', 'https', 'cors'],
         subSkills: [
             { name: 'OWASP Top 10', url: 'https://owasp.org/www-project-top-ten/' },
@@ -131,7 +131,7 @@ const concepts = [
         title: 'Zod',
         categories: [SkillCategory.Concepts, SkillCategory.Frameworks],
         proficiency: SkillProficiency.Expert,
-        description: 'I use Zod extensively for runtime schema validation and type inference in TypeScript applications. It is my go-to for API input validation, form validation, and ensuring type safety at runtime boundaries.',
+        description: 'I use Zod extensively in TypeScript applications to validate API input and forms at runtime, and to infer types from the same schemas.',
         link: 'https://zod.dev/',
         relatedSkillKeys: ['typescript', 'validation', 'trpc', 'ts-rest', 'nextjs'],
     },
@@ -169,7 +169,7 @@ const concepts = [
         title: 'SAML 2.0',
         categories: [SkillCategory.Concepts, SkillCategory.Security],
         proficiency: SkillProficiency.Expert,
-        description: "I have deep experience with SAML 2.0 as a Service Provider, integrating with dozens of university identity providers. I understand the protocol well — assertion parsing, metadata exchange, attribute mapping, and debugging signature validation issues across varied IdP implementations.",
+        description: 'I have a lot of experience with SAML 2.0 on the Service Provider side, integrating with dozens of university identity providers. That includes parsing assertions, exchanging metadata, mapping attributes and debugging signature problems across different IdP implementations.',
         relatedSkillKeys: ['openid-connect', 'oauth', 'authentication', 'security-best-practices'],
         subSkills: [
             { name: 'SAML Service Provider' },
@@ -182,7 +182,7 @@ const concepts = [
         title: 'OpenAPI',
         categories: [SkillCategory.Concepts],
         proficiency: SkillProficiency.Expert,
-        description: "I have used OpenAPI to document and design APIs. I have worked with both OpenAPI 2 and 3. I have used tools such as Swagger UI and ReDoc. I have generated client libraries from OpenAPI specs.",
+        description: 'I have used OpenAPI 2 and 3 to design and document APIs, with tools such as Swagger UI and ReDoc. I have also generated client libraries from the specs.',
         relatedSkillKeys: ['rest', 'asyncapi'],
         link: 'https://www.openapis.org/',
         subSkills: [
@@ -243,7 +243,7 @@ const concepts = [
         title: 'LLM Integration',
         categories: [SkillCategory.Concepts, SkillCategory.Cloud],
         proficiency: SkillProficiency.Proficient,
-        description: "I have integrated large language models into production applications using APIs such as OpenAI, AWS Bedrock, and custom prompt engineering pipelines.",
+        description: 'I have added large language models to production applications, using OpenAI, AWS Bedrock and custom prompt pipelines.',
         relatedSkillKeys: ['aws', 'javascript', 'csharp'],
         subSkills: [
             { name: 'OpenAI SDK (via LiteLLM)', url: 'https://platform.openai.com/' },
@@ -262,7 +262,7 @@ const concepts = [
         subSkills: [
             { name: 'Hexagonal Architecture (Ports & Adapters)', url: 'https://alistair.cockburn.us/hexagonal-architecture/' },
         ],
-        description: "I naturally separate infrastructure from business logic, structuring projects with clear boundaries between domain, application, and infrastructure layers. Every project I build follows these principles — keeping core logic framework-agnostic and independently testable.",
+        description: "I separate infrastructure from business logic, with clear boundaries between the domain, application and infrastructure layers. The core logic doesn't depend on a framework, so it can be tested on its own.",
         link: 'https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html',
         relatedSkillKeys: ['oop', 'dependency-injection', 'modular-monolith', 'domain-driven-design'],
     },
@@ -271,7 +271,7 @@ const concepts = [
         title: 'Modular Monolith Architecture',
         categories: [SkillCategory.Concepts, SkillCategory.Backend],
         proficiency: SkillProficiency.Expert,
-        description: "I design well-bounded modules with clear interfaces and dependency rules, achieving strong isolation within a single deployable unit. Modular monoliths are my default starting point — they give you most of the benefits of service boundaries with far less operational overhead, and decompose cleanly into microservices when the time is right.",
+        description: 'I usually start with a modular monolith: separate modules with clear interfaces and dependency rules, deployed as one unit. It is much simpler to run than microservices, and modules can be split out later if they need to be.',
         relatedSkillKeys: ['oop', 'dependency-injection', 'event-driven-architecture', 'dotnet', 'horizontal-scaling', 'microservices'],
     },
     {
@@ -279,7 +279,7 @@ const concepts = [
         title: 'Caching Strategies',
         categories: [SkillCategory.Concepts, SkillCategory.Cloud],
         proficiency: SkillProficiency.Proficient,
-        description: "I have implemented application-level, distributed, and edge caching using Redis, ElastiCache, and CDN cache headers to reduce latency and database load.",
+        description: 'I have used application-level, distributed and edge caching to reduce latency and database load, with Redis, ElastiCache and CDN cache headers.',
         relatedSkillKeys: ['aws', 'performance-optimisation', 'horizontal-scaling'],
         subSkills: [
             { name: 'Redis', url: 'https://redis.io/' },
@@ -293,7 +293,7 @@ const concepts = [
         title: 'Monitoring & Observability',
         categories: [SkillCategory.Concepts, SkillCategory.DevOps, SkillCategory.Cloud],
         proficiency: SkillProficiency.Proficient,
-        description: "I have set up monitoring, logging, alerting, and distributed tracing for production systems using CloudWatch, X-Ray, and structured logging to maintain visibility into system health.",
+        description: 'I have set up monitoring, alerting, structured logging and distributed tracing for production systems, using CloudWatch and X-Ray.',
         relatedSkillKeys: ['aws', 'cicd', 'docker'],
         subSkills: [
             { name: 'Sentry', url: 'https://sentry.io/' },
@@ -308,7 +308,7 @@ const concepts = [
         title: 'Database Design',
         categories: [SkillCategory.Concepts, SkillCategory.Databases],
         proficiency: SkillProficiency.Expert,
-        description: "I design relational and NoSQL database schemas with a focus on normalisation, indexing strategies, query performance, and data integrity. I have modelled complex domains across multiple production systems.",
+        description: 'I design relational and NoSQL schemas, covering normalisation, indexing, query performance and data integrity. I have modelled complex domains in several production systems.',
         relatedSkillKeys: ['sql', 'entityframework', 'drizzle', 'aws'],
         subSkills: [
             { name: 'Normalisation' },
@@ -321,7 +321,7 @@ const concepts = [
         title: 'Performance Optimisation',
         categories: [SkillCategory.Concepts, SkillCategory.Frontend],
         proficiency: SkillProficiency.Expert,
-        description: "I profile and optimise both frontend and backend performance — from Core Web Vitals and bundle analysis to database query tuning and N+1 detection.",
+        description: 'I profile and speed up both front ends and back ends. That covers Core Web Vitals, bundle size, database query tuning and N+1 queries.',
         relatedSkillKeys: ['react', 'nextjs', 'caching', 'database-design'],
         subSkills: [
             { name: 'Core Web Vitals', url: 'https://web.dev/vitals/' },
@@ -337,7 +337,7 @@ const concepts = [
         title: 'API Design',
         categories: [SkillCategory.Concepts, SkillCategory.Backend],
         proficiency: SkillProficiency.Expert,
-        description: "I design consistent, well-documented APIs with clear versioning strategies, pagination, error contracts, and rate limiting. I favour contract-first design using OpenAPI specs.",
+        description: 'I design consistent, well-documented APIs with clear rules for versioning, pagination, errors and rate limiting. I prefer to design the contract first, using OpenAPI.',
         relatedSkillKeys: ['rest', 'openapi', 'asyncapi', 'websockets', 'webapi'],
         subSkills: [
             { name: 'Versioning' },
@@ -350,7 +350,7 @@ const concepts = [
         title: 'Microservices Architecture',
         categories: [SkillCategory.Concepts, SkillCategory.Backend, SkillCategory.Cloud],
         proficiency: SkillProficiency.Proficient,
-        description: "I have designed and operated microservice architectures in production. Distribution is powerful for independent scaling and deployment, but I apply it deliberately — extracting services when there is a clear domain boundary and operational need rather than defaulting to it upfront.",
+        description: 'I have designed and run microservices in production. They help when parts of a system need to scale or deploy separately, so I split out a service when there is a clear domain boundary and an operational need for it.',
         relatedSkillKeys: ['modular-monolith', 'event-driven-architecture', 'docker', 'aws', 'horizontal-scaling', 'api-design'],
         subSkills: [
             { name: 'Service Discovery' },
@@ -363,7 +363,7 @@ const concepts = [
         title: 'Domain-Driven Design',
         categories: [SkillCategory.Concepts, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I apply DDD to model complex business domains with bounded contexts, aggregates, and ubiquitous language. I use strategic design to define service and module boundaries and tactical patterns to keep domain logic expressive and testable.',
+        description: 'I use DDD to model complex business domains, with bounded contexts, aggregates and a shared language. It helps me decide where service and module boundaries go, and keeps the domain logic readable and testable.',
         relatedSkillKeys: ['modular-monolith', 'microservices', 'oop', 'event-driven-architecture', 'cqrs'],
         subSkills: [
             { name: 'Bounded Contexts' },
@@ -376,7 +376,7 @@ const concepts = [
         title: 'Data Migration & Schema Evolution',
         categories: [SkillCategory.Concepts, SkillCategory.Databases],
         proficiency: SkillProficiency.Expert,
-        description: 'I plan and execute database schema migrations with zero-downtime strategies including expand-contract patterns, backfill scripts, and incremental rollouts. I have managed migrations across EF Core, Drizzle, and raw SQL.',
+        description: 'I plan and run database schema migrations without downtime, using expand-contract changes, backfill scripts and incremental rollouts. I have managed migrations with EF Core, Drizzle and raw SQL.',
         relatedSkillKeys: ['database-design', 'sql', 'postgresql', 'entityframework', 'drizzle'],
         subSkills: [
             { name: 'EF Core Migrations', url: 'https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/' },
@@ -391,7 +391,7 @@ const concepts = [
         title: 'Responsive Design',
         categories: [SkillCategory.Concepts, SkillCategory.Frontend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I build interfaces that work seamlessly across all screen sizes using mobile-first design, fluid layouts, and modern CSS techniques. This site is an example of my responsive design approach.',
+        description: 'I build mobile-first interfaces with fluid layouts and modern CSS so they work on any screen size. This site is one example.',
         relatedSkillKeys: ['css', 'tailwindcss', 'bootstrap', 'html', 'accessibility-audits'],
     },
     {
@@ -399,7 +399,7 @@ const concepts = [
         title: 'Authentication & Authorisation',
         categories: [SkillCategory.Concepts, SkillCategory.Security],
         proficiency: SkillProficiency.Expert,
-        description: 'I have designed and implemented authentication and authorisation systems across multiple products — from integrating identity providers to building role-based and policy-based access control. I treat auth as a core architectural concern, not an afterthought.',
+        description: 'I have designed and built authentication and authorisation for several products, including identity provider integrations and role-based and policy-based access control. I work out the auth model early, as part of the architecture.',
         relatedSkillKeys: ['openid-connect', 'oauth', 'security-best-practices', 'aws', 'secrets-management'],
         subSkills: [
             { name: 'RBAC' },
@@ -419,7 +419,7 @@ const concepts = [
         title: 'Error Handling & Resilience',
         categories: [SkillCategory.Concepts, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I build resilient systems using retry policies, circuit breakers, timeouts, fallbacks, and dead-letter queues. I design for graceful degradation so that partial failures do not cascade into total outages.',
+        description: 'I use retries, circuit breakers, timeouts, fallbacks and dead-letter queues so that when one part of a system fails, the rest keeps working.',
         relatedSkillKeys: ['microservices', 'event-driven-architecture', 'monitoring', 'aws', 'logging'],
         subSkills: [
             { name: 'Polly (.NET)', url: 'https://github.com/App-vNext/Polly' },
@@ -432,7 +432,7 @@ const concepts = [
         title: 'Rate Limiting & Throttling',
         categories: [SkillCategory.Concepts, SkillCategory.Backend, SkillCategory.Security],
         proficiency: SkillProficiency.Proficient,
-        description: 'I implement rate limiting and throttling at both the application and infrastructure level to protect APIs from abuse and ensure fair usage. I have configured API Gateway throttling, .NET rate-limiting middleware, and CloudFront policies.',
+        description: 'I add rate limiting in both the application and the infrastructure to protect APIs from abuse and keep usage fair. I have configured API Gateway throttling, .NET rate-limiting middleware and CloudFront policies.',
         relatedSkillKeys: ['api-design', 'security-best-practices', 'aws', 'resilience'],
         subSkills: [
             { name: 'API Gateway Throttling', url: 'https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html' },
@@ -445,7 +445,7 @@ const concepts = [
         title: 'CQRS (Command Query Responsibility Segregation)',
         categories: [SkillCategory.Concepts, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I apply CQRS to separate read and write models in systems where query and command concerns diverge. This pairs naturally with event-driven architecture and domain-driven design to keep each side independently optimised.',
+        description: 'I use CQRS to separate the read and write models when the two have different needs. It works well alongside event-driven architecture and domain-driven design.',
         relatedSkillKeys: ['domain-driven-design', 'event-driven-architecture', 'microservices', 'modular-monolith'],
     },
     {
@@ -453,7 +453,7 @@ const concepts = [
         title: 'Webhooks',
         categories: [SkillCategory.Concepts, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I design and consume webhook integrations for event-driven communication between services, handling signature verification, retry logic, and idempotency.',
+        description: 'I build and consume webhooks for communication between services, including signature verification, retries and idempotency.',
         relatedSkillKeys: ['event-driven-architecture', 'api-design', 'resilience'],
         subSkills: [
             { name: 'Hookdeck', url: 'https://hookdeck.com/' },
@@ -464,7 +464,7 @@ const concepts = [
         title: 'Architecture Decision Records',
         categories: [SkillCategory.Concepts, SkillCategory.Management],
         proficiency: SkillProficiency.Expert,
-        description: "I record architecture as a living set of decision records, each one a plan in its own right. Code, including AI-generated code, is held to them rather than silently drifting away.",
+        description: 'I use architecture decision records to keep track of how a system is designed and why. Code, including AI-generated code, is checked against them.',
         link: 'https://adr.github.io/',
         relatedSkillKeys: ['documentation', 'clean-architecture', 'ai-assisted-development'],
     },
@@ -473,7 +473,7 @@ const concepts = [
         title: 'Device Licensing & Attestation',
         categories: [SkillCategory.Security, SkillCategory.Backend],
         proficiency: SkillProficiency.Familiar,
-        description: "I've designed hardware-bound licensing: KMS-signed JWTs tied to TPM 2.0 keys with proof-of-possession, transfer quotas and peppered hardware anchors, so licences are hard to copy but fair to move.",
+        description: 'I have designed hardware-bound licensing that is hard to copy but still lets people move to a new device. It uses KMS-signed JWTs tied to TPM 2.0 keys, with proof-of-possession, transfer quotas and peppered hardware anchors.',
         relatedSkillKeys: ['crypto', 'authentication', 'aws'],
         subSkills: [
             { name: 'TPM 2.0', url: 'https://trustedcomputinggroup.org/resource/tpm-library-specification/' },
@@ -486,7 +486,7 @@ const concepts = [
         title: 'Third-Party Integrations',
         categories: [SkillCategory.Backend, SkillCategory.Concepts],
         proficiency: SkillProficiency.Expert,
-        description: "I build integrations with external systems that translate their data into ours and keep working when they don't: retries, idempotency, monitoring, and working directly with partner teams.",
+        description: 'I build integrations with external systems, mapping their data to ours and handling failures with retries, idempotency and monitoring. I also work directly with partner teams.',
         relatedSkillKeys: ['webhooks', 'resilience', 'api-design', 'saml'],
     },
     {
@@ -494,7 +494,7 @@ const concepts = [
         title: 'Multi-Tenancy',
         categories: [SkillCategory.Concepts, SkillCategory.Backend, SkillCategory.Security],
         proficiency: SkillProficiency.Proficient,
-        description: 'I design multi-tenant SaaS platforms where organisation isolation is built into the schema, the API layer and the routing from day one, including per-tenant subdomains and cross-tenant platform administration kept behind its own audited boundary.',
+        description: 'I design multi-tenant SaaS platforms that isolate each organisation in the schema, the API layer and the routing, including per-tenant subdomains. Administration across tenants is kept separate and audited.',
         relatedSkillKeys: ['authentication', 'database-design', 'security-best-practices'],
         subSkills: [
             { name: 'Tenant-scoped RBAC' },
@@ -506,7 +506,7 @@ const concepts = [
         title: 'Financial Ledgers',
         categories: [SkillCategory.Concepts, SkillCategory.Backend, SkillCategory.Security],
         proficiency: SkillProficiency.Familiar,
-        description: 'I build append-only, hash-chained ledgers with double-entry accounting and integer-cents arithmetic, treating money and royalty records as accounting rather than analytics, and reconciling them against Stripe.',
+        description: 'I build append-only, hash-chained ledgers for money and royalties, using double-entry accounting and integer-cents arithmetic, and reconcile them against Stripe.',
         relatedSkillKeys: ['stripe', 'database-design', 'crypto', 'postgresql'],
         subSkills: [
             { name: 'Double-Entry Bookkeeping' },
@@ -518,7 +518,7 @@ const concepts = [
         title: 'Data Privacy & GDPR',
         categories: [SkillCategory.Concepts, SkillCategory.Security],
         proficiency: SkillProficiency.Proficient,
-        description: 'I treat privacy as a schema-level design constraint: data minimisation, export and erasure paths, pseudonymisation that preserves audit integrity, and regional data residency.',
+        description: 'I plan for privacy when designing the schema. That means collecting less data, supporting export and erasure, pseudonymising records while keeping the audit trail intact, and storing data in the right region.',
         relatedSkillKeys: ['security-audits', 'database-design', 'authentication', 'financial-ledgers'],
         subSkills: [
             { name: 'Right to Erasure' },
@@ -546,7 +546,7 @@ const concepts = [
         title: 'API Contracts & SDK Generation',
         categories: [SkillCategory.Concepts, SkillCategory.Backend],
         proficiency: SkillProficiency.Expert,
-        description: 'I run APIs contract-first: OpenAPI and AsyncAPI documents are generated from the code, committed and drift-checked in CI, and typed clients are generated from them, including a TypeScript client and a C++ SDK for a game engine. A breaking change shows up in review, not in production.',
+        description: 'I generate OpenAPI and AsyncAPI documents from the code, commit them and check them for drift in CI. Typed clients are generated from those documents, including a TypeScript client and a C++ SDK for a game engine, so breaking changes show up in review.',
         relatedSkillKeys: ['openapi', 'asyncapi', 'api-design', 'rest', 'typescript'],
         subSkills: [
             { name: 'openapi-typescript', url: 'https://openapi-ts.dev/' },
@@ -559,7 +559,7 @@ const concepts = [
         title: 'Authorisation Architecture',
         categories: [SkillCategory.Concepts, SkillCategory.Security, SkillCategory.Backend],
         proficiency: SkillProficiency.Expert,
-        description: 'I design authorisation in three layers from day one: role permissions attached to an organisation membership, OAuth scopes that can only narrow what a client may do, and tenant ownership of every resource. All three are decided in one policy decision point rather than scattered checks.',
+        description: 'I design authorisation in three layers: role permissions attached to an organisation membership, OAuth scopes that can only narrow what a client may do, and tenant ownership of every resource. A single policy decision point checks all three.',
         relatedSkillKeys: ['authentication', 'oauth', 'multi-tenancy', 'security-best-practices'],
         subSkills: [
             { name: 'Policy Decision Point' },
@@ -572,7 +572,7 @@ const concepts = [
         title: 'Real-Time Architecture',
         categories: [SkillCategory.Concepts, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I design real-time systems as a separately scaled WebSocket service with pub/sub fan-out, per-subscription authorisation and in-place credential refresh. Delivery is deliberately at-most-once, with every live read backed by an HTTP equivalent so clients recover by re-fetching.',
+        description: 'I design real-time systems around a separately scaled WebSocket service with pub/sub fan-out, per-subscription authorisation and in-place credential refresh. Messages are delivered at most once, so every live read has an HTTP equivalent that clients can use to catch up.',
         relatedSkillKeys: ['websockets', 'asyncapi', 'redis', 'horizontal-scaling'],
         subSkills: [
             { name: 'Pub/Sub Fan-out' },
@@ -584,7 +584,7 @@ const concepts = [
         title: 'Capacity Planning',
         categories: [SkillCategory.Concepts, SkillCategory.Cloud],
         proficiency: SkillProficiency.Proficient,
-        description: 'I size systems against the load expected two years out, around a billion events a year with realistic peaks, while keeping the first-year bill lean, so growth needs configuration changes rather than a rewrite.',
+        description: 'I size systems for the load expected two years out, around a billion events a year with realistic peaks, while keeping first-year costs low. Growing should only need configuration changes.',
         relatedSkillKeys: ['horizontal-scaling', 'performance-optimisation', 'aws', 'cloud-cost-optimisation'],
     },
     {
@@ -592,7 +592,7 @@ const concepts = [
         title: 'Multi-App Platform Topology',
         categories: [SkillCategory.Concepts, SkillCategory.Frontend, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I split platforms into separately deployed apps by host: marketing, auth, API, customer workspace, tenant storefronts, admin and docs. A single identity issuer serves them, the other apps are OIDC relying parties, and no app is reachable at two URLs.',
+        description: 'I split platforms into separately deployed apps, each on its own host: marketing, auth, API, customer workspace, tenant storefronts, admin and docs. The apps all sign in through one OIDC identity issuer, and no app is reachable at two URLs.',
         relatedSkillKeys: ['openid-connect', 'multi-tenancy', 'nextjs', 'cloudflare'],
         subSkills: [
             { name: 'Host-based Routing' },
@@ -604,7 +604,7 @@ const concepts = [
         title: 'Cloud Cost Optimisation',
         categories: [SkillCategory.Concepts, SkillCategory.Cloud, SkillCategory.DevOps],
         proficiency: SkillProficiency.Proficient,
-        description: 'I keep cloud and CI spend deliberate: opt-in preview environments that tear themselves down, CI work grouped to cut suite runs, serverless and scale-to-zero defaults, and choosing boring managed services over self-hosted ones.',
+        description: 'I keep cloud and CI costs down with opt-in preview environments that shut themselves down, grouped CI work, services that scale to zero, and managed services where I would otherwise have to host my own.',
         relatedSkillKeys: ['aws', 'cicd', 'serverless', 'capacity-planning'],
         subSkills: [
             { name: 'FinOps', url: 'https://www.finops.org/' },
@@ -616,7 +616,7 @@ const concepts = [
         title: 'Security Threat Modelling',
         categories: [SkillCategory.Concepts, SkillCategory.Security],
         proficiency: SkillProficiency.Familiar,
-        description: 'I review changes against how they could be attacked, for example account-enumeration oracles in sign-in copy, token and cookie scope creep, or trust in client-reported data. I adjust how closely I review based on what a change can actually affect.',
+        description: 'I look at how a change could be attacked, such as sign-in messages that reveal which accounts exist, token and cookie scopes that grow too wide, or trusting data reported by the client. Changes that could do more damage get a closer review.',
         link: 'https://owasp.org/www-community/Threat_Modeling',
         relatedSkillKeys: ['security-best-practices', 'owasp', 'authentication'],
         subSkills: [

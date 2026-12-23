@@ -8,7 +8,7 @@ const devops = [
         title: 'Continuous Integration, Delivery and Deployment',
         proficiency: SkillProficiency.Expert,
         categories: [SkillCategory.DevOps],
-        description: "I have configured multiple projects for build, test and deploy via multiple CI platforms. I favour container-based build platforms such as Azure DevOps for their flexibility.",
+        description: 'I have set up build, test and deployment pipelines for many projects on several CI platforms. I prefer container-based platforms such as Azure DevOps because they are flexible.',
         relatedSkillKeys: ['aws', 'vc', 'vercel', 'netlify'],
         subSkills: [
             { name: 'Azure DevOps', url: 'https://azure.microsoft.com/en-us/products/devops/' },
@@ -128,7 +128,7 @@ const devops = [
         link: 'https://www.w3.org/WAI/test-evaluate/',
         proficiency: SkillProficiency.Proficient,
         categories: [SkillCategory.QA, SkillCategory.Security],
-        description: "I conduct accessibility audits against WCAG 2.2 AA standards using automated tools and manual testing. I advocate for inclusive design across all projects I lead.",
+        description: 'I run accessibility audits against WCAG 2.2 AA, using automated tools and manual testing. I push for inclusive design on the projects I lead.',
         relatedSkillKeys: ['owasp', 'security-audits'],
         subSkills: [
             { name: 'WCAG 2.2', url: 'https://www.w3.org/TR/WCAG22/' },
@@ -147,7 +147,7 @@ const devops = [
         title: 'Infrastructure as Code',
         proficiency: SkillProficiency.Expert,
         categories: [SkillCategory.DevOps, SkillCategory.Cloud],
-        description: "I define and manage cloud infrastructure as code using AWS CDK, CloudFormation, and Pulumi. I favour the CDK for its type safety and ability to share constructs across teams.",
+        description: 'I define and manage cloud infrastructure with AWS CDK, CloudFormation and Pulumi. I prefer the CDK because it is type-safe and constructs can be shared between teams.',
         relatedSkillKeys: ['aws', 'serverless', 'docker', 'cicd', 'typescript', 'dotnet-aspire'],
         subSkills: [
             { name: 'AWS CDK', url: 'https://aws.amazon.com/cdk/' },
@@ -164,7 +164,7 @@ const devops = [
         title: 'GitHub Actions',
         categories: [SkillCategory.DevOps],
         proficiency: SkillProficiency.Proficient,
-        description: 'I have built CI/CD workflows with GitHub Actions for build, test, and deployment pipelines. My primary CI/CD experience is with Azure DevOps, but I have solid working knowledge of GitHub Actions for open-source and team projects.',
+        description: 'I have built workflows with GitHub Actions to build, test and deploy open-source and team projects. Most of my CI/CD experience is with Azure DevOps.',
         link: 'https://github.com/features/actions',
         relatedSkillKeys: ['cicd', 'vc', 'docker', 'infrastructure-as-code'],
         subSkills: [
@@ -178,7 +178,7 @@ const devops = [
         title: 'Feature Flags',
         categories: [SkillCategory.DevOps, SkillCategory.Concepts],
         proficiency: SkillProficiency.Proficient,
-        description: 'I use feature flags to decouple deployment from release, enabling trunk-based development and safe progressive rollouts. I have implemented flag systems using both third-party platforms and custom solutions.',
+        description: 'I use feature flags to deploy code before releasing it, so teams can work from trunk and roll features out gradually. I have used third-party flag platforms and built custom ones.',
         relatedSkillKeys: ['cicd', 'agile', 'microservices'],
         subSkills: [
             { name: 'LaunchDarkly', url: 'https://launchdarkly.com/' },
@@ -192,7 +192,7 @@ const devops = [
         title: 'Logging & Structured Logging',
         categories: [SkillCategory.DevOps, SkillCategory.Concepts],
         proficiency: SkillProficiency.Expert,
-        description: 'I implement structured, contextual logging and observability across applications using correlation IDs, log levels, and centralised aggregation. I have used OpenTelemetry via .NET Aspire for distributed tracing and metrics. I treat logs as a first-class observability signal alongside metrics and traces.',
+        description: 'I set up structured logging with correlation IDs, log levels and centralised aggregation. I have also used OpenTelemetry through .NET Aspire for distributed tracing and metrics.',
         relatedSkillKeys: ['monitoring', 'aws', 'docker', 'dotnet-aspire'],
         subSkills: [
             { name: 'Serilog', url: 'https://serilog.net/' },
@@ -207,7 +207,7 @@ const devops = [
         title: 'Terraform',
         categories: [SkillCategory.DevOps, SkillCategory.Cloud],
         proficiency: SkillProficiency.Proficient,
-        description: "I provision whole platforms in Terraform: ECS services, Aurora Serverless, batch jobs, KMS keys, Cloudflare and Vercel, organised as reusable modules so a new environment is a small, reviewable diff.",
+        description: 'I use Terraform to provision whole platforms, including ECS services, Aurora Serverless, batch jobs, KMS keys, Cloudflare and Vercel. I organise it as reusable modules, so adding an environment is a small change to review.',
         link: 'https://www.terraform.io/',
         relatedSkillKeys: ['infrastructure-as-code', 'aws', 'cloudflare', 'vercel', 'cicd'],
         subSkills: [
@@ -223,7 +223,7 @@ const devops = [
         title: 'Software Distribution & Signing',
         categories: [SkillCategory.DevOps, SkillCategory.Security],
         proficiency: SkillProficiency.Proficient,
-        description: "I've built desktop software delivery: a launcher with binary-delta patching, signed builds and manifests, and malware scanning in the release pipeline.",
+        description: 'I have built the delivery process for desktop software, including a launcher with binary-delta patching, signed builds and manifests, and malware scanning in the release pipeline.',
         relatedSkillKeys: ['cicd', 'crypto', 'release-management'],
         subSkills: [
             { name: 'Binary Delta Patching' },
@@ -235,7 +235,7 @@ const devops = [
         title: 'Release Management',
         categories: [SkillCategory.DevOps, SkillCategory.Management],
         proficiency: SkillProficiency.Proficient,
-        description: "I run release processes end to end: versioning, release notes, staged rollouts and rollback plans. I push for small, frequent releases over big quarterly drops.",
+        description: 'I run releases from versioning and release notes through to staged rollouts and rollback plans. I prefer small, frequent releases to big quarterly ones.',
         relatedSkillKeys: ['cicd', 'feature-flags', 'vc'],
     },
     {
@@ -243,7 +243,7 @@ const devops = [
         title: 'Incident Response',
         categories: [SkillCategory.DevOps, SkillCategory.Security],
         proficiency: SkillProficiency.Proficient,
-        description: "I triage and resolve production incidents calmly, communicate clearly while they're happening, and follow up with fixes that stop them recurring.",
+        description: "I triage and fix production incidents, keep people informed while they're happening, and follow up with fixes to stop them happening again.",
         relatedSkillKeys: ['monitoring', 'logging', 'bug-triage'],
         subSkills: [
             { name: 'Instatus', url: 'https://instatus.com/' },
@@ -255,7 +255,7 @@ const devops = [
         title: 'Zero-Downtime Deployments',
         categories: [SkillCategory.DevOps, SkillCategory.Concepts],
         proficiency: SkillProficiency.Proficient,
-        description: 'I ship without downtime using blue/green container deployments, expand/contract database migrations and feature flags, so deploying code and launching a feature are separate decisions.',
+        description: 'I deploy without downtime using blue/green container deployments, expand/contract database migrations and feature flags. That way code can go out before a feature is launched.',
         relatedSkillKeys: ['cicd', 'data-migration', 'feature-flags', 'docker', 'aws'],
         subSkills: [
             { name: 'Blue/Green Deployments' },
@@ -267,7 +267,7 @@ const devops = [
         title: 'DevSecOps & Supply Chain Security',
         categories: [SkillCategory.DevOps, SkillCategory.Security],
         proficiency: SkillProficiency.Proficient,
-        description: 'I build security checks into the delivery pipeline: static analysis and secrets detection on pull requests, dependency audits, SBOM reports and container image scanning, then triage and fix what they find.',
+        description: 'I add security checks to the delivery pipeline, including static analysis and secrets detection on pull requests, dependency audits, SBOM reports and container image scanning. I then triage and fix what they find.',
         link: 'https://owasp.org/www-project-devsecops-guideline/',
         relatedSkillKeys: ['sast', 'cicd', 'security-audits', 'docker', 'secrets-management'],
         subSkills: [

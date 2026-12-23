@@ -17,7 +17,7 @@ const qa = [
         title: 'Vitest',
         categories: [SkillCategory.QA],
         proficiency: SkillProficiency.Proficient,
-        description: 'I have used Vitest to tests for applications using Vite',
+        description: 'I have used Vitest to write tests for applications that use Vite.',
         link: 'https://vitest.dev/',
         relatedSkillKeys: ['vite', 'react', 'angular', 'javascript']
     },

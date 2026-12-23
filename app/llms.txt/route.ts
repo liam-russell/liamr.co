@@ -9,7 +9,7 @@ const BASE_URL = 'https://liamr.co';
 function generateLlmsTxt(): string {
     const lines: string[] = [];
 
-    lines.push('# Liam Russell — Technical Lead');
+    lines.push('# Liam Russell, Technical Lead');
     lines.push('');
     lines.push('> Technical Lead specialising in software architecture, scalable distributed systems, cloud infrastructure, and AI. Expert in React, Next.js, TypeScript, C# and .NET. Based in Canberra, Australia.');
     lines.push('');
