@@ -18,6 +18,9 @@ const devops = [
             { name: 'GoCD', url: 'https://www.gocd.org/' },
             { name: 'Vercel', url: 'https://vercel.com/' },
             { name: 'Netlify', url: 'https://netlify.com/' },
+            { name: 'AWS CodeBuild', url: 'https://aws.amazon.com/codebuild/' },
+            { name: 'Jenkins', url: 'https://www.jenkins.io/' },
+            { name: 'Bitbucket Pipelines', url: 'https://bitbucket.org/product/features/pipelines' }
         ]
     },
     {
@@ -134,7 +137,10 @@ const devops = [
             { name: 'Lighthouse', url: 'https://developer.chrome.com/docs/lighthouse/' },
             { name: 'NVDA', url: 'https://www.nvaccess.org/' },
             { name: 'vitest-axe', url: 'https://github.com/chaance/vitest-axe' },
-            { name: 'Storybook a11y addon', url: 'https://storybook.js.org/docs/writing-tests/accessibility-testing' }
+            { name: 'Storybook a11y addon', url: 'https://storybook.js.org/docs/writing-tests/accessibility-testing' },
+            { name: 'JAWS', url: 'https://www.freedomscientific.com/products/software/jaws/' },
+            { name: 'Windows Narrator', url: 'https://support.microsoft.com/en-au/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1' },
+            { name: 'eslint-plugin-jsx-a11y', url: 'https://github.com/jsx-eslint/eslint-plugin-jsx-a11y' }
         ]
     },
     {
@@ -212,7 +218,8 @@ const devops = [
             { name: 'Terragrunt', url: 'https://terragrunt.gruntwork.io/' },
             { name: 'Terraform Test', url: 'https://developer.hashicorp.com/terraform/language/tests' },
             { name: 'AWS Provider', url: 'https://registry.terraform.io/providers/hashicorp/aws/latest' },
-            { name: 'Vercel Provider', url: 'https://registry.terraform.io/providers/vercel/vercel/latest' }
+            { name: 'Vercel Provider', url: 'https://registry.terraform.io/providers/vercel/vercel/latest' },
+            { name: 'OpenTofu', url: 'https://opentofu.org/' }
         ]
     },
     {
@@ -259,6 +266,49 @@ const devops = [
         subSkills: [
             { name: 'Blue/Green Deployments', url: 'https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-blue-green.html' },
             { name: 'pgroll', url: 'https://github.com/xataio/pgroll' },
+        ]
+    },
+    {
+        key: 'devsecops',
+        title: 'DevSecOps & Supply Chain Security',
+        categories: [SkillCategory.DevOps, SkillCategory.Security],
+        proficiency: SkillProficiency.Proficient,
+        description: 'I build security checks into the delivery pipeline: static analysis and secrets detection on pull requests, dependency audits, SBOM reports and container image scanning, then triage and fix what they find.',
+        link: 'https://owasp.org/www-project-devsecops-guideline/',
+        relatedSkillKeys: ['sast', 'cicd', 'security-audits', 'docker', 'secrets-management'],
+        subSkills: [
+            { name: 'Container Image Scanning', url: 'https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html' },
+            { name: 'Amazon Inspector', url: 'https://aws.amazon.com/inspector/' },
+            { name: 'Secrets Detection', url: 'https://github.com/gitleaks/gitleaks' },
+            { name: 'SBOMs', url: 'https://www.cisa.gov/sbom' },
+            { name: 'Dependency Audits', url: 'https://docs.npmjs.com/cli/commands/npm-audit' },
+        ]
+    },
+    {
+        key: 'shell-scripting',
+        title: 'PowerShell & Bash',
+        categories: [SkillCategory.DevOps, SkillCategory.Languages],
+        proficiency: SkillProficiency.Proficient,
+        description: 'I use PowerShell and Bash for scripting, including the PowerShell that configured Windows servers on AWS.',
+        link: 'https://learn.microsoft.com/en-us/powershell/',
+        relatedSkillKeys: ['cicd', 'server-administration', 'infrastructure-as-code'],
+        subSkills: [
+            { name: 'PowerShell', url: 'https://learn.microsoft.com/en-us/powershell/' },
+            { name: 'Bash', url: 'https://www.gnu.org/software/bash/' },
+        ]
+    },
+    {
+        key: 'server-administration',
+        title: 'Linux & Windows Server',
+        categories: [SkillCategory.Servers, SkillCategory.DevOps],
+        proficiency: SkillProficiency.Proficient,
+        description: 'I have worked with Linux and Windows servers, including IIS and SQL Server hosts, and led a move from manually configured on-premises machines to scripted, templated servers on AWS.',
+        relatedSkillKeys: ['aws', 'shell-scripting', 'infrastructure-as-code', 'sql'],
+        subSkills: [
+            { name: 'Linux', url: 'https://www.kernel.org/' },
+            { name: 'Windows Server', url: 'https://www.microsoft.com/en-au/windows-server' },
+            { name: 'IIS', url: 'https://www.iis.net/' },
+            { name: 'Backup & Recovery', url: 'https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases' },
         ]
     }
 ] as readonly Skill[];

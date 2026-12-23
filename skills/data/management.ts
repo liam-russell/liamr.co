@@ -193,6 +193,14 @@ const management = [
             { name: 'GDPR', url: 'https://gdpr.eu/' },
             { name: "ICO Children's Code", url: 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/' },
         ]
+    },
+    {
+        key: 'customer-engagement',
+        title: 'Customer Demos & Support',
+        categories: [SkillCategory.Management],
+        proficiency: SkillProficiency.Proficient,
+        description: 'I started out in technical support, and have run product demos and webinars, gathered requirements on site with clients, and worked through integrations with their IT teams.',
+        relatedSkillKeys: ['stakeholder-communication', 'requirements-discovery', 'third-party-integrations'],
     }
 ] as readonly Skill[];
 

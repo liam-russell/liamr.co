@@ -63,6 +63,10 @@ import {
     siWebauthn,
     siElectron,
     siDatadog,
+    siHono,
+    siApachelucene,
+    siLinux,
+    siGnubash,
 } from 'simple-icons';
 import { deviconSvgs } from './devicon-svgs';
 
@@ -183,6 +187,10 @@ const iconMap: Record<string, Omit<SkillIconData, 'initial'>> = {
     'better-auth': si(siBetterauth),
     'design-systems': si(siStorybook),
     'device-licensing': si(siWebauthn),
+    'hono': si(siHono),
+    'lucene': si(siApachelucene),
+    'server-administration': si(siLinux),
+    'shell-scripting': si(siGnubash),
 };
 
 const fallbackColors = [
