@@ -275,6 +275,48 @@
   background: var(--surface-hover);
 }
 
+/* Solid, so they stand out from everything else in the header. */
+.profile-link {
+  position: relative;
+  display: inline-flex;
+  height: 40px;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 0 17px 0 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: translate .25s var(--ease), box-shadow .25s;
+}
+
+.profile-link:hover {
+  translate: 0 -2px;
+  box-shadow: 0 10px 22px -10px var(--fg);
+}
+
+.profile-link-github {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.profile-link-linkedin {
+  background: #0a66c2;
+  color: #fff;
+}
+
+.profile-link-linkedin:hover {
+  box-shadow: 0 10px 22px -10px #0a66c2;
+}
+
+@media (max-width: 639px) {
+  .profile-link {
+    width: 40px;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
 .status-dot {
   width: 7px;
   height: 7px;
@@ -313,12 +355,17 @@
 
 /* ---------- Hero ---------- */
 
+/* Tall screens put their spare height above the name and below the projects, not between the text and the search bar. */
+.browser {
+  --hero-bottom: clamp(184px, 25svh, 290px);
+}
+
 /* Top, search bar and bottom add up to one screen (22px is the page's top padding). */
 .hero-top {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: calc(100svh - 22px - 61px - 150px);
+  min-height: calc(100svh - 22px - 61px - var(--hero-bottom));
   /* Let the pointer reach the skills behind the empty parts. */
   pointer-events: none;
 }
@@ -330,7 +377,7 @@
 .hero-bottom {
   position: relative;
   display: flex;
-  min-height: 150px;
+  min-height: var(--hero-bottom);
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
@@ -461,7 +508,7 @@
   translate: -50% 0;
   background:
     radial-gradient(46% 24% at 50% 76%, rgba(14, 165, 233, calc(var(--glow1) * 1.5)), transparent 100%),
-    radial-gradient(60% 56% at 50% 40%, rgba(37, 99, 235, calc(var(--glow1) * 1.8)), transparent 100%);
+    radial-gradient(60% 56% at 50% 44%, rgba(37, 99, 235, calc(var(--glow1) * 1.8)), transparent 100%);
 }
 
 .hero-soft {
@@ -588,28 +635,11 @@
     height: 30px;
     margin: -15px 0 0 -15px;
   }
-
-  /* Search results take the space under the bar. */
-  .browser:has(input[type=search]:not(:placeholder-shown)) .hero-node[data-low] {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .hero-node[data-low] .hero-node-label {
-    display: none;
-  }
 }
 
 /* Short screens: keep the words, lose the icons they'd collide with. */
 @media (max-width: 899px) and (max-height: 719px) {
-  .hero-node:not([data-low]) {
-    display: none;
-  }
-}
-
-/* On tablets the lower row would land on the search bar. */
-@media (min-width: 640px) and (max-width: 899px) {
-  .hero-node[data-low] {
+  .hero-node {
     display: none;
   }
 }
@@ -627,6 +657,80 @@
 
   .hero-name {
     font-size: clamp(60px, 21vw, 130px);
+  }
+}
+
+/* Side projects: quiet under the search bar, in their own colour when pointed at. */
+.hero-projects {
+  display: flex;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-project {
+  position: relative;
+  display: flex;
+  height: 52px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 32px 0 12px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--fg);
+  transition: background-color .2s, border-color .2s, box-shadow .3s;
+}
+
+.hero-project:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--pc) 12%, var(--panel));
+  border-color: color-mix(in srgb, var(--pc) 55%, transparent);
+  box-shadow: 0 14px 34px -14px var(--pc);
+}
+
+.hero-project-logo {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  object-fit: contain;
+  transition: scale .35s var(--settle);
+}
+
+.hero-project:is(:hover, :focus-visible) .hero-project-logo {
+  scale: 1.12;
+}
+
+.hero-project-arrow {
+  position: absolute;
+  right: 11px;
+  color: var(--muted);
+  opacity: 0;
+  translate: -4px 4px;
+  transition: opacity .2s, translate .3s var(--ease);
+}
+
+.hero-project:is(:hover, :focus-visible) .hero-project-arrow {
+  opacity: 1;
+  translate: none;
+}
+
+/* Phones: logo above name, three across. */
+@media (max-width: 639px) {
+  .hero-project {
+    height: auto;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .hero-project-arrow {
+    display: none;
   }
 }
 
@@ -826,22 +930,6 @@ a.mini-chip:not([href]) {
   animation: fade-in 160ms ease-out both;
 }
 
-/* ---------- Project cards ---------- */
-
-.project-card {
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(59, 130, 246, .10), transparent 70%), var(--card);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--card-shadow);
-  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
-}
-
-.project-card:hover,
-.project-card:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: var(--hover-shadow);
-  border-color: rgba(59, 130, 246, .3);
-}
-
 /* ---------- First-load motion ---------- */
 
 [data-reveal] {
@@ -997,7 +1085,10 @@ a.mini-chip:not([href]) {
   }
 
   .search-bar,
-  .hero-node-disc {
+  .hero-node-disc,
+  .hero-project-logo,
+  .hero-project-arrow,
+  .profile-link {
     transition: none;
   }
 
@@ -1010,11 +1101,6 @@ a.mini-chip:not([href]) {
   }
 
   .chip[data-s=focus] {
-    transform: none;
-  }
-
-  .project-card:hover,
-  .project-card:focus-visible {
     transform: none;
   }
 
