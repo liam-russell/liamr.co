@@ -97,6 +97,7 @@ const iconMap: Record<string, Omit<SkillIconData, 'initial'>> = {
     'css': devicon('css3', '1572B6'),
     'graphql': si(siGraphql),
     'sql': si(siPostgresql),
+    'sql-server': devicon('microsoftsqlserver', 'CC2927'),
     'postgresql': si(siPostgresql),
     'cucumber': si(siCucumber),
 
