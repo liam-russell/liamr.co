@@ -105,7 +105,7 @@ const ai = [
         title: 'AI-Native Engineering Leadership',
         categories: [SkillCategory.AI, SkillCategory.Management],
         proficiency: SkillProficiency.Expert,
-        description: "I lead a team that ships almost entirely through AI agents. I write the agent skills, repo instructions and guardrails that make that safe, set review gates by risk, and run multi-agent workflows for large changes, so people who aren't engineers can ship real changes too.",
+        description: "I set up how teams build software with AI agents: detailed specifications, architecture decision records, automated tests the agents can run themselves, and AI code review on pull requests. I have led a small team that built an entire platform this way, with the direction and architecture decided by people.",
         link: 'https://docs.claude.com/en/docs/claude-code/overview',
         relatedSkillKeys: ['claude-code', 'ai-assisted-development', 'ai-agents', 'mcp', 'engineering-process']
     },
