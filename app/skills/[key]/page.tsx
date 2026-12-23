@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
+import NewTab from "@/components/new-tab";
 import SiteHeader from "@/components/site-header";
 import FanIn from "@/components/skills/fan-in";
 import HomeLink from "@/components/skills/home-link";
@@ -48,7 +49,7 @@ export default async function SkillPage({ params }: Params) {
     return (
         <>
             <SiteHeader />
-            <div className="mt-9">
+            <main id="main-content" tabIndex={-1} className="mt-9 outline-none">
                 <HomeLink
                     open={skill.key}
                     className="inline-flex items-center gap-2 rounded-full border border-(--glass-border) bg-(--glass) py-2 pl-2.5 pr-3.5 text-sm font-semibold text-muted transition-colors hover:text-foreground"
@@ -96,6 +97,7 @@ export default async function SkillPage({ params }: Params) {
                                         {skill.subSkills.map(s => (
                                             <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className="mini-chip rounded-[10px] px-3 py-[7px] text-sm hover:-translate-y-px">
                                                 {s.name}
+                                                <NewTab />
                                             </a>
                                         ))}
                                     </FanIn>
@@ -105,7 +107,7 @@ export default async function SkillPage({ params }: Params) {
                             <aside className="flex min-w-0 flex-[1_1_260px] flex-col gap-[26px]">
                                 <div>
                                     <h2 className="eyebrow mb-2.5">Area</h2>
-                                    <HomeLink area={skill.area} className="flex items-center gap-2.5 text-[15px] font-semibold text-foreground transition-colors hover:text-[#60a5fa]">
+                                    <HomeLink area={skill.area} className="flex items-center gap-2.5 text-[15px] font-semibold text-foreground transition-colors hover:text-(--accent)">
                                         <span aria-hidden="true" className="size-2 rounded-full" style={{ background: area.color }} />
                                         {area.title}
                                     </HomeLink>
@@ -139,13 +141,14 @@ export default async function SkillPage({ params }: Params) {
                                     >
                                         <ExternalLinkIcon size={16} aria-hidden="true" />
                                         Learn more · {host}
+                                        <NewTab />
                                     </a>
                                 )}
                             </aside>
                         </div>
                     </article>
                 </ViewTransition>
-            </div>
+            </main>
         </>
     );
 }

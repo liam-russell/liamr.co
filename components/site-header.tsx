@@ -18,10 +18,10 @@ export function HeaderActions() {
                 <span className="status-dot" aria-hidden="true" />
                 Open to opportunities
             </span>
-            <a href="https://github.com/liam-russell" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="icon-btn">
+            <a href="https://github.com/liam-russell" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)" className="icon-btn">
                 <GithubIcon />
             </a>
-            <a href="https://www.linkedin.com/in/liam-russell/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="icon-btn hover:text-[#60a5fa]!">
+            <a href="https://www.linkedin.com/in/liam-russell/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new tab)" className="icon-btn hover:text-(--accent)!">
                 <LinkedinIcon />
             </a>
         </div>
@@ -37,9 +37,10 @@ export default function SiteHeader() {
             className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3.5 border-b border-border pb-[18px]"
         >
             <div className="flex min-w-0 flex-col gap-1">
-                <Link href="/" aria-label="Liam Russell - Home" className="flex gap-1.5 font-serif text-[22px] leading-[1.1] tracking-[-0.02em] text-foreground">
+                <Link href="/" className="flex gap-1.5 font-serif text-[22px] leading-[1.1] tracking-[-0.02em] text-foreground">
                     <span className="name-sweep font-semibold" style={{ animationDelay: '250ms' }}>Liam</span>
                     <span className="name-sweep font-light text-muted" style={{ animationDelay: '350ms' }}>Russell</span>
+                    <span className="sr-only">, home</span>
                 </Link>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13.5px] leading-[1.3] text-muted">
                     <span>Technical Lead</span>

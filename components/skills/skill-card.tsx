@@ -6,6 +6,7 @@ import { useCallback, useImperativeHandle, useLayoutEffect, useRef, ViewTransiti
 import { areaById } from '@/skills/areas';
 import type { BrowserSkill } from '@/skills/browser-data';
 import { proficiencyLabel, proficiencyPillStyle } from '@/skills/proficiency-style';
+import NewTab from '@/components/new-tab';
 import { cn } from '@/lib/cn';
 import { hostOf } from '@/lib/host';
 import { RingIcon, SkillGlyph, skillColorVars } from './ring-icon';
@@ -35,6 +36,7 @@ export default function SkillCard({ ref, skill, skillsByKey, svgs, mobile, enter
     const cardRef = useRef<HTMLDivElement>(null);
     const scrimRef = useRef<HTMLDivElement>(null);
     const closeRef = useRef<HTMLButtonElement>(null);
+    const titleRef = useRef<HTMLHeadingElement>(null);
     const bodyRef = useRef<HTMLDivElement>(null);
     const fanRef = useRef<HTMLDivElement>(null);
     const shownKey = useRef<string | null>(null);
@@ -55,6 +57,9 @@ export default function SkillCard({ ref, skill, skillsByKey, svgs, mobile, enter
         const reduce = prefersReducedMotion();
 
         if (!first) {
+            // The button that was pressed is gone, so move focus to the new skill's name, which also announces it.
+            titleRef.current?.focus({ preventScroll: true });
+            card.scrollTo({ top: 0 });
             if (reduce) return;
             bodyRef.current?.animate([{ opacity: 0, transform: 'translateX(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE });
             fanIn(fanRef.current, 60);
@@ -126,7 +131,7 @@ export default function SkillCard({ ref, skill, skillsByKey, svgs, mobile, enter
         if (!focusable.length) return;
         const firstEl = focusable[0];
         const lastEl = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === firstEl) {
+        if (e.shiftKey && (document.activeElement === firstEl || document.activeElement === titleRef.current)) {
             e.preventDefault();
             lastEl.focus();
         } else if (!e.shiftKey && document.activeElement === lastEl) {
@@ -160,7 +165,7 @@ export default function SkillCard({ ref, skill, skillsByKey, svgs, mobile, enter
                                 </ViewTransition>
                                 <div className="min-w-0 flex-1">
                                     <ViewTransition name="skill-title">
-                                        <h2 id="skill-card-title" className="m-0 hyphens-auto wrap-anywhere font-serif text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">{skill.title}</h2>
+                                        <h2 ref={titleRef} id="skill-card-title" tabIndex={-1} className="m-0 outline-none hyphens-auto wrap-anywhere font-serif text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">{skill.title}</h2>
                                     </ViewTransition>
                                     <div className="mt-1.5 flex flex-wrap items-center gap-2">
                                         <span className="rounded-full border px-[9px] py-0.5 font-serif text-xs font-semibold" style={proficiencyPillStyle(skill.proficiency)}>
@@ -186,18 +191,19 @@ export default function SkillCard({ ref, skill, skillsByKey, svgs, mobile, enter
                             <p className="mt-4 text-pretty text-[15.5px] leading-[1.6] text-muted">{skill.description}</p>
 
                             {skill.subSkills.length > 0 && <>
-                                <div className="eyebrow mt-[18px] text-[11px]!">Focus areas · {skill.subSkills.length}</div>
+                                <h3 className="eyebrow mt-[18px] text-[11px]!">Focus areas · {skill.subSkills.length}</h3>
                                 <div ref={fanRef} className="mt-2 flex flex-wrap gap-1.5">
                                     {skill.subSkills.map(s => (
                                         <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className="mini-chip rounded-lg px-2.5 py-[5px] text-[13px]">
                                             {s.name}
+                                            <NewTab />
                                         </a>
                                     ))}
                                 </div>
                             </>}
 
                             {related.length > 0 && <>
-                                <div className="eyebrow mt-[18px] text-[11px]!">Related</div>
+                                <h3 className="eyebrow mt-[18px] text-[11px]!">Related</h3>
                                 <div className="mt-2 flex flex-wrap gap-1.5">
                                     {related.map(r => (
                                         <button
@@ -218,6 +224,7 @@ export default function SkillCard({ ref, skill, skillsByKey, svgs, mobile, enter
                                 {skill.link && (
                                     <a href={skill.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 rounded-[10px] border border-border-strong px-3.5 py-[9px] text-sm font-bold text-foreground transition-colors hover:bg-surface-hover">
                                         {host}
+                                        <NewTab />
                                         <ArrowUpRightIcon size={14} aria-hidden="true" />
                                     </a>
                                 )}

@@ -77,9 +77,7 @@ export default function RootLayout({
                 </a>
                 <Backdrop />
                 <div className="relative z-1 mx-auto max-w-[1120px] px-6 pb-10 pt-[22px]">
-                    <main id="main-content">
-                        {children}
-                    </main>
+                    {children}
                     <SiteFooter />
                 </div>
                 <CommandK />

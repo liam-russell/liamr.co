@@ -7,6 +7,7 @@ import { moveSpotlight } from '@/components/backdrop';
 import HeroField from '@/components/hero-field';
 import HeroParticles from '@/components/hero-particles';
 import MapButton from '@/components/map-button';
+import NewTab from '@/components/new-tab';
 import { HeaderActions } from '@/components/site-header';
 import { cn } from '@/lib/cn';
 import { areaById, type AreaId } from '@/skills/areas';
@@ -101,6 +102,8 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
     const flipSnapshot = useRef<FlipSnapshot | null>(null);
     const leaveTimer = useRef<number | undefined>(undefined);
     const returnFocus = useRef(true);
+    /** The link in the hero that opened the card, if any. */
+    const heroTrigger = useRef<HTMLElement | null>(null);
 
     const model = useMemo(() => buildModel(skills, q, expanded), [skills, q, expanded]);
     const query = q.trim();
@@ -388,8 +391,9 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
     }, []);
 
     // Opened from the hero: its chip is further down the page, so fade instead of morphing out of it.
-    const openFromHero = useCallback((k: string) => {
+    const openFromHero = useCallback((k: string, trigger?: HTMLElement) => {
         returnFocus.current = false;
+        heroTrigger.current = trigger ?? null;
         setOpenEnter('fade');
         setOpen(k);
     }, []);
@@ -400,7 +404,8 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
         setOpen(null);
         requestAnimationFrame(() => {
             if (returnFocus.current) chips.current.get(k)?.focus({ preventScroll: true });
-            else searchRef.current?.focus({ preventScroll: true });
+            else heroTrigger.current?.focus({ preventScroll: true });
+            heroTrigger.current = null;
         });
     }, []);
 
@@ -412,6 +417,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
         const onFocusSearch = () => {
             if (open) {
                 returnFocus.current = false;
+                heroTrigger.current = searchRef.current;
                 cardHandle.current?.close();
             }
             searchRef.current?.focus();
@@ -443,8 +449,8 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
             openCard(k);
         };
         return (
+            <li key={k} className="contents">
             <a
-                key={k}
                 href={`/skills/${k}`}
                 ref={el => {
                     if (el) chips.current.set(k, el);
@@ -453,7 +459,6 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                     };
                 }}
                 aria-haspopup="dialog"
-                aria-label={`${skill.title}, ${proficiencyLabel(skill.proficiency)}${sub ? `, matched ${sub}` : ''}`}
                 onMouseEnter={() => focusSkill(k)}
                 onMouseLeave={blurSkill}
                 onFocus={() => focusSkill(k)}
@@ -466,8 +471,10 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
             >
                 <RingIcon skill={skill} size={22} svgs={svgs} />
                 <span className="chip-label" title={skill.title}>{skill.title}</span>
-                {sub && <span className="chip-sub">↳ {sub}</span>}
+                <span className="sr-only">, {proficiencyLabel(skill.proficiency)}{sub && ', matched '}</span>
+                {sub && <span className="chip-sub"><span aria-hidden="true">↳ </span>{sub}</span>}
             </a>
+            </li>
         );
     };
 
@@ -491,7 +498,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                         </div>
                         <HeaderActions />
                     </div>
-                    <div className="my-auto flex flex-col items-center py-8 text-center">
+                    <div id="main-content" tabIndex={-1} className="my-auto flex flex-col items-center py-8 text-center outline-none">
                         <h1 ref={nameRef} className="hero-name">
                             <span className="font-semibold">Liam</span>{' '}
                             <span className="text-gradient font-light">Russell</span>
@@ -517,6 +524,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                         ref={searchRef}
                         type="search"
                         aria-label="Search skills"
+                        aria-keyshortcuts="Meta+K Control+K"
                         placeholder={mobile ? 'Search skills' : 'Search skills, tools and techniques'}
                         value={q}
                         onChange={e => {
@@ -565,7 +573,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                                     onClick={e => {
                                         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                                         e.preventDefault();
-                                        openFromHero(skill.key);
+                                        openFromHero(skill.key, e.currentTarget);
                                     }}
                                     data-s="lit"
                                     className="chip sk"
@@ -573,7 +581,8 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                                 >
                                     <RingIcon skill={skill} size={22} svgs={svgs} />
                                     <span className="chip-label">{skill.title}</span>
-                                    {sub && <span className="chip-sub">↳ {sub}</span>}
+                                    <span className="sr-only">, {proficiencyLabel(skill.proficiency)}{sub && ', matched '}</span>
+                                    {sub && <span className="chip-sub"><span aria-hidden="true">↳ </span>{sub}</span>}
                                 </a>
                             ))}
                             {!quickMatches.length && <span className="text-[15px] text-muted">Nothing for “{query}” yet</span>}
@@ -637,9 +646,9 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                                     </span>
                                 </div>
                                 <p className="m-0 text-pretty text-[14.5px] leading-[1.55] text-muted">{g.pitch}</p>
-                                <div id={`area-${g.id}-skills`} className="mt-1 flex flex-wrap gap-1.5 sm:gap-2">
+                                <ul id={`area-${g.id}-skills`} role="list" className="mt-1 flex flex-wrap gap-1.5 sm:gap-2">
                                     {g.shown.map(renderChip)}
-                                </div>
+                                </ul>
                                 {g.hasMore && (
                                     <button
                                         type="button"
@@ -649,6 +658,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                                         className="mt-auto flex items-center gap-1.5 self-start py-1.5 pr-2.5 text-sm font-bold text-muted transition-colors hover:text-foreground"
                                     >
                                         {g.expanded ? 'Show fewer' : `Show all ${g.items.length}`}
+                                        <span className="sr-only"> {g.title} skills</span>
                                         <ChevronDownIcon
                                             size={14}
                                             strokeWidth={2.2}
@@ -660,7 +670,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                                 )}
                             </article>
                         ))}
-                        <div ref={ghostRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-3" />
+                        <div ref={ghostRef} inert aria-hidden="true" className="pointer-events-none absolute inset-0 z-3" />
                     </div>
 
                     {suggestions && (
@@ -687,7 +697,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                                 </span>
                             ))}
                         </div>
-                        <span>{mobile ? 'Tap a skill to open it' : 'Hover a skill to see what it connects to'}</span>
+                        <span>{mobile ? 'Tap a skill to open it' : 'Hover or focus a skill to see what it connects to'}</span>
                     </div>
                 </section>
             </div>
@@ -714,7 +724,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                         >
                             <div className="flex min-w-0 flex-col gap-[3px]">
                                 <span className="font-serif text-lg font-semibold">{p.name}</span>
-                                <span className="font-mono text-xs text-muted">{p.host}</span>
+                                <span className="font-mono text-xs text-muted">{p.host}<NewTab /></span>
                             </div>
                             <ArrowUpRightIcon size={18} className="flex-none text-muted" aria-hidden="true" />
                         </a>

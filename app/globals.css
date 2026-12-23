@@ -40,6 +40,7 @@
   --chip: #0f1421;
   --panel: #0b1122;
   --ring: #38bdf8;
+  --accent: #60a5fa;
   --text-gradient: linear-gradient(135deg, #3b82f6 0%, #60a5fa 40%, #0ea5e9 100%);
   --ring-track: rgba(255, 255, 255, .12);
   --scrim: rgba(2, 6, 16, .6);
@@ -61,7 +62,7 @@
   :root:not([data-theme=dark]) {
     --bg: #f8fafc;
     --fg: #0f172a;
-    --muted: #64748b;
+    --muted: #475569;
     --surface-hover: rgba(15, 23, 42, .05);
     --border: #e2e8f0;
     --border-strong: #d3dbe6;
@@ -75,12 +76,13 @@
     --grid-hi: rgba(37, 99, 235, .5);
     --chip: #ffffff;
     --panel: #ffffff;
-    --ring: #0ea5e9;
+    --ring: #0284c7;
+  --accent: #2563eb;
     --text-gradient: linear-gradient(135deg, #1d4ed8 0%, #2563eb 45%, #0369a1 100%);
     --ring-track: rgba(15, 23, 42, .12);
     --scrim: rgba(15, 23, 42, .25);
     --icon-filter: grayscale(1) opacity(.55);
-    --green-fg: #15803d;
+    --green-fg: #166534;
     --p0: #b45309;
     --p1: #15803d;
     --p2: #1d4ed8;
@@ -99,7 +101,7 @@
 :root[data-theme=light] {
   --bg: #f8fafc;
   --fg: #0f172a;
-  --muted: #64748b;
+  --muted: #475569;
   --surface-hover: rgba(15, 23, 42, .05);
   --border: #e2e8f0;
   --border-strong: #d3dbe6;
@@ -113,12 +115,13 @@
   --grid-hi: rgba(37, 99, 235, .5);
   --chip: #ffffff;
   --panel: #ffffff;
-  --ring: #0ea5e9;
+  --ring: #0284c7;
+  --accent: #2563eb;
   --text-gradient: linear-gradient(135deg, #1d4ed8 0%, #2563eb 45%, #0369a1 100%);
   --ring-track: rgba(15, 23, 42, .12);
   --scrim: rgba(15, 23, 42, .25);
   --icon-filter: grayscale(1) opacity(.55);
-  --green-fg: #15803d;
+  --green-fg: #166534;
   --p0: #b45309;
   --p1: #15803d;
   --p2: #1d4ed8;
@@ -265,7 +268,8 @@
   height: 7px;
   border-radius: 50%;
   background: #22c55e;
-  animation: pulse 2.4s ease-out infinite;
+  /* Stops within five seconds, so nothing keeps moving beside the text. */
+  animation: pulse 2.4s ease-out 2;
 }
 
 .text-gradient {
@@ -285,7 +289,7 @@
 }
 
 .btn-gradient {
-  background: linear-gradient(90deg, #2563eb, #0ea5e9);
+  background: linear-gradient(90deg, #2563eb, #0369a1);
   color: #fff;
   box-shadow: 0 10px 15px -3px rgba(59, 130, 246, .2);
   transition: filter .18s;
@@ -406,8 +410,9 @@
   }
 }
 
-.search-bar:focus-within {
-  border-color: rgba(59, 130, 246, .6);
+.search-bar:has(input:focus-visible) {
+  border-color: transparent;
+  outline: 2px solid #3b82f6;
 }
 
 .search-bar[data-stuck] {
@@ -639,6 +644,11 @@
   backdrop-filter: blur(14px) saturate(160%);
 }
 
+/* Keep whatever has keyboard focus clear of the pinned search bar. */
+#skills :is(a, button) {
+  scroll-margin-block: 96px 24px;
+}
+
 /* ---------- Chips ---------- */
 
 .chip {
@@ -723,6 +733,7 @@
 
 /* Plain chip used for related skills, suggestions and sub-skill links. */
 .mini-chip {
+  position: relative;
   display: flex;
   align-items: center;
   border: 1px solid var(--border-strong);
@@ -932,6 +943,25 @@
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 220ms;
+}
+
+/* ---------- Forced colours (Windows high contrast) ---------- */
+
+@media (forced-colors: active) {
+  .text-gradient,
+  .name-sweep {
+    background: none;
+    -webkit-text-fill-color: currentcolor;
+  }
+
+  .hero-field,
+  .hero-canvas {
+    display: none;
+  }
+
+  .ring-arc {
+    stroke: CanvasText;
+  }
 }
 
 /* ---------- Reduced motion ---------- */
