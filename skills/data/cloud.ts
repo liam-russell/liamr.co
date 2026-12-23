@@ -70,7 +70,7 @@ const cloud = [
         key: 'vercel',
         title: 'Vercel',
         categories: [SkillCategory.Cloud, SkillCategory.Frontend],
-        proficiency: SkillProficiency.Expert,
+        proficiency: SkillProficiency.Proficient,
         description: 'I have used Vercel to deploy multiple NextJS applications, and have experience with their serverless functions and environment variables.',
         link: 'https://vercel.com/',
         relatedSkillKeys: ['nextjs', 'serverless']
@@ -79,7 +79,7 @@ const cloud = [
         key: 'netlify',
         title: 'Netlify',
         categories: [SkillCategory.Cloud, SkillCategory.Frontend],
-        proficiency: SkillProficiency.Expert,
+        proficiency: SkillProficiency.Proficient,
         description: 'I have used Netlify to deploy multiple static sites and serverless functions.',
         link: 'https://netlify.com/',
         relatedSkillKeys: ['react', 'html', 'css', 'javascript', 'serverless']
@@ -286,7 +286,7 @@ const cloud = [
         key: 'transactional-email',
         title: 'Transactional Email',
         categories: [SkillCategory.Backend, SkillCategory.Cloud],
-        proficiency: SkillProficiency.Expert,
+        proficiency: SkillProficiency.Proficient,
         description: 'I build transactional and lifecycle email with React Email templates, local capture in Mailpit during development, and delivery through AWS SES, Cloudflare Email Service or Resend.',
         relatedSkillKeys: ['resend', 'aws', 'cloudflare', 'react'],
         subSkills: [
