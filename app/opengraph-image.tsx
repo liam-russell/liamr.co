@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { Mark, ogBackdrop, OgFrame, ogFonts, ogSize } from '@/lib/og';
 
-export const alt = 'Liam Russell, Technical Lead. Quality software in the AI-native era. liamr.co';
+export const alt = 'Liam Russell, Technical Lead. Dependable software in the AI-native era. liamr.co';
 export const size = ogSize;
 export const contentType = 'image/png';
 
@@ -31,7 +31,7 @@ export default async function OgImage() {
                     </span>
                 </div>
                 <div style={{ display: 'flex', marginTop: 10, fontSize: 42, fontWeight: 600 }}>Technical Lead</div>
-                <div style={{ display: 'flex', marginTop: 12, fontSize: 28, fontWeight: 300, color: '#b6c2d4' }}>Quality software in the AI-native era</div>
+                <div style={{ display: 'flex', marginTop: 12, fontSize: 28, fontWeight: 300, color: '#b6c2d4' }}>Dependable software in the AI-native era</div>
             </OgFrame>
         ),
         { ...size, fonts: await ogFonts() },

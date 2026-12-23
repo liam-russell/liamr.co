@@ -1,14 +1,13 @@
 'use client';
 
-import { ArrowDownIcon, ArrowUpRightIcon, ChevronDownIcon, SearchIcon, XIcon } from 'lucide-react';
-import Image from 'next/image';
+import { ArrowDownIcon, ChevronDownIcon, SearchIcon, XIcon } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { FOCUS_SEARCH_EVENT, PENDING_FOCUS_KEY } from '@/components/command-k';
 import { moveSpotlight } from '@/components/backdrop';
-import HeroField from '@/components/hero-field';
+import HeroField, { type FieldSource } from '@/components/hero-field';
 import HeroParticles from '@/components/hero-particles';
+import HeroProjects from '@/components/hero-projects';
 import MapButton from '@/components/map-button';
-import NewTab from '@/components/new-tab';
 import { HeaderActions } from '@/components/site-header';
 import { cn } from '@/lib/cn';
 import { areaById, type AreaId } from '@/skills/areas';
@@ -16,7 +15,6 @@ import type { BrowserData, BrowserSkill } from '@/skills/browser-data';
 import { buildModel, suggest, type ChipItem } from '@/skills/browser-model';
 import { clearPendingHomeState, peekPendingHomeState } from '@/skills/nav-state';
 import { proficiencyLabel } from '@/skills/proficiency-style';
-import { projects } from '@/skills/projects';
 import { EASE, prefersReducedMotion, SETTLE } from './motion';
 import { RingIcon, skillColorVars } from './ring-icon';
 import SkillCard, { type OpenAnimation, type SkillCardHandle } from './skill-card';
@@ -81,7 +79,8 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
     const [focus, setFocus] = useState<string | null>(null);
     const [open, setOpen] = useState<string | null>(pending?.open ?? null);
     const [openEnter, setOpenEnter] = useState<OpenAnimation>(pending?.open ? 'none' : 'morph');
-    const [project, setProject] = useState<number | null>(null);
+    /** The side project being pointed at in the hero. */
+    const [source, setSource] = useState<FieldSource | null>(null);
     const [lines, setLines] = useState<{ for: string; items: Line[] } | null>(null);
     const [mobile, setMobile] = useState(false);
     const [revealed, setRevealed] = useState(revealedOnce);
@@ -435,10 +434,9 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
     // ---------- Render ----------
 
     const lit = useMemo(() => {
-        if (project !== null) return new Set(projects[project].skillKeys.filter(k => byKey[k]));
         if (focus && byKey[focus]) return new Set([focus, ...byKey[focus].related]);
         return null;
-    }, [project, focus, byKey]);
+    }, [focus, byKey]);
 
     let chipIndex = 0;
     const renderChip = ({ skill, sub }: ChipItem) => {
@@ -487,7 +485,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
     return (
         <>
             <div className={cn('browser relative', revealed && 'revealed')}>
-                <HeroField data={data} hits={hits} onOpen={openFromHero} />
+                <HeroField data={data} hits={hits} source={query ? null : source} onOpen={openFromHero} />
                 <HeroParticles nameRef={nameRef} skill={quickMatches[0]?.skill ?? null} svgs={svgs} />
 
                 <section aria-label="Introduction" className="hero-top">
@@ -504,8 +502,8 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                             <span className="font-semibold">Liam</span>{' '}
                             <span className="text-gradient font-light">Russell</span>
                         </h1>
-                        <p data-reveal="" style={{ '--i': 4 } as CSSProperties} className="mx-auto mb-0 mt-[clamp(18px,3vh,32px)] max-w-[36ch] text-balance font-serif text-[clamp(17px,1.7vw,24px)] leading-[1.5] text-foreground/80">
-                            I’m an experienced technical lead, excelling in delivering intricate, quality software <span className="text-gradient font-medium">in the AI-native era.</span>
+                        <p data-reveal="" style={{ '--i': 4 } as CSSProperties} className="mx-auto mb-0 mt-[clamp(18px,3vh,32px)] max-w-[42ch] text-balance font-serif text-[clamp(17px,1.7vw,24px)] leading-[1.5] text-foreground/80">
+                            I lead teams and design systems that turn complex problems into dependable software <span className="text-gradient font-medium">in the AI-native era.</span>
                         </p>
                     </div>
                 </section>
@@ -564,6 +562,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                 </div>
 
                 <div className="hero-bottom">
+                    {!query && <HeroProjects onSource={setSource} />}
                     {query && (
                         <div className="flex max-w-full flex-wrap items-center justify-center gap-2">
                             {quickMatches.slice(0, mobile ? 2 : QUICK_MATCHES).map(({ skill, sub }) => (
@@ -702,41 +701,6 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                     </div>
                 </section>
             </div>
-
-            <section aria-labelledby="projects-heading" data-reveal="" style={{ '--i': 3 } as CSSProperties} className="mt-16">
-                <h2 id="projects-heading" className="m-0 font-serif text-[22px] font-semibold tracking-[-0.01em]">Side projects</h2>
-                <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-3.5">
-                    {projects.map((p, i) => (
-                        <a
-                            key={p.name}
-                            href={p.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onMouseEnter={() => { setFocus(null); setProject(i); }}
-                            onMouseLeave={() => setProject(null)}
-                            onFocus={() => { setFocus(null); setProject(i); }}
-                            onBlur={() => setProject(null)}
-                            onMouseMove={e => {
-                                const r = e.currentTarget.getBoundingClientRect();
-                                e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
-                                e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
-                            }}
-                            className="project-card relative flex items-center justify-between gap-2.5 rounded-2xl px-[22px] py-5 text-foreground"
-                        >
-                            <div className="flex min-w-0 items-center gap-3.5">
-                                {/* Decorative: the project's name is right beside it. */}
-                                <Image src={p.logo} alt="" width={40} height={40} loading="eager" className={cn('size-10 flex-none object-contain', p.logoDark && 'show-light')} />
-                                {p.logoDark && <Image src={p.logoDark} alt="" width={40} height={40} loading="eager" className="show-dark size-10 flex-none object-contain" />}
-                                <div className="flex min-w-0 flex-col gap-[3px]">
-                                    <span className="font-serif text-lg font-semibold">{p.name}</span>
-                                    <span className="font-mono text-xs text-muted">{p.host}<NewTab /></span>
-                                </div>
-                            </div>
-                            <ArrowUpRightIcon size={18} className="flex-none text-muted" aria-hidden="true" />
-                        </a>
-                    ))}
-                </div>
-            </section>
 
             {openSkill && (
                 <SkillCard

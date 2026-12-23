@@ -13,6 +13,12 @@ interface Slot {
     y: number;
 }
 
+/** Something outside the field that lights up a set of skills and joins them to itself. */
+export interface FieldSource extends Slot {
+    keys: readonly string[];
+    color: string;
+}
+
 interface FieldNode {
     skill: BrowserSkill;
     /** Drawn with its brand logo; otherwise with a symbol in its area's colour. */
@@ -43,7 +49,7 @@ const within = (n: number, min: number, max: number) => n > min && n < max;
 // Kept clear for the name, the text under it, and the search bar with its results.
 const DESKTOP_SLOTS = buildSlots(26, 15, 12.5, 95, ({ x, y }) =>
     !(within(x, 18, 82) && within(y, 21, 47)) && !(within(x, 27, 73) && within(y, 44, 72)) && !(within(x, 24, 76) && y > 66));
-const MOBILE_SLOTS = buildSlots(9, 17, 17.5, 89, ({ y }) => y < 24 || y > 83.5);
+const MOBILE_SLOTS = buildSlots(9, 17, 17.5, 89, ({ y }) => y < 24);
 
 function buildNodes(skills: readonly BrowserSkill[]): FieldNode[] {
     const seen = new Set<string>();
@@ -103,7 +109,6 @@ const SharpNode = memo(function SharpNode({ node, state, mobile, svgs, onOpen }:
         <span
             data-s={state}
             data-edge={x < margin ? 'left' : x > 100 - margin ? 'right' : undefined}
-            data-low={(node.mobile?.y ?? 0) > 50 || undefined}
             onClick={() => onOpen(node.skill.key)}
             className={cn('hero-node hero-node-sharp sk lit', visibility(node))}
             style={{ ...colorVars(node), ...slotVars(node) }}
@@ -121,7 +126,6 @@ const SoftLayer = memo(function SoftLayer({ nodes, svgs }: { nodes: FieldNode[];
             {nodes.map(n => (
                 <span
                     key={n.skill.key}
-                    data-low={(n.mobile?.y ?? 0) > 50 || undefined}
                     className={cn('hero-node hero-node-soft sk lit', visibility(n))}
                     style={{ ...colorVars(n), ...slotVars(n) }}
                 >
@@ -140,10 +144,11 @@ const SoftLayer = memo(function SoftLayer({ nodes, svgs }: { nodes: FieldNode[];
  * Kept cheap on purpose: nothing here is filtered, masked or moved as the pointer moves. Sharp copies
  * fade in over one static blurred layer, which only costs the compositor.
  */
-export default memo(function HeroField({ data, hits, onOpen }: {
+export default memo(function HeroField({ data, hits, source, onOpen }: {
     data: BrowserData;
     /** Keys matching the current search, or null when not searching. */
     hits: ReadonlySet<string> | null;
+    source: FieldSource | null;
     onOpen: (key: string) => void;
 }) {
     const nodes = useMemo(() => buildNodes(data.skills), [data.skills]);
@@ -224,19 +229,22 @@ export default memo(function HeroField({ data, hits, onOpen }: {
         };
     }, [nodes, mobile]);
 
-    const activeNode = !hits && active ? byKey.get(active) : undefined;
-    const from = activeNode && (mobile ? activeNode.mobile : activeNode.desktop);
-    const related = activeNode ? activeNode.skill.related.filter(k => byKey.has(k)) : [];
+    const lit = hits ?? (source && new Set(source.keys));
+    const activeNode = !lit && active ? byKey.get(active) : undefined;
+    const from = source ?? (activeNode && (mobile ? activeNode.mobile : activeNode.desktop));
+    const related = (source?.keys ?? activeNode?.skill.related ?? []).filter(k => byKey.has(k));
+    const linkStyle = source ? { '--cl': source.color, '--cd': source.color } as CSSProperties : activeNode && colorVars(activeNode);
 
     return (
-        <div ref={ref} aria-hidden="true" data-searching={hits ? '' : undefined} className="hero-field">
+        <div ref={ref} aria-hidden="true" data-searching={lit ? '' : undefined} className="hero-field">
             <SoftLayer nodes={nodes} svgs={data.svgs} />
-            {activeNode && from && (
-                <svg key={active} className="hero-links sk" style={colorVars(activeNode)}>
+            {from && (
+                <svg key={source?.keys.join() ?? active} className="hero-links sk" style={linkStyle}>
                     {related.map((k, i) => {
                         const node = byKey.get(k)!;
                         const to = mobile ? node.mobile : node.desktop;
-                        return to && (
+                        // Lines from a side project only go up, so they don't cross the names beside it.
+                        return to && !(source && to.y > from.y) && (
                             <line
                                 key={k}
                                 x1={`${from.x}%`}
@@ -253,7 +261,7 @@ export default memo(function HeroField({ data, hits, onOpen }: {
             )}
             {ready && nodes.map(n => {
                 const k = n.skill.key;
-                const state = hits ? (hits.has(k) ? 'hit' : undefined) : k === active ? 'active' : related.includes(k) ? 'near' : undefined;
+                const state = lit ? (lit.has(k) ? 'hit' : undefined) : k === active ? 'active' : related.includes(k) ? 'near' : undefined;
                 return <SharpNode key={k} node={n} state={state} mobile={mobile} svgs={data.svgs} onOpen={onOpen} />;
             })}
         </div>

@@ -6,7 +6,9 @@ export interface Project {
     logo: string;
     /** Version of the logo for dark backgrounds, when the project has one. */
     logoDark?: string;
-    /** Skill keys used by the project; hovering the project card lights these chips. */
+    /** From the logo; tints the project in the hero and the lines to its skills. */
+    color: string;
+    /** Skill keys used by the project; pointing at the project in the hero lights these up. */
     skillKeys: readonly string[];
 }
 
@@ -17,6 +19,7 @@ export const projects: readonly Project[] = [
         host: 'snapbook.ing',
         logo: '/projects/snap-booking.svg',
         logoDark: '/projects/snap-booking-dark.svg',
+        color: '#8338ff',
         skillKeys: [
             'typescript', 'react', 'nextjs', 'cloudflare', 'infrastructure-as-code', 'turborepo',
             'better-auth', 'authentication', 'postgresql', 'kysely', 'stripe',
@@ -29,6 +32,7 @@ export const projects: readonly Project[] = [
         href: 'https://sproutgit.dev/',
         host: 'sproutgit.dev',
         logo: '/projects/sproutgit.svg',
+        color: '#4a9f2f',
         skillKeys: ['typescript', 'vc', 'ai-assisted-development', 'ai-agents', 'playwright', 'vitest', 'github-actions'],
     },
     {
@@ -36,6 +40,7 @@ export const projects: readonly Project[] = [
         href: 'https://shuttershare.com.au',
         host: 'shuttershare.com.au',
         logo: '/projects/shutter-share.svg',
+        color: '#b637f0',
         skillKeys: ['astro', 'html', 'css', 'responsive-design', 'performance-optimisation'],
     },
 ];
