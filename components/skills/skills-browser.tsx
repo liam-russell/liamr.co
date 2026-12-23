@@ -3,6 +3,7 @@
 import { ArrowDownIcon, ArrowUpRightIcon, ChevronDownIcon, SearchIcon, XIcon } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { FOCUS_SEARCH_EVENT, PENDING_FOCUS_KEY } from '@/components/command-k';
+import { moveSpotlight } from '@/components/backdrop';
 import HeroField from '@/components/hero-field';
 import HeroParticles from '@/components/hero-particles';
 import MapButton from '@/components/map-button';
@@ -335,8 +336,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
         // Pin the dot-grid spotlight to the focused chip.
         const ar = anchor.getBoundingClientRect();
         root.dataset.spot = 'pinned';
-        root.style.setProperty('--px', `${ar.left + ar.width / 2}px`);
-        root.style.setProperty('--py', `${ar.top + ar.height / 2}px`);
+        moveSpotlight(ar.left + ar.width / 2, ar.top + ar.height / 2);
 
         // Layout-space boxes (offsets ignore the focus lift transform).
         const box = (el: HTMLElement) => {
@@ -494,7 +494,7 @@ export default function SkillsBrowser({ data }: { data: BrowserData }) {
                     <div className="my-auto flex flex-col items-center py-8 text-center">
                         <h1 ref={nameRef} className="hero-name">
                             <span className="font-semibold">Liam</span>{' '}
-                            <span className="font-light">Russell</span>
+                            <span className="text-gradient font-light">Russell</span>
                         </h1>
                         <p data-reveal="" style={{ '--i': 4 } as CSSProperties} className="mx-auto mb-0 mt-[clamp(18px,3vh,32px)] max-w-[36ch] text-balance font-serif text-[clamp(17px,1.7vw,24px)] leading-[1.5] text-foreground/80">
                             I’m an experienced technical lead, excelling in delivering intricate, quality software <span className="text-gradient font-medium">in the AI-native era.</span>

@@ -7,12 +7,11 @@ import { prefersReducedMotion } from './skills/motion';
 /*
  * The name, as light. A small hand-written WebGL layer (no libraries) that:
  *   - streams particles out of the skill icons to assemble the name on first load,
- *   - re-forms them into the best match while searching,
- *   - lets the pointer push them out of the lettering.
+ *   - re-forms them into the best match while searching.
  *
  * Whenever nothing is moving, a crisp "face" stands in for the particles: the real <h1> for the name,
  * a painted canvas for a skill. So the type stays sharp, and the page reads fine without WebGL. Movement is a pure function of two point sets and a clock, so there is
- * no simulation to step, and the loop stops completely once everything has settled.
+ * no simulation to step. Once everything has settled the loop stops and the layer is taken off the page.
  */
 
 const VERTEX = `
@@ -20,8 +19,7 @@ attribute vec2 a_from, a_to;
 attribute vec4 a_from_color, a_to_color;
 attribute vec2 a_seed;
 uniform vec2 u_size;
-uniform vec3 u_pointer;
-uniform float u_dpr, u_time, u_solid, u_radius, u_point;
+uniform float u_dpr, u_time, u_point;
 varying vec4 v_color;
 varying float v_heat;
 
@@ -34,18 +32,11 @@ void main() {
     p += vec2(-delta.y, delta.x) * lift * (a_seed.y - .5) * .16;
     p += vec2(sin(p.y * .021 + a_seed.x * 6.), cos(p.x * .017 + a_seed.y * 6.)) * lift * 9.;
 
-    vec2 away = p - u_pointer.xy;
-    float d = max(length(away), .001);
-    float push = max(0., 1. - d / u_radius);
-    push = push * push * (3. - 2. * push) * u_pointer.z;
-    vec2 n = away / d;
-    p += (n * (.35 + a_seed.x) + vec2(-n.y, n.x) * (a_seed.y - .2)) * push * 20.;
-
     gl_Position = vec4(p.x / u_size.x * 2. - 1., 1. - p.y / u_size.y * 2., 0., 1.);
-    v_heat = max(lift, push);
+    v_heat = lift;
     gl_PointSize = u_point * u_dpr * (1. + v_heat * a_seed.y * .25);
     v_color = mix(a_from_color, a_to_color, e);
-    v_color.a *= mix(1., smoothstep(0., .12, push), u_solid) * mix(1., .3 + a_seed.x * .45, v_heat);
+    v_color.a *= mix(1., .3 + a_seed.x * .45, v_heat);
 }`;
 
 const FRAGMENT = `
@@ -67,9 +58,6 @@ interface Points {
 
 const FORM_MS = 900;
 const INTRO_MS = 1700;
-const HOLE_RADIUS = 120;
-/** The pointer's effect heals after resting this long. */
-const REST_MS = 500;
 
 // The assembly plays once per page load, not on every return to the home page.
 let introduced = false;
@@ -95,13 +83,10 @@ function sample(ctx: CanvasRenderingContext2D, scale: number, offsetX: number, o
     for (let i = 0; i < width * height; i++) if (data[i * 4 + 3] > 140) filled.push(i);
     if (!filled.length) return null;
 
-    // Shuffle, then walk the list, so coverage is even whether there are more pixels than points or fewer.
-    for (let i = filled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [filled[i], filled[j]] = [filled[j], filled[i]];
-    }
+    // One random pick from each equal slice of the list, so coverage is even without shuffling it.
+    const slice = filled.length / count;
     const picks = Array.from({ length: count }, (_, i) => {
-        const pixel = filled[i % filled.length];
+        const pixel = filled[Math.min(filled.length - 1, Math.floor((i + Math.random()) * slice))];
         return { pixel, order: pixel % width + Math.random() * width * .22 };
     }).sort((a, b) => a.order - b.order);
 
@@ -130,6 +115,7 @@ const fontOf = (style: CSSStyleDeclaration, size = style.fontSize) => `${style.f
 /** Paints the heading exactly where the browser laid it out, letter by letter, so the hand-over is invisible. */
 function paintName(ctx: CanvasRenderingContext2D, name: HTMLElement, origin: DOMRect) {
     ctx.textBaseline = 'alphabetic';
+    const stops = getComputedStyle(document.documentElement).getPropertyValue('--text-gradient').match(/#[0-9a-f]{6}/gi) ?? [];
 
     for (const span of name.querySelectorAll('span')) {
         const text = span.firstChild;
@@ -137,7 +123,18 @@ function paintName(ctx: CanvasRenderingContext2D, name: HTMLElement, origin: DOM
         // Each half of the name has its own weight and colour.
         const style = getComputedStyle(span);
         ctx.font = fontOf(style);
-        ctx.fillStyle = style.color;
+        if (span.classList.contains('text-gradient') && stops.length) {
+            // Same geometry as a 135deg CSS gradient.
+            const b = span.getBoundingClientRect();
+            const cx = b.left - origin.left + b.width / 2;
+            const cy = b.top - origin.top + b.height / 2;
+            const half = (b.width + b.height) / 4;
+            const gradient = ctx.createLinearGradient(cx - half, cy - half, cx + half, cy + half);
+            stops.forEach((stop, i) => gradient.addColorStop(i / (stops.length - 1), stop));
+            ctx.fillStyle = gradient;
+        } else {
+            ctx.fillStyle = style.color;
+        }
         const range = document.createRange();
         [...(text.textContent ?? '')].forEach((letter, i) => {
             range.setStart(text, i);
@@ -240,7 +237,8 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
         const canvas = canvasRef.current;
         const name = nameRef.current;
         const skillFace = skillFaceRef.current;
-        if (!canvas || !name || !skillFace || prefersReducedMotion()) return;
+        const layer = canvas?.parentElement;
+        if (!canvas || !layer || !name || !skillFace || prefersReducedMotion()) return;
         const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
         const program = gl && compile(gl);
         if (!gl || !program) return;
@@ -260,13 +258,12 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
         let last = 0;
         let request = 0;
         let disposed = false;
-        const pointer = { x: 0, y: 0, tx: 0, ty: 0, strength: 0, movedAt: -1e9 };
 
         gl.useProgram(program);
         const uniform = (n: string) => gl.getUniformLocation(program, n);
         const u = {
-            size: uniform('u_size'), pointer: uniform('u_pointer'), dpr: uniform('u_dpr'), time: uniform('u_time'),
-            solid: uniform('u_solid'), radius: uniform('u_radius'), point: uniform('u_point'), glow: uniform('u_glow'),
+            size: uniform('u_size'), dpr: uniform('u_dpr'), time: uniform('u_time'),
+            point: uniform('u_point'), glow: uniform('u_glow'),
         };
         const attribute = (n: string, size: number, type: number, normalised: boolean) => {
             const buffer = gl.createBuffer();
@@ -295,8 +292,8 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
 
         const resize = () => {
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            width = canvas.clientWidth;
-            height = canvas.clientHeight;
+            width = layer.clientWidth;
+            height = layer.clientHeight;
             canvas.width = Math.round(width * dpr);
             canvas.height = Math.round(height * dpr);
             gl.viewport(0, 0, canvas.width, canvas.height);
@@ -313,39 +310,20 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
             // The crisp face takes over once the particles have landed on it.
             if (t >= 1) solid = Math.min(1, solid + dt / 260);
 
-            const wanted = now - pointer.movedAt < REST_MS ? 1 : 0;
-            pointer.strength += (wanted - pointer.strength) * (1 - Math.exp(-dt / (wanted ? 160 : 260)));
-            if (!wanted && pointer.strength < .004) pointer.strength = 0;
-            const follow = 1 - Math.exp(-dt / 70);
-            pointer.x += (pointer.tx - pointer.x) * follow;
-            pointer.y += (pointer.ty - pointer.y) * follow;
-
             face.style.setProperty('--solid', solid.toFixed(3));
-            const hole = solid === 1 ? pointer.strength : 0;
-            if (hole) {
-                face.dataset.hole = '';
-                const c = canvas.getBoundingClientRect();
-                const f = face.getBoundingClientRect();
-                face.style.setProperty('--hx', `${(pointer.x + c.left - f.left).toFixed(1)}px`);
-                face.style.setProperty('--hy', `${(pointer.y + c.top - f.top).toFixed(1)}px`);
-                face.style.setProperty('--hr', `${(HOLE_RADIUS * hole).toFixed(1)}px`);
-            } else {
-                delete face.dataset.hole;
-            }
+            canvas.style.opacity = String(1 - solid);
 
             gl.clearColor(0, 0, 0, 0);
             gl.clear(gl.COLOR_BUFFER_BIT);
             if (to) {
                 gl.uniform1f(u.time, t);
-                gl.uniform1f(u.solid, solid);
-                gl.uniform1f(u.radius, HOLE_RADIUS);
                 gl.uniform1f(u.point, small ? 1.3 : 1.6);
                 gl.uniform1f(u.glow, isDark() ? .3 : 0);
-                gl.uniform3f(u.pointer, pointer.x, pointer.y, pointer.strength);
                 gl.drawArrays(gl.POINTS, 0, count);
             }
 
-            if (t < 1 || solid < 1 || pointer.strength > 0 || wanted) wake();
+            if (t < 1 || solid < 1) wake();
+            else canvas.style.display = 'none';
         };
         const wake = () => {
             if (frame || disposed) return;
@@ -380,7 +358,7 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
         };
 
         const nameArea = () => {
-            const c = canvas.getBoundingClientRect();
+            const c = layer.getBoundingClientRect();
             const n = name.getBoundingClientRect();
             const pad = 20;
             return { rect: new DOMRect(n.left - pad, n.top - pad, n.width + pad * 2, n.height + pad * 2), x: n.left - pad - c.left, y: n.top - pad - c.top };
@@ -427,11 +405,11 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
             solid = ms ? 0 : 1;
             for (const el of [name, skillFace]) {
                 el.style.setProperty('--solid', '0');
-                delete el.dataset.hole;
             }
             result.reveal?.();
             face = next ? skillFace : name;
             face.style.setProperty('--solid', String(solid));
+            canvas.style.display = '';
             upload.from(from.xy as Float32Array<ArrayBuffer>);
             upload.fromColor(from.rgba as Uint8Array<ArrayBuffer>);
             upload.to(to.xy as Float32Array<ArrayBuffer>);
@@ -441,9 +419,9 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
 
         /** Every particle starts inside one of the skill icons, in that skill's colour. */
         const fromIcons = (): Points | null => {
-            const c = canvas.getBoundingClientRect();
+            const c = layer.getBoundingClientRect();
             const probe = surface(1, 1, 1);
-            const icons = [...canvas.closest('.browser')!.querySelectorAll<HTMLElement>('.hero-node')]
+            const icons = [...canvas.closest('.browser')!.querySelectorAll<HTMLElement>('.hero-node-soft')]
                 .filter(el => el.offsetParent)
                 .map(el => {
                     const r = el.getBoundingClientRect();
@@ -475,31 +453,12 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
             void form(skillRef.current, { ms: 0 });
         };
 
-        const onPointer = (e: PointerEvent) => {
-            if (e.pointerType === 'touch' || !to) return;
-            const c = canvas.getBoundingClientRect();
-            if (c.bottom < 0) return;
-            pointer.tx = e.clientX - c.left;
-            pointer.ty = e.clientY - c.top;
-            // Only wake up near the lettering.
-            const n = name.getBoundingClientRect();
-            const near = e.clientX > n.left - 120 && e.clientX < n.right + 120 && e.clientY > n.top - 120 && e.clientY < n.bottom + 120;
-            if (!near) return;
-            if (!pointer.strength) {
-                pointer.x = pointer.tx;
-                pointer.y = pointer.ty;
-            }
-            pointer.movedAt = performance.now();
-            wake();
-        };
-
         const lost = (e: Event) => {
             e.preventDefault();
             disposed = true;
             cancelAnimationFrame(frame);
             skillFace.style.setProperty('--solid', '0');
             name.style.setProperty('--solid', '1');
-            delete name.dataset.hole;
         };
 
         let resizeTimer: number | undefined;
@@ -525,7 +484,6 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
             else settle();
             if (disposed) return;
             showRef.current = next => void form(next);
-            window.addEventListener('pointermove', onPointer, { passive: true });
             window.addEventListener('resize', onResize);
             canvas.addEventListener('webglcontextlost', lost);
             themes.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -537,13 +495,11 @@ export default function HeroParticles({ nameRef, skill, svgs, intro }: {
             showRef.current = null;
             cancelAnimationFrame(frame);
             clearTimeout(resizeTimer);
-            window.removeEventListener('pointermove', onPointer);
             window.removeEventListener('resize', onResize);
             canvas.removeEventListener('webglcontextlost', lost);
             themes.disconnect();
             scheme.removeEventListener('change', settle);
             name.style.removeProperty('--solid');
-            delete name.dataset.hole;
         };
     }, [nameRef, svgs]);
 

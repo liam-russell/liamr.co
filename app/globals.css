@@ -214,11 +214,21 @@
   background-size: 32px 32px;
 }
 
+/* A small window onto a brighter copy of the grid. Only this window repaints as it moves. */
 .bg-spotlight {
+  --px: 50vw;
+  --py: -30vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 440px;
+  height: 440px;
+  transform: translate(calc(var(--px) - 220px), calc(var(--py) - 220px));
   background-image: radial-gradient(var(--grid-hi) 1.3px, transparent 1.3px);
   background-size: 32px 32px;
-  -webkit-mask-image: radial-gradient(220px circle at var(--px, 50%) var(--py, -30%), #000 0%, transparent 70%);
-  mask-image: radial-gradient(220px circle at var(--px, 50%) var(--py, -30%), #000 0%, transparent 70%);
+  background-position: calc(220px - var(--px)) calc(220px - var(--py));
+  -webkit-mask-image: radial-gradient(220px circle, #000 0%, transparent 70%);
+  mask-image: radial-gradient(220px circle, #000 0%, transparent 70%);
 }
 
 /* ---------- Shared pieces ---------- */
@@ -332,12 +342,6 @@
   }
 }
 
-/* The lettering gives way to its particles around the pointer. */
-:is(.hero-name, .hero-skill-face)[data-hole] {
-  -webkit-mask: radial-gradient(circle var(--hr) at var(--hx) var(--hy), transparent 45%, #000 78%) no-clip;
-  mask: radial-gradient(circle var(--hr) at var(--hx) var(--hy), transparent 45%, #000 78%) no-clip;
-}
-
 .hero-skill-face {
   position: absolute;
   opacity: var(--solid, 0);
@@ -437,8 +441,6 @@
 }
 
 .hero-field {
-  --fx: 0px;
-  --fy: 0px;
   position: absolute;
   top: -22px;
   left: 50%;
@@ -452,11 +454,18 @@
     radial-gradient(60% 56% at 50% 40%, rgba(37, 99, 235, calc(var(--glow1) * 1.8)), transparent 100%);
 }
 
-.hero-field-inner {
+.hero-soft {
   position: absolute;
   inset: 0;
-  transform: translate(var(--fx), var(--fy));
-  transition: transform .7s var(--ease);
+  opacity: .42;
+  filter: blur(1.6px);
+  will-change: opacity;
+  transition: opacity .3s;
+  animation: fade-in 900ms ease-out 100ms backwards;
+}
+
+.hero-field[data-searching] .hero-soft {
+  opacity: .16;
 }
 
 .hero-links {
@@ -481,13 +490,16 @@
   width: 34px;
   height: 34px;
   margin: -17px 0 0 -17px;
+}
+
+.hero-node-soft {
+  opacity: var(--o);
+}
+
+.hero-node-sharp {
   cursor: pointer;
-  /* --f is how close the pointer is, 0 to 1. */
-  opacity: calc(var(--o) * .42 + var(--f, 0) * .6);
-  filter: blur(calc(1.6px * (1 - min(1, var(--f, 0) * 1.8))));
-  transition: opacity .3s, filter .3s;
-  animation: node-in 700ms var(--ease) backwards;
-  animation-delay: calc(200ms + var(--d));
+  opacity: 0;
+  transition: opacity .2s;
 }
 
 .hero-node-disc {
@@ -520,10 +532,6 @@
   transition: opacity .2s;
 }
 
-.hero-node[data-s=off] {
-  opacity: .14;
-}
-
 /* Keep labels on screen at the edges. */
 .hero-node[data-edge=left] .hero-node-label {
   left: 0;
@@ -536,17 +544,16 @@
   translate: none;
 }
 
-.hero-node:is([data-s=on], [data-s=near], [data-s=hit]) .hero-node-disc {
+.hero-node-sharp .hero-node-disc {
   background: color-mix(in srgb, var(--c) 18%, var(--chip));
   border-color: var(--c);
 }
 
-.hero-node:is([data-s=on], [data-s=near], [data-s=hit]) {
+.hero-node-sharp[data-s] {
   opacity: 1;
-  filter: none;
 }
 
-.hero-node[data-active] {
+.hero-node[data-s=active] {
   z-index: 1;
 }
 
@@ -554,12 +561,12 @@
   color: var(--c);
 }
 
-.hero-node:is([data-s=on], [data-s=hit]) .hero-node-disc {
+.hero-node:is([data-s=active], [data-s=hit]) .hero-node-disc {
   scale: 1.25;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 16%, transparent), 0 4px 20px -2px color-mix(in srgb, var(--c) 60%, transparent);
 }
 
-.hero-node[data-active] .hero-node-label {
+.hero-node[data-s=active] .hero-node-label {
   opacity: 1;
 }
 
@@ -909,13 +916,6 @@
   }
 }
 
-@keyframes node-in {
-  from {
-    opacity: 0;
-    transform: scale(.4);
-  }
-}
-
 @keyframes sweep {
   from {
     background-position: 100% 0;
@@ -950,12 +950,8 @@
   }
 
   .name-sweep,
-  .hero-node {
+  .hero-soft {
     animation: none;
-  }
-
-  .hero-field-inner {
-    transform: none;
   }
 
   .search-bar,
