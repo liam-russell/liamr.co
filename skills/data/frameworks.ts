@@ -186,8 +186,8 @@ const frameworks = [
         title: 'Drizzle ORM',
         categories: [SkillCategory.Backend, SkillCategory.Frameworks, SkillCategory.Databases],
         proficiency: SkillProficiency.Expert,
-        description: 'Drizzle is my preferred JavaScript ORM, I favour it for its simplicity and flexibility.',
-        link: 'https://drizzle.dev/',
+        description: 'I have used Drizzle in several TypeScript projects and like its simplicity. I now generally favour Kysely, which is more flexible.',
+        link: 'https://orm.drizzle.team/',
         relatedSkillKeys: ['nextjs', 'javascript', 'sql'],
 
     },
@@ -307,7 +307,7 @@ const frameworks = [
         title: 'Kysely',
         categories: [SkillCategory.Backend, SkillCategory.Databases, SkillCategory.Frameworks],
         proficiency: SkillProficiency.Expert,
-        description: "I use Kysely for type-safe SQL over Postgres with generated types. It's close to raw SQL, so there are no surprises in what hits the database.",
+        description: "Kysely is my usual choice for database access in TypeScript. It gives me type-safe SQL over Postgres with generated types, and it's flexible and close to raw SQL, so there are no surprises in what hits the database.",
         link: 'https://kysely.dev/',
         relatedSkillKeys: ['postgresql', 'typescript', 'sql', 'drizzle'],
         subSkills: [

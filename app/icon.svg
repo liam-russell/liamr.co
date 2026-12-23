@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#22b8f5"/>
+    </linearGradient>
+  </defs>
+  <circle cx="16" cy="16" r="16" fill="#0a1a44"/>
+  <circle cx="16" cy="16" r="14" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/>
+  <path d="M16 2a14 14 0 1 1-14 14" fill="none" stroke="url(#ring)" stroke-width="3" stroke-linecap="round"/>
+  <!-- Even coordinates only, so the letter's edges land on whole pixels at 16px. -->
+  <path fill="#fff" d="M10 8h8v4h-2v8h4v-2h4v6H10v-4h2v-8h-2z"/>
+</svg>
