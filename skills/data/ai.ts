@@ -64,13 +64,12 @@ const ai = [
         title: 'Prompt Engineering',
         categories: [SkillCategory.AI],
         proficiency: SkillProficiency.Proficient,
-        description: 'I write system prompts, few-shot examples and output schemas for LLM features. I use techniques such as chain-of-thought, tool use and retrieval-augmented generation to make the results more reliable.',
+        description: 'I write system prompts, few-shot examples and output schemas for LLM features. I use techniques such as chain-of-thought and tool use to make the results more reliable.',
         relatedSkillKeys: ['llm-integration', 'ai-agents', 'ai-assisted-development'],
         subSkills: [
             { name: 'System Prompts' },
             { name: 'Chain-of-Thought', url: 'https://arxiv.org/abs/2201.11903' },
             { name: 'Structured Outputs' },
-            { name: 'RAG' },
         ]
     },
     {

@@ -109,13 +109,12 @@ const cloud = [
         title: 'AWS Bedrock',
         categories: [SkillCategory.Cloud, SkillCategory.Backend],
         proficiency: SkillProficiency.Proficient,
-        description: 'I have used AWS Bedrock to add foundation models, including Anthropic Claude and Amazon Titan, to production applications, with a focus on RAG pipelines and prompt orchestration.',
+        description: 'I have used AWS Bedrock to add foundation models, including Anthropic Claude and Amazon Titan, to production applications.',
         link: 'https://aws.amazon.com/bedrock/',
         relatedSkillKeys: ['aws', 'llm-integration', 'csharp', 'javascript'],
         subSkills: [
             { name: 'Anthropic Claude', url: 'https://aws.amazon.com/bedrock/claude/' },
             { name: 'Amazon Titan', url: 'https://docs.aws.amazon.com/bedrock/latest/userguide/titan-models.html' },
-            { name: 'Knowledge Bases (RAG)', url: 'https://aws.amazon.com/bedrock/knowledge-bases/' },
             { name: 'Bedrock Agents', url: 'https://aws.amazon.com/bedrock/agents/' },
         ]
     },
