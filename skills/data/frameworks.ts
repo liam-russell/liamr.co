@@ -103,6 +103,7 @@ const frameworks = [
         subSkills: [
             { name: 'Swashbuckle', url: 'https://github.com/domaindrivendev/Swashbuckle.AspNetCore' },
             { name: 'OpenAPI', url: 'https://swagger.io/specification/' },
+            { name: 'ASP.NET Core', url: 'https://learn.microsoft.com/en-us/aspnet/core/' }
         ]
     },
     {
@@ -122,7 +123,10 @@ const frameworks = [
             { name: 'Vite', url: 'https://vitejs.dev/' },
             { name: 'Bun', url: 'https://bun.sh/' },
             { name: 'pnpm', url: 'https://pnpm.io/' },
-            { name: 'tsx', url: 'https://tsx.is/' }
+            { name: 'tsx', url: 'https://tsx.is/' },
+            { name: 'esbuild', url: 'https://esbuild.github.io/' },
+            { name: 'Parcel', url: 'https://parceljs.org/' },
+            { name: 'Gulp', url: 'https://gulpjs.com/' }
         ]
     },
     {
@@ -172,6 +176,10 @@ const frameworks = [
         description: 'I have extensively used Entity Framework to build data access layers for multiple applications. I am adept at using Linq to efficiently query databases.',
         link: 'https://docs.microsoft.com/en-us/ef/',
         relatedSkillKeys: ['csharp', 'sql'],
+        subSkills: [
+            { name: 'Entity Framework Core', url: 'https://learn.microsoft.com/en-us/ef/core/' },
+            { name: 'LINQ to SQL', url: 'https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/sql/linq/' }
+        ]
     },
     {
         key: 'drizzle',
@@ -335,7 +343,8 @@ const frameworks = [
             { name: 'Crowdin', url: 'https://crowdin.com/' },
             { name: 'ICU MessageFormat', url: 'https://unicode-org.github.io/icu/userguide/format_parse/messages/' },
             { name: 'Luxon', url: 'https://moment.github.io/luxon/' },
-            { name: 'libphonenumber-js', url: 'https://github.com/catamphetamine/libphonenumber-js' }
+            { name: 'libphonenumber-js', url: 'https://github.com/catamphetamine/libphonenumber-js' },
+            { name: 'Lingui', url: 'https://lingui.dev/' }
         ]
     },
     {
@@ -372,6 +381,15 @@ const frameworks = [
             { name: 'electron-builder', url: 'https://www.electron.build/' },
             { name: 'Velopack', url: 'https://velopack.io/' },
         ]
+    },
+    {
+        key: 'hono',
+        title: 'Hono',
+        categories: [SkillCategory.Backend, SkillCategory.Frameworks],
+        proficiency: SkillProficiency.Learning,
+        description: 'I have started experimenting with Hono for lightweight TypeScript APIs.',
+        link: 'https://hono.dev/',
+        relatedSkillKeys: ['typescript', 'nodejs', 'fastify', 'cloudflare'],
     }
 ] as readonly Skill[];
 

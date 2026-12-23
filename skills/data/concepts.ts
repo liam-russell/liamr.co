@@ -73,24 +73,12 @@ const concepts = [
         title: 'Websockets',
         categories: [SkillCategory.Concepts],
         description: "I have used Websockets to build real-time applications. I have developed from-scratch implementations and used libraries such as SignalR and cloud tools such as AWS API Gateway.",
-        relatedSkillKeys: ['aws', 'csharp', 'javascript', 'grpc'],
+        relatedSkillKeys: ['aws', 'csharp', 'javascript'],
         proficiency: SkillProficiency.Expert,
         link: 'https://en.wikipedia.org/wiki/WebSocket',
         subSkills: [
             { name: 'SignalR', url: 'https://dotnet.microsoft.com/apps/aspnet/signalr' },
             { name: 'AWS API Gateway', url: 'https://aws.amazon.com/api-gateway/' },
-        ]
-    },
-    {
-        key: 'grpc',
-        title: 'gRPC',
-        categories: [SkillCategory.Concepts],
-        description: "I have started to use gRPC for building high-performance APIs.",
-        relatedSkillKeys: ['csharp', 'websockets'],
-        proficiency: SkillProficiency.Learning,
-        link: 'https://grpc.io/',
-        subSkills: [
-            { name: 'MassTransit', url: 'https://masstransit.io/' },
         ]
     },
     {
@@ -165,6 +153,8 @@ const concepts = [
             { name: 'Auth0', url: 'https://auth0.com/' },
             { name: 'Okta', url: 'https://www.okta.com/' },
             { name: 'openid-client', url: 'https://www.npmjs.com/package/openid-client' },
+            { name: 'JumpCloud', url: 'https://jumpcloud.com/' },
+            { name: 'Zitadel', url: 'https://zitadel.com/' }
         ]
     },
     {
@@ -174,6 +164,10 @@ const concepts = [
         proficiency: SkillProficiency.Expert,
         description: "I have used OAuth 2 for authentication and authorisation in multiple projects and have maintained an OAuth2 server platform.",
         relatedSkillKeys: ['openid-connect', 'saml'],
+        subSkills: [
+            { name: 'PKCE', url: 'https://datatracker.ietf.org/doc/html/rfc7636' },
+            { name: 'DotNetOpenAuth', url: 'https://github.com/DotNetOpenAuth/DotNetOpenAuth' }
+        ]
     },
     {
         key: 'saml',
@@ -236,6 +230,7 @@ const concepts = [
             { name: 'AWS SNS', url: 'https://aws.amazon.com/sns/' },
             { name: 'AWS SQS', url: 'https://aws.amazon.com/sqs/' },
             { name: 'MassTransit', url: 'https://masstransit.io/' },
+            { name: 'RabbitMQ', url: 'https://www.rabbitmq.com/' }
         ]
     },
     {
@@ -265,6 +260,8 @@ const concepts = [
             { name: 'AWS Bedrock', url: 'https://aws.amazon.com/bedrock/' },
             { name: 'Anthropic Claude', url: 'https://www.anthropic.com/' },
             { name: 'Prompt Engineering', url: 'https://en.wikipedia.org/wiki/Prompt_engineering' },
+            { name: 'OpenAI Responses API', url: 'https://platform.openai.com/docs/api-reference/responses' },
+            { name: 'OpenRouter', url: 'https://openrouter.ai/' }
         ]
     },
     {
@@ -346,6 +343,8 @@ const concepts = [
             { name: 'Lighthouse', url: 'https://developer.chrome.com/docs/lighthouse/' },
             { name: 'Bundle Analysis', url: 'https://www.npmjs.com/package/webpack-bundle-analyzer' },
             { name: 'Code Splitting', url: 'https://react.dev/reference/react/lazy' },
+            { name: 'MiniProfiler', url: 'https://miniprofiler.com/' },
+            { name: 'Flame Graphs', url: 'https://www.brendangregg.com/flamegraphs.html' }
         ]
     },
     {
@@ -354,7 +353,7 @@ const concepts = [
         categories: [SkillCategory.Concepts, SkillCategory.Backend],
         proficiency: SkillProficiency.Expert,
         description: "I design consistent, well-documented APIs with clear versioning strategies, pagination, error contracts, and rate limiting. I favour contract-first design using OpenAPI specs.",
-        relatedSkillKeys: ['rest', 'openapi', 'asyncapi', 'grpc', 'websockets', 'webapi'],
+        relatedSkillKeys: ['rest', 'openapi', 'asyncapi', 'websockets', 'webapi'],
         link: 'https://swagger.io/resources/articles/best-practices-in-api-design/',
         subSkills: [
             { name: 'Versioning', url: 'https://restfulapi.net/versioning/' },
@@ -368,7 +367,7 @@ const concepts = [
         categories: [SkillCategory.Concepts, SkillCategory.Backend, SkillCategory.Cloud],
         proficiency: SkillProficiency.Expert,
         description: "I have designed and operated microservice architectures in production. Distribution is powerful for independent scaling and deployment, but I apply it deliberately — extracting services when there is a clear domain boundary and operational need rather than defaulting to it upfront.",
-        relatedSkillKeys: ['modular-monolith', 'event-driven-architecture', 'docker', 'aws', 'horizontal-scaling', 'api-design', 'grpc'],
+        relatedSkillKeys: ['modular-monolith', 'event-driven-architecture', 'docker', 'aws', 'horizontal-scaling', 'api-design'],
         link: 'https://microservices.io/',
         subSkills: [
             { name: 'Service Discovery', url: 'https://microservices.io/patterns/service-registry.html' },
@@ -432,7 +431,8 @@ const concepts = [
             { name: 'Passkeys (WebAuthn)', url: 'https://passkeys.dev/' },
             { name: 'Multi-Factor Authentication', url: 'https://owasp.org/www-community/Multi_Factor_Authentication' },
             { name: 'OAuth Device Authorization Grant', url: 'https://datatracker.ietf.org/doc/html/rfc8628' },
-            { name: 'iron-session', url: 'https://github.com/vvo/iron-session' }
+            { name: 'iron-session', url: 'https://github.com/vvo/iron-session' },
+            { name: 'Single Sign-On (SSO)', url: 'https://en.wikipedia.org/wiki/Single_sign-on' }
         ]
     },
     {
@@ -657,6 +657,19 @@ const concepts = [
         subSkills: [
             { name: 'STRIDE', url: 'https://en.wikipedia.org/wiki/STRIDE_model' },
             { name: 'OWASP Threat Modeling', url: 'https://owasp.org/www-community/Threat_Modeling' },
+        ]
+    },
+    {
+        key: 'legacy-modernisation',
+        title: 'Legacy Modernisation',
+        categories: [SkillCategory.Concepts, SkillCategory.Backend],
+        proficiency: SkillProficiency.Expert,
+        description: 'I modernise long-lived applications while they stay in use: framework upgrades, replacing jQuery and Web Forms screens with React, moving hosting to AWS, and planning strangler fig migrations so features can move across one at a time.',
+        link: 'https://martinfowler.com/bliki/StranglerFigApplication.html',
+        relatedSkillKeys: ['dotnet', 'react', 'webforms', 'jquery', 'aws', 'modular-monolith'],
+        subSkills: [
+            { name: 'Strangler Fig Pattern', url: 'https://martinfowler.com/bliki/StranglerFigApplication.html' },
+            { name: '.NET Framework Upgrades', url: 'https://learn.microsoft.com/en-us/dotnet/framework/migration-guide/' },
         ]
     }
 ] as readonly Skill[];

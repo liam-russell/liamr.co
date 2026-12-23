@@ -17,7 +17,8 @@ const ai = [
             { name: 'Cursor', url: 'https://cursor.sh/' },
             { name: 'Claude Code', url: 'https://docs.anthropic.com/en/docs/claude-code' },
             { name: 'Claude Code Agent Skills', url: 'https://docs.claude.com/en/docs/claude-code/skills' },
-            { name: 'Claude Code Hooks', url: 'https://docs.claude.com/en/docs/claude-code/hooks' }
+            { name: 'Claude Code Hooks', url: 'https://docs.claude.com/en/docs/claude-code/hooks' },
+            { name: 'OpenAI Codex', url: 'https://openai.com/codex/' }
         ]
     },
     {
@@ -32,7 +33,6 @@ const ai = [
             { name: 'Playwright MCP', url: 'https://github.com/microsoft/playwright-mcp' },
             { name: 'Figma MCP', url: 'https://github.com/nichochar/figma-mcp' },
             { name: 'PostgreSQL MCP', url: 'https://github.com/modelcontextprotocol/servers' },
-            { name: 'Custom MCP Server Authoring', url: 'https://modelcontextprotocol.io/docs/develop/build-server' },
         ]
     },
     {
@@ -101,6 +101,30 @@ const ai = [
             { name: 'Agent Skills', url: 'https://docs.claude.com/en/docs/claude-code/skills' },
             { name: 'Claude Code Hooks', url: 'https://docs.claude.com/en/docs/claude-code/hooks' },
             { name: 'Subagent Workflows', url: 'https://docs.claude.com/en/docs/claude-code/sub-agents' },
+        ]
+    },
+    {
+        key: 'ai-code-review',
+        title: 'AI Code Review',
+        categories: [SkillCategory.AI, SkillCategory.DevOps],
+        proficiency: SkillProficiency.Proficient,
+        description: 'I built an automated review pipeline that runs an AI agent on every pull request, comments on specific changes and answers follow-up questions in the thread. It has caught race conditions, logic errors and long-standing bugs.',
+        relatedSkillKeys: ['ai-assisted-development', 'ai-agents', 'cicd', 'azure', 'mentoring'],
+        subSkills: [
+            { name: 'Kiro CLI', url: 'https://kiro.dev/cli/' },
+            { name: 'Azure Pipelines', url: 'https://azure.microsoft.com/en-au/products/devops/pipelines' },
+        ]
+    },
+    {
+        key: 'llm-evaluation',
+        title: 'LLM Evaluation',
+        categories: [SkillCategory.AI, SkillCategory.QA],
+        proficiency: SkillProficiency.Proficient,
+        description: 'I choose models and prompts with benchmarks rather than impressions: repeatable test cases, automated checks on the rendered result, a separate model judging blind, and cost tracked for each run.',
+        relatedSkillKeys: ['llm-integration', 'prompt-engineering', 'ai-agents'],
+        subSkills: [
+            { name: 'LLM-as-a-Judge', url: 'https://arxiv.org/abs/2306.05685' },
+            { name: 'OpenRouter', url: 'https://openrouter.ai/' },
         ]
     }
 ] as readonly Skill[];

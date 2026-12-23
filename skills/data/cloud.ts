@@ -60,7 +60,10 @@ const cloud = [
             { name: 'Aurora Serverless v2', url: 'https://aws.amazon.com/rds/aurora/serverless/' },
             { name: 'KMS - Key Management Service', url: 'https://aws.amazon.com/kms/' },
             { name: 'Batch - Scheduled Compute Jobs', url: 'https://aws.amazon.com/batch/' },
-            { name: 'EventBridge Scheduler', url: 'https://aws.amazon.com/eventbridge/scheduler/' }
+            { name: 'EventBridge Scheduler', url: 'https://aws.amazon.com/eventbridge/scheduler/' },
+            { name: 'ECR - Elastic Container Registry', url: 'https://aws.amazon.com/ecr/' },
+            { name: 'Inspector - Vulnerability Scanning', url: 'https://aws.amazon.com/inspector/' },
+            { name: 'Systems Manager', url: 'https://aws.amazon.com/systems-manager/' }
         ]
     },
     {
@@ -103,6 +106,7 @@ const cloud = [
             { name: 'Azure DevOps', url: 'https://dev.azure.com/' },
             { name: 'Azure Pipelines', url: 'https://azure.microsoft.com/en-au/products/devops/pipelines' },
             { name: 'Azure Container Apps', url: 'https://azure.microsoft.com/en-au/products/container-apps' },
+            { name: 'Azure Artifacts', url: 'https://azure.microsoft.com/en-au/products/devops/artifacts' }
         ]
     },
     {
@@ -184,7 +188,7 @@ const cloud = [
         title: 'Elasticsearch',
         categories: [SkillCategory.Databases, SkillCategory.Cloud],
         proficiency: SkillProficiency.Learning,
-        description: 'I have used Elasticsearch for full-text search across documents and structured data in production applications.',
+        description: 'I am learning Elasticsearch for full-text search across documents and structured data.',
         link: 'https://www.elastic.co/elasticsearch',
         relatedSkillKeys: ['aws', 'database-design'],
     },
@@ -277,7 +281,6 @@ const cloud = [
             { name: 'APM (dd-trace)', url: 'https://docs.datadoghq.com/tracing/' },
             { name: 'Log Management', url: 'https://docs.datadoghq.com/logs/' },
             { name: 'Monitors', url: 'https://docs.datadoghq.com/monitors/' },
-            { name: 'Datadog On-Call', url: 'https://docs.datadoghq.com/service_management/on-call/' },
             { name: 'RUM', url: 'https://docs.datadoghq.com/real_user_monitoring/' },
         ]
     },
@@ -295,6 +298,24 @@ const cloud = [
             { name: 'Loops', url: 'https://loops.so/' },
             { name: 'Mailpit', url: 'https://mailpit.axllent.org/' },
         ]
+    },
+    {
+        key: 'etl',
+        title: 'ETL & Data Integration',
+        categories: [SkillCategory.Databases, SkillCategory.Backend],
+        proficiency: SkillProficiency.Proficient,
+        description: 'I have worked on pipelines that extract data from external systems, transform it in C# or DuckDB, and load it through APIs or into Postgres, including matching, merging and deduplicating records.',
+        link: 'https://en.wikipedia.org/wiki/Extract,_transform,_load',
+        relatedSkillKeys: ['data-lake', 'duckdb', 'sql', 'csharp', 'third-party-integrations'],
+    },
+    {
+        key: 'lucene',
+        title: 'Apache Lucene',
+        categories: [SkillCategory.Databases, SkillCategory.Backend],
+        proficiency: SkillProficiency.Familiar,
+        description: 'I have worked directly with Apache Lucene for full-text search in a large .NET application.',
+        link: 'https://lucene.apache.org/',
+        relatedSkillKeys: ['csharp', 'dotnet', 'sql'],
     }
 ] as readonly Skill[];
 

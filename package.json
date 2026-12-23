@@ -37,5 +37,8 @@
   },
   "overrides": {
     "typescript": "$typescript"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
